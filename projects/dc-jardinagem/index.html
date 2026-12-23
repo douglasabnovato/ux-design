@@ -56,7 +56,20 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
-    </style>
+
+    /* Contraste: a mesma cor, no tom que dá 4,5:1 (3:1 em texto grande). */
+    body :is(.bg-white, .bg-stone-50) .text-secondary { color: #38803b; }
+    body .bg-secondary\/20.text-secondary { color: #89cc8c; }
+    body .bg-accent { background-color: #b35f14; }
+    nav .text-accent { color: #ec9b53; }
+    body .bg-secondary { background-color: #39843c; }
+    body .bg-white .text-stone-400 { color: #78716c; }
+    body .bg-stone-200 .text-stone-500 { color: #57534e; }
+    body .bg-stone-900.text-stone-500,
+    body .bg-stone-900 .text-stone-500 { color: #a8a29e; }
+    body .bg-primary .opacity-50 { opacity: 0.6; }
+    body .bg-stone-900 .opacity-30 { opacity: 1; }
+  </style>
     <link rel="stylesheet" href="../../shared/lt-base.css" />
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
@@ -251,6 +264,7 @@
             value="50"
             class="absolute inset-0 w-full h-full opacity-0 z-30 cursor-ew-resize"
             id="slider-control"
+            aria-label="Comparar o antes e o depois"
           />
           <div
             id="slider-line"
@@ -552,7 +566,7 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
 </a>

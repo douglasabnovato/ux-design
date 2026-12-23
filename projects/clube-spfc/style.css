@@ -1105,3 +1105,6 @@ body.menu-open {
   overflow: hidden;
 }
 
+/* Contraste: a mesma cor, no tom que dá 4,5:1 (3:1 em texto grande). */
+.benefit-card__tag { color: #d0181f; }
+.story__content .section-kicker { color: #eb5358; }

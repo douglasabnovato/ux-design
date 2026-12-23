@@ -451,10 +451,14 @@
   z-index: 99995;
   background: rgba(8, 12, 20, 0);
   pointer-events: none;
-  transition: background 0.25s ease;
+  /* Fechada, sai também do Tab e do leitor de tela; some só depois da animação. */
+  visibility: hidden;
+  transition: background 0.25s ease, visibility 0s 0.25s;
 }
 
 .lt-gaveta--aberta {
+  visibility: visible;
+  transition: background 0.25s ease;
   background: rgba(8, 12, 20, 0.55);
   pointer-events: auto;
 }
@@ -477,6 +481,15 @@
 
 .lt-gaveta--aberta .lt-gaveta__painel {
   transform: none;
+}
+
+/* Com movimento reduzido, o lt-base.css dá 0,01 ms a toda transição: sem isto, o botão
+   de fechar ainda estaria invisível na hora de receber o foco. */
+@media (prefers-reduced-motion: reduce) {
+  .lt-gaveta,
+  .lt-gaveta * {
+    transition: none !important;
+  }
 }
 
 .lt-gaveta__topo {

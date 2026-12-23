@@ -6,7 +6,7 @@
 
 html {
     --body-bg-color: #FAF7FD;
-    --purple: #BB99DD;
+    --purple: #8d54c6;
 
     --primary-color: #4263EB;
     --primary-color-dark: #364FC7;
@@ -97,8 +97,7 @@ body {
 #projetos .container .idpersona {
     font-weight: 500;
     font-size: 12px;
-    opacity: 0.6;
-    transition: opacity 400ms;
+    opacity: 1;
 }
 
 #projetos .container .idpersona:hover {

@@ -346,7 +346,7 @@
       botao = document.createElement("button");
       botao.type = "button";
       botao.className = "lt-sacola-botao";
-      botao.innerHTML = `<span aria-hidden="true">🛍</span><span class="lt-sacola-botao__texto">Sacola</span><span class="lt-sacola-botao__qtd">0</span>`;
+      botao.innerHTML = `<span aria-hidden="true">🛍</span><span class="lt-sacola-botao__texto">Sacola</span> <span class="lt-sacola-botao__qtd">0</span>`;
       document.body.appendChild(botao);
     }
     botao.setAttribute("aria-haspopup", "dialog");

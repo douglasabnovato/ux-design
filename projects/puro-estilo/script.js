@@ -56,14 +56,8 @@ function fecharJanela(el) {
 const modal = document.getElementById("myModal");
 const modalFav = document.getElementById("myModalSacola");
 const btn = document.getElementById("myBtn");
-btn.tabIndex = 0;
-btn.setAttribute("role", "button");
-btn.setAttribute("aria-label", "Ver detalhes do look em destaque");
 btn.addEventListener("click", (e) => {
   if (!e.target.closest(".heart-icon")) abrirJanela(modal);
-});
-btn.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") abrirJanela(modal);
 });
 document.querySelector("#myModal .close").addEventListener("click", () => fecharJanela(modal));
 document.getElementById("myBtnIcon").addEventListener("click", (e) => {

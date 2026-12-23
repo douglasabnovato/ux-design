@@ -29,7 +29,7 @@ const init = () => {
   const icone = document.querySelector(".cart-status");
   icone.setAttribute("role", "button");
   icone.setAttribute("tabindex", "0");
-  icone.setAttribute("aria-label", "Abrir sacola");
+  icone.setAttribute("aria-label", "Abrir sacola, 0 itens");
   icone.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -135,6 +135,7 @@ window.handleAddToCart = (id) => {
 
 const updateCartUI = (count = 0, total = 0) => {
   dom.cartCount.textContent = count;
+  document.querySelector(".cart-status").setAttribute("aria-label", `Abrir sacola, ${count} ${count === 1 ? "item" : "itens"}`);
   dom.footerTotal.textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
 
   // Mostra/Esconde o Sticky Footer com base no carrinho

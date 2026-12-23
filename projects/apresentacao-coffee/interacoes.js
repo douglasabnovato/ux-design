@@ -11,7 +11,7 @@ const bebidas = [...document.querySelectorAll(".coffee-bean-item")].map((item) =
   botao.type = "button";
   botao.className = "pedir-item";
   botao.textContent = "Pedir esta bebida";
-  botao.setAttribute("aria-label", `Pedir ${nome}`);
+  botao.setAttribute("aria-label", `Pedir esta bebida: ${nome}`);
   botao.addEventListener("click", () => {
     LT.whatsapp(`Olá! Vi a apresentação Top 4 cafés e quero pedir: ${nome}.`);
     LT.aviso(`Pedido de ${nome} pronto no WhatsApp.`);

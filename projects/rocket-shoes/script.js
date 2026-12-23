@@ -10,7 +10,7 @@ const sacola = LT.criarSacola({
   nomeLoja: "Rocket Shoes",
   botaoExistente: document.getElementById("btn-sacola"),
   contador: document.getElementById("sacola-qtd"),
-  aoMudar: (qtd) => document.getElementById("btn-sacola").setAttribute("aria-label", `Abrir sacola (${qtd} ${qtd === 1 ? "item" : "itens"})`),
+  aoMudar: (qtd) => document.getElementById("btn-sacola").setAttribute("aria-label", `Abrir sacola, ${qtd} ${qtd === 1 ? "item" : "itens"}`),
 });
 
 /* Troca a foto em destaque e move o indicador vermelho. */

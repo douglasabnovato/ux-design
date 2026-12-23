@@ -4,7 +4,7 @@
  * PDF só com a lista preenchida; sacola nas peças; tamanho obrigatório
  * nos detalhes; paginação real das vitrines; cupons, campanhas e newsletter.
  */
-document.documentElement.style.setProperty("--lt-cor", "#e91e63");
+document.documentElement.style.setProperty("--lt-cor", "#e3165c");
 
 const sacola = LT.criarSacola({ nomeLoja: "Puro Estilo" });
 const favoritos = new Map();
@@ -19,7 +19,7 @@ function desenharFavoritos() {
   const lista = document.getElementById("fav-lista");
   const qtd = [...favoritos.values()].reduce((s, f) => s + f.qtd, 0);
   document.querySelector(".fav-contador").textContent = qtd;
-  document.getElementById("myBtnIcon").setAttribute("aria-label", `Abrir lista de favoritos (${qtd} ${qtd === 1 ? "peça" : "peças"})`);
+  document.getElementById("myBtnIcon").setAttribute("aria-label", `Abrir lista de favoritos, ${qtd} ${qtd === 1 ? "peça" : "peças"}`);
   const subtotal = [...favoritos.values()].reduce((s, f) => s + f.preco * f.qtd, 0);
   const frete = subtotal === 0 || subtotal >= 299 ? 0 : 19.9;
   document.getElementById("fav-subtotal").textContent = LT.moeda(subtotal);
