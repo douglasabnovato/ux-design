@@ -94,8 +94,12 @@ ul, ol { list-style: none; }
 .rodape a { color: #fff; }
 
 @media (max-width: 860px) {
-  .hero, .orcamento { grid-template-columns: 1fr; }
+  .hero, .orcamento { grid-template-columns: minmax(0, 1fr); }
   .orcamento form { grid-template-columns: 1fr; }
   .filtros input { max-width: none; }
+}
+@media (max-width: 360px) {
+  .numeros { gap: 8px; }
+  .numeros li { padding: 12px 4px; }
 }
 /* fim de style.css */
