@@ -114,6 +114,20 @@ body {
 .nav-links a:hover {
   color: var(--primary);
 }
+.btn-primary-sm {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--primary-dark);
+  color: var(--white);
+  font: 600 0.8rem var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-primary-sm:hover {
+  background: var(--text-main);
+}
 /* --- [FIM] NAVBAR ELITE --- */
 
 /* --- [INÍCIO] HERO SECTION --- */

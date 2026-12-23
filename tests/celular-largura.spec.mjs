@@ -26,18 +26,36 @@ for (const slug of projetos) {
         }
         return false;
       };
+      // Saiu inteiro da tela: vale para menu e gaveta fechados (posição absoluta ou fixa) e para slides
+      const guardado = (el) => {
+        if (rolaPorDentro(el) || el.closest('.slider-wrapper, .swiper-slide')) return true;
+        for (let no = el; no && no !== document.body; no = no.parentElement) {
+          const { left, right } = no.getBoundingClientRect();
+          if ((left >= TELA || right <= 0) && /absolute|fixed/.test(getComputedStyle(no).position)) return true;
+        }
+        return false;
+      };
+      const textos = [...document.body.querySelectorAll('h1, h2, h3, h4, p, a, button, input, select, li, label')].filter(visivel);
+      const nome = (el) => `${el.tagName.toLowerCase()}.${el.className} até ${Math.round(el.getBoundingClientRect().right)} px`;
       return {
         // No celular emulado, innerWidth cresce quando a página estica
         largura: window.innerWidth,
-        cortados: [...document.body.querySelectorAll('h1, h2, h3, h4, p, a, button, input, select, li, label')]
+        cortados: textos
           .filter((el) => {
             const { left, right } = el.getBoundingClientRect();
-            return left < TELA && right > TELA + 1 && visivel(el) && !rolaPorDentro(el);
+            return left < TELA && right > TELA + 1 && !rolaPorDentro(el);
           })
           .slice(0, 5)
-          .map((el) => `${el.tagName.toLowerCase()}.${el.className} até ${Math.round(el.getBoundingClientRect().right)} px`),
+          .map(nome),
+        sumidos: textos
+          .filter((el) => {
+            const { left, right } = el.getBoundingClientRect();
+            return (left >= TELA || right <= 0) && !guardado(el);
+          })
+          .slice(0, 5)
+          .map(nome),
       };
     });
-    await expect.poll(medir).toEqual({ largura: 320, cortados: [] });
+    await expect.poll(medir).toEqual({ largura: 320, cortados: [], sumidos: [] });
   });
 }

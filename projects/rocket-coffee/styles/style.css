@@ -348,6 +348,22 @@ header.scroll-active {
   display: inline-block;
 }
 
+#home.hero .button {
+  display: inline-block;
+  margin-top: 2.4rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--text-pure);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#home.hero .button:hover {
+  background: var(--primary-purple);
+}
+
 /* O "Blur Effect" que você colocou no HTML */
 .blur-effect {
   position: absolute;
@@ -377,7 +393,10 @@ header.scroll-active {
   scroll-margin-top: 100px; /* Isso impede que o Header fixo cubra o título ao clicar no link */
 }
 
+/* É um <header> dentro da seção: sem o position, herdava a faixa fixa do topo e cobria a abertura. */
 .section-header {
+  position: static;
+  background: none;
   text-align: center;
   margin-bottom: 6rem;
 }

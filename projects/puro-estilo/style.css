@@ -1331,3 +1331,12 @@ html, body { overflow-x: clip; }
 }
 
 /* Fim dos ajustes de responsividade. */
+
+/* Celular: um véu claro separa o texto da foto da abertura. */
+@media (max-width: 480px) {
+  .main-home {
+    background-image:
+      linear-gradient(to right, rgb(244 244 244 / 92%) 55%, rgb(244 244 244 / 35%)),
+      url(./assets/banner-principal/banner-3.png);
+  }
+}
