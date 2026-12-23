@@ -369,3 +369,12 @@ button[type="submit"]:hover {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
+
+/* Telas estreitas: as colunas encolhem com a tela, e o título cabe em 320 px (#56). */
+@media (max-width: 620px) {
+  .hero-form,
+  .form-component { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 374px) {
+  .hero-copy h1 { font-size: 2rem; }
+}

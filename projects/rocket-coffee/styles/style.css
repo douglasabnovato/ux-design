@@ -863,4 +863,10 @@ footer {
 section, header, main { overflow-x: clip; }
 .hero { position: relative; }
 .orbital-carousel .carousel-container { overflow-x: clip; }
+
+/* Celular: o título cabe na largura da tela (#56). */
+@media (max-width: 480px) {
+  #home.hero h1 { font-size: 5rem; }
+}
+
 /* Fim dos ajustes de responsividade. */

@@ -220,4 +220,10 @@ body {
   .box, .card { margin-left: auto; margin-right: auto; }
   .card { max-width: 100%; }
 }
+
+/* Abaixo de 375 px, o corpo usa a tela toda, como nas telas maiores (#56). */
+@media (max-width: 374px) {
+  body { width: auto; max-width: none; }
+}
+
 /* Fim dos ajustes de responsividade. */

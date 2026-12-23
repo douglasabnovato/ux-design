@@ -96,4 +96,10 @@ button, a, label { cursor: pointer; }
   .rodape__redes { padding: 20px 5vw; }
   .rodape__explore { padding: 28px; }
 }
+
+/* 320 px: o menu cabe na tela (#56). */
+@media (max-width: 374px) {
+  .topo__menu a { font-size: .85rem; }
+}
+
 /* fim de style.css */

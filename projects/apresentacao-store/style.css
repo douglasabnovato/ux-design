@@ -447,4 +447,8 @@ footer .footer-futebol-abc {
 #portfolio .project-item img { max-width: 100%; height: auto; }
 #portfolio .all-projects .portfolio-title { overflow-wrap: anywhere; max-width: 100%; }
 #portfolio .project-info { max-width: 100%; }
+
+/* Telas estreitas: palavra longa quebra, em vez de ser cortada pelo cartão (#56). */
+#portfolio .project-item .project-info p { max-width: 100%; overflow-wrap: anywhere; }
+
 /* Fim dos ajustes de responsividade. */

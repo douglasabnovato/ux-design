@@ -570,3 +570,9 @@ h3 {
     font-size: 3.5rem;
   }
 }
+
+/* Telas estreitas (320 px): o brilho e o título não passam da coluna, e a página não estica (#56). */
+@media (max-width: 374px) {
+  .blob-bg { max-width: 100%; }
+  .section-title { font-size: 1.7rem; letter-spacing: 1px; }
+}

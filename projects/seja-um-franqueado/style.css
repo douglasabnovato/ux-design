@@ -1085,3 +1085,9 @@ main {
     display: none;
   }
 }
+
+/* Celular: as colunas do rodapé encolhem com a tela, e o texto não é cortado (#56). */
+@media (max-width: 640px) {
+  .lp-footer__grid { grid-template-columns: minmax(0, 1fr); }
+  .lp-footer__col a { overflow-wrap: anywhere; }
+}

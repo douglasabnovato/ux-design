@@ -1314,4 +1314,20 @@ html, body { overflow-x: clip; }
 .cart, .cart-page, .cart-info { max-width: 100%; }
 .update-cart .cart { width: auto; max-width: 100%; }
 .update-cart { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+
+/* 320 px: o botão do menu e os textos cabem na tela (#56). */
+@media (max-width: 374px) {
+  header,
+  header.sticky { padding-inline: 3%; }
+  header .logo img { max-width: 150px; }
+  .col-2,
+  .reviews,
+  #products .pro,
+  #purestyle .pro { min-width: 0; }
+  #products .pro,
+  #purestyle .pro,
+  .reviews { width: 100%; }
+  .testimonial { padding-inline: 20px; }
+}
+
 /* Fim dos ajustes de responsividade. */

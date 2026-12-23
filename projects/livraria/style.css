@@ -386,4 +386,24 @@ body {
 .lista-reservas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .lista-reservas li { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 12px; }
 .lista-reservas span { color: #666; font-size: 0.9rem; }
+
+/* Celular: os links do menu descem para uma segunda linha, em vez de sair da tela (#56). */
+@media (max-width: 600px) {
+  .navbar,
+  .navbar-scrolled {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-links a { font-size: 0.75rem; letter-spacing: 0; }
+  .grid-mais-vendidos { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Fim dos ajustes de interação. */
