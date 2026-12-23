@@ -177,3 +177,37 @@ for (const slug of ['doctor-care', 'doggy', 'livraria', 'login-form', 'puro-esti
     expect(resumo(violations)).toEqual([]);
   });
 }
+
+// O que só aparece no segundo toque.
+const SEGUNDO_TOQUE = [
+  ['hamburgueria', ['.add-to-cart-btn', '.cart-status'], '.lt-gaveta__remover'],
+  ['marido-de-aluguel', ['button:has-text("Preencher")', '#enviar-orcamento'], '.lt-erro-campo'],
+  ['watches', ['.home__button', '#cart-shop'], '.cart__price'],
+];
+for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
+  test(`o projeto ${slug}, depois de 2 toques, segue sem violações WCAG A e AA`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/projects/${slug}/`);
+    for (const controle of controles) await page.locator(controle).first().click();
+    await expect(page.locator(resultado).first()).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(resumo(violations)).toEqual([]);
+  });
+}
+
+test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
+  await page.goto('/projects/rocket-nfts/');
+  const botao = page.locator('#btn-carteira');
+  const antes = await botao.evaluate((b) => [b.innerHTML, b.getAttribute('aria-label')]);
+  const durante = await botao.evaluate((b) => {
+    window.LT.carregando(b, true, 'Conectando…');
+    window.LT.carregando(b, true, 'Quase lá…');
+    return [b.textContent, b.getAttribute('aria-label'), b.disabled];
+  });
+  expect(durante).toEqual(['Quase lá…', 'Quase lá…', true]);
+  const depois = await botao.evaluate((b) => {
+    window.LT.carregando(b, false);
+    return [b.innerHTML, b.getAttribute('aria-label')];
+  });
+  expect(depois).toEqual(antes);
+});

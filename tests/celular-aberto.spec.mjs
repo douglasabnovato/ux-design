@@ -108,3 +108,18 @@ test('na marcenaria em 320 px, o texto de exemplo do nome cabe no campo', async 
   });
   expect(sobra).toBeGreaterThanOrEqual(0);
 });
+
+for (const [width, height] of [[320, 568], [320, 640], [375, 667]]) {
+  test(`no quiz a ${width} × ${height}, o botão de voltar não cobre o contador nem o "Próxima"`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/projects/quiz-app/');
+    await comecarQuiz(page);
+    await responder(page);
+    const voltar = await page.locator('.lt-voltar').boundingBox();
+    for (const seletor of ['.total_que', '.next_btn']) {
+      await expect(page.locator(seletor)).toBeInViewport({ ratio: 1 });
+      const caixa = await page.locator(seletor).boundingBox();
+      expect(caixa.y + caixa.height, seletor).toBeLessThanOrEqual(voltar.y);
+    }
+  });
+}

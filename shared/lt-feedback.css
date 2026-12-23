@@ -565,7 +565,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--lt-erro);
+  color: var(--lt-erro-texto, var(--lt-erro));
   font-size: max(13.6px, 0.85rem);
   text-decoration: underline;
   cursor: pointer;

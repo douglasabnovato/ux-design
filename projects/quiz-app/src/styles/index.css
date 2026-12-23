@@ -527,6 +527,11 @@ footer button.show {
 }
 /* As caixas ficam no meio da tela: em tela baixa rolam por dentro, para o cronômetro e o "Próxima" não sumirem. */
 .info_box, .quiz_box, .result_box { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+/* No celular, sobra uma faixa embaixo para o botão de voltar, e o rodapé da pergunta fica sempre à vista. */
+@media (max-width: 640px) {
+  .quiz_box { top: calc(50% - 30px); max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); }
+  .quiz_box footer { position: sticky; bottom: 0; background: #fff; }
+}
 /* O "* { color: #333 }" do topo deixava o aviso de certo ou errado escuro sobre fundo escuro. */
 .lt-aviso * { color: inherit; }
 /* Fim dos ajustes de responsividade. */

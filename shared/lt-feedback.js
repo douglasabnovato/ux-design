@@ -54,13 +54,15 @@
   function carregando(botao, ativo, texto = "Enviando…") {
     if (!botao) return;
     if (ativo) {
-      botao.dataset.ltTexto = botao.innerHTML;
+      /* Chamado de novo durante a espera, só troca o texto: o original já está guardado. */
+      const primeira = botao.getAttribute("aria-busy") !== "true";
+      if (primeira) botao.dataset.ltTexto = botao.innerHTML;
       botao.innerHTML = `<span class="lt-giro" aria-hidden="true"></span>${texto}`;
       botao.disabled = true;
       botao.setAttribute("aria-busy", "true");
       /* O nome lido acompanha o texto que aparece; o anterior volta no fim. */
       if (botao.hasAttribute("aria-label")) {
-        botao.dataset.ltNome = botao.getAttribute("aria-label");
+        if (primeira) botao.dataset.ltNome = botao.getAttribute("aria-label");
         botao.setAttribute("aria-label", texto);
       }
     } else {
