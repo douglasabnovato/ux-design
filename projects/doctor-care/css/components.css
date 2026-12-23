@@ -128,3 +128,11 @@ body.menu-expanded #color-picker {
 #backToTopButton.footer-visible path {
   stroke: var(--primary-color); /* Setas ficam com a cor do tema */
 }
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8): o ponto não cresce, só a área em volta. */
+.swiper-pagination .swiper-pagination-bullet {
+  box-sizing: content-box;
+  margin: 0;
+  padding: 8px;
+  background-clip: content-box !important;
+}

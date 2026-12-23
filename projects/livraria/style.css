@@ -446,3 +446,6 @@ body {
 .btn-cta-hero,
 .filter-btn.active { background: #0877cd; }
 .footer-links a { color: inherit; }
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
+.nav-arrow { min-width: 32px; min-height: 32px; }

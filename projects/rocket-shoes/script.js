@@ -4,7 +4,7 @@
  * obrigatório antes de comprar, sacola com contador, busca com retorno,
  * categorias com aviso, guia de tamanhos, vídeo de treino e "Explore mais".
  */
-document.documentElement.style.setProperty("--lt-cor", "#ff0000");
+document.documentElement.style.setProperty("--lt-cor", "#e60000");
 
 const sacola = LT.criarSacola({
   nomeLoja: "Rocket Shoes",

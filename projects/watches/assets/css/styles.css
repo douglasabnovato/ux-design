@@ -1212,3 +1212,7 @@ body:not(.dark-theme) :is(.home__social-link, .footer__copy) { color: #727272; }
 .new__tag { color: #3b2000; }
 .newsletter__description { color: #404040; }
 body:not(.dark-theme) .active-link { color: #b15c00; }
+
+/* Contraste com aviso, menu ou janela aberta. */
+.newsletter { --lt-erro-texto: #7a1414; }
+.new__card:hover .new__tag { color: #fff; }

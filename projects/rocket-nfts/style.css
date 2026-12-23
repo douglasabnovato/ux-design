@@ -145,3 +145,6 @@ mark { background: none; color: var(--color-logo); text-decoration: underline; }
 }
 
 /* fim de style.css */
+
+/* Contraste com aviso, menu ou janela aberta. */
+.artista:hover, .artista[aria-pressed="true"] { background: #d23a30; }

@@ -245,7 +245,8 @@ img{
 /* Show scrolltop */
 .show-scroll{
   visibility: visible;
-  bottom: 1.5rem;
+  /* Acima do botão da sacola, que fica no mesmo canto. */
+  bottom: 5.25rem;
 }
 
 /*========== HOME ==========*/

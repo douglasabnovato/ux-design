@@ -24,6 +24,7 @@ const init = () => {
   state.sacola = LT.criarSacola({
     nomeLoja: "Hamburguers Mágicos",
     botaoExistente: document.querySelector(".btn-finish"),
+    rotulo: "Ver Sacola",
     aoMudar: updateCartUI,
   });
   const icone = document.querySelector(".cart-status");

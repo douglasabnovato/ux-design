@@ -103,3 +103,6 @@ button, a, label { cursor: pointer; }
 }
 
 /* fim de style.css */
+
+/* Contraste com aviso, menu ou janela aberta. */
+.topo__menu a:hover, .topo__menu a[aria-current="true"] { color: #c80000; }

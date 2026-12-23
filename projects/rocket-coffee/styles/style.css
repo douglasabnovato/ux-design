@@ -892,3 +892,6 @@ section, header, main { overflow-x: clip; }
 }
 
 /* Fim dos ajustes de responsividade. */
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
+.social-link { color: #fff; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }

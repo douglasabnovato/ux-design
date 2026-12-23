@@ -1358,3 +1358,6 @@ html, body { overflow-x: clip; }
 .cupon-highlight-pink,
 .btn { background-color: #e6113d; }
 .reviews p.box-text { color: #6b6b6b; }
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
+#pagination a { display: inline-block; }

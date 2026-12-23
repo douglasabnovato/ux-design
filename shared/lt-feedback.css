@@ -76,7 +76,7 @@
 .lt-erro-campo {
   display: block;
   margin-top: 6px;
-  color: var(--lt-erro);
+  color: var(--lt-erro-texto, var(--lt-erro));
   font: 600 max(13.12px, 0.82rem)/1.35 var(--lt-fonte);
   text-align: left;
 }
@@ -502,12 +502,19 @@
 
 .lt-gaveta__topo h2 {
   margin: 0;
+  color: var(--lt-texto);
   font-size: 1.2rem;
 }
 
 .lt-gaveta .lt-vazio,
 .lt-modal .lt-vazio {
   color: var(--lt-texto);
+}
+
+/* Num projeto escuro, o texto de erro clareia na página, mas não na janela e na sacola, que são brancas. */
+.lt-modal,
+.lt-gaveta {
+  --lt-erro-texto: var(--lt-erro);
 }
 
 .lt-gaveta__lista {

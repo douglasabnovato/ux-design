@@ -300,3 +300,10 @@ a { color: #357b1c; }
 #data-table { color: #6b7494; }
 td.vazio { color: #2a3150; }
 footer { opacity: 1; }
+
+/* Contraste com aviso, menu ou janela aberta. */
+a:hover { color: #2a6116; }
+.input-group .help { opacity: 1; color: #5f6670; }
+.button.cancel { opacity: 1; color: #c02020; border-color: #c02020; }
+button { background: #357b1c; }
+.remover { background: none; }

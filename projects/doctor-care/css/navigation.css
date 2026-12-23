@@ -170,8 +170,8 @@ body.menu-expanded button path {
   }
 
   nav#navigation.scroll .menu ul li a {
-    color: var(--brand-light-2);
-    opacity: 0.6;
+    color: white;
+    opacity: 1;
   }
 
   nav#navigation .menu li a.active,

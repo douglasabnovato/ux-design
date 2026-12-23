@@ -417,3 +417,6 @@ h1 {
     .technical-grid { grid-template-columns: minmax(0, 1fr); }
     .form-container { padding: 1.5rem; }
 }
+
+/* Contraste com aviso, menu ou janela aberta. */
+:root { --lt-erro-texto: #ff9a9a; }

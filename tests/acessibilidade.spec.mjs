@@ -119,3 +119,61 @@ test('a sacola fechada fica fora do Tab, e aberta recebe o foco', async ({ page 
     await expect(fechar).toBeHidden();
   }
 });
+
+// Mensagens de erro, sacola vazia e janelas só aparecem depois de um clique: aqui o clique acontece antes do axe.
+const ABERTOS = [
+  ['engenheiro-ghbn', '.btn-next', '.lt-erro-campo'],
+  ['espetinho-de-minas', '#chat-toggle', '.bot-subtitle'],
+  ['finances', '.button.new', '.modal-overlay.active'],
+  ['form-4', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-5', '#nextBtn', '.campo-erro:not(:empty)'],
+  ['form-6', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-7', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-9', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-10', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-11', '.cta-button', '.campo-erro:not(:empty)'],
+  ['form-carreira-tech', '.btn-next', '.campo-erro:not(:empty)'],
+  ['form-visita-a-obra', '.cta-button', '.campo-erro:not(:empty)'],
+  ['hamburgueria', '.add-to-cart-btn', '.btn-finish'],
+  ['headphones', '.lt-sacola-botao', '.lt-gaveta--aberta'],
+  ['login-with', '.login__forgot', '.lt-modal[open]'],
+  ['marceneiro-rpc', '.btn-next', '.lt-erro-campo'],
+  ['pastel-e-cana', '.lt-sacola-botao', '.lt-gaveta--aberta'],
+  ['puro-estilo', '.lt-sacola-botao', '.lt-gaveta--aberta'],
+  ['restaurant', '.lt-sacola-botao', '.lt-gaveta--aberta'],
+  ['rocket-nfts', '#btn-carteira', '#btn-carteira[aria-busy]'],
+  ['rocket-shoes', '#btn-sacola', '.lt-gaveta--aberta'],
+  ['school', 'form .botao--azul', '.lt-erro-campo'],
+  ['us-food', '.lt-sacola-botao', '.lt-gaveta--aberta'],
+];
+for (const [slug, controle, resultado] of ABERTOS) {
+  test(`o projeto ${slug}, depois de tocar em ${controle}, segue sem violações WCAG A e AA`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/projects/${slug}/`);
+    await page.locator(controle).first().click();
+    await expect(page.locator(resultado).first()).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(resumo(violations)).toEqual([]);
+  });
+}
+
+test('no restaurant, o botão de voltar ao topo não fica embaixo da sacola', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/projects/restaurant/');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  const topo = page.getByRole('link', { name: 'Voltar ao topo' });
+  await expect(topo).toBeInViewport({ ratio: 1 });
+  await topo.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
+});
+
+// Alvo de toque de 24 px (WCAG 2.5.8): o axe traz a regra desligada, então ela é pedida pelo nome.
+for (const slug of ['doctor-care', 'doggy', 'livraria', 'login-form', 'puro-estilo', 'rocket-coffee']) {
+  test(`o projeto ${slug} tem alvos de toque com pelo menos 24 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/projects/${slug}/`);
+    await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
+    const { violations } = await new AxeBuilder({ page }).withRules(['target-size']).analyze();
+    expect(resumo(violations)).toEqual([]);
+  });
+}
