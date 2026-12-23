@@ -83,3 +83,28 @@ for (const [width, height] of [[375, 667], [320, 568]]) {
     }
   });
 }
+
+test('no quiz em 320 px, o aviso e o contador têm letra de pelo menos 14 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/projects/quiz-app/');
+  await comecarQuiz(page);
+  await responder(page);
+  for (const alvo of [page.locator('.lt-aviso').first(), page.locator('.total_que p').first()]) {
+    await expect(alvo).toBeVisible();
+    expect(await alvo.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+  }
+});
+
+test('na marcenaria em 320 px, o texto de exemplo do nome cabe no campo', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/projects/marceneiro-rpc/');
+  await abrirPasso(page, 3);
+  const sobra = await page.locator('input[name="nome"]').evaluate((campo) => {
+    const { font, letterSpacing, paddingLeft, paddingRight } = getComputedStyle(campo);
+    const regua = document.createElement('canvas').getContext('2d');
+    regua.font = font;
+    regua.letterSpacing = letterSpacing;
+    return campo.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - regua.measureText(campo.placeholder).width;
+  });
+  expect(sobra).toBeGreaterThanOrEqual(0);
+});

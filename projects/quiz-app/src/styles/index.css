@@ -341,6 +341,7 @@ footer {
 
 footer .total_que span {
     display: flex;
+    font-size: 14px;
     user-select: none;
 }
 

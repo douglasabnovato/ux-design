@@ -637,3 +637,19 @@ h1 {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Celular: o botão do topo quebra em linhas centradas dentro de uma borda só. */
+@media (max-width: 768px) {
+    .header { gap: 1rem; }
+    .btn-header-wa {
+        display: inline-block;
+        text-align: center;
+        letter-spacing: 0.05em;
+    }
+}
+
+/* 320 px: o texto de exemplo cabe no campo. */
+@media (max-width: 374px) {
+    .form-container { padding: 1.2rem; }
+    .input-group input { padding-inline: 0.8rem; }
+}
