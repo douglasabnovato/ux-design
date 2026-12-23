@@ -1,15 +1,13 @@
-import { existsSync, readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { PROJETOS, abrirProjeto } from './projetos.mjs';
 
 // #56: todo projeto da vitrine cabe em 320 px, a menor largura do WCAG 1.4.10. O overflow-x: hidden esconde a rolagem,
 // mas corta o texto; por isso o teste procura texto e botões que passam da borda, além da largura da página.
 test.use({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
 
-const projetos = readdirSync('projects').filter((slug) => existsSync(`projects/${slug}/index.html`));
-
-for (const slug of projetos) {
+for (const slug of PROJETOS) {
   test(`em 320 px, o projeto ${slug} não estica a página nem corta texto`, async ({ page }) => {
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     await page.waitForLoadState('load');
 
     const medir = () => page.evaluate(() => {

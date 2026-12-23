@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { abrirProjeto } from './projetos.mjs';
 
 // #56: o que só aparece depois do toque (galeria, passos do orçamento, menu, receita e jogo) também cabe na tela do
 // celular. O celular.spec.mjs confere as páginas ao abrir; aqui entram os estados abertos, em 375 e em 320 px.
@@ -54,7 +55,7 @@ for (const [width, height] of [[375, 667], [320, 568]]) {
 
     for (const { slug, nome, abrir, caixa } of estados) {
       test(`${slug} ${nome} cabe na tela e não tem violações do axe`, async ({ page }) => {
-        await page.goto(`/projects/${slug}/`);
+        await abrirProjeto(page, slug);
         await page.waitForLoadState('load');
         await abrir(page);
 
@@ -86,7 +87,7 @@ for (const [width, height] of [[375, 667], [320, 568]]) {
 
 test('no quiz em 320 px, o aviso e o contador têm letra de pelo menos 14 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto('/projects/quiz-app/');
+  await abrirProjeto(page, 'quiz-app');
   await comecarQuiz(page);
   await responder(page);
   for (const alvo of [page.locator('.lt-aviso').first(), page.locator('.total_que p').first()]) {
@@ -97,7 +98,7 @@ test('no quiz em 320 px, o aviso e o contador têm letra de pelo menos 14 px', a
 
 test('na marcenaria em 320 px, o texto de exemplo do nome cabe no campo', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto('/projects/marceneiro-rpc/');
+  await abrirProjeto(page, 'marceneiro-rpc');
   await abrirPasso(page, 3);
   const sobra = await page.locator('input[name="nome"]').evaluate((campo) => {
     const { font, letterSpacing, paddingLeft, paddingRight } = getComputedStyle(campo);
@@ -112,7 +113,7 @@ test('na marcenaria em 320 px, o texto de exemplo do nome cabe no campo', async 
 for (const [width, height] of [[320, 568], [320, 640], [375, 667]]) {
   test(`no quiz a ${width} × ${height}, o botão de voltar não cobre o contador nem o "Próxima"`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await page.goto('/projects/quiz-app/');
+    await abrirProjeto(page, 'quiz-app');
     await comecarQuiz(page);
     await responder(page);
     const voltar = await page.locator('.lt-voltar').boundingBox();

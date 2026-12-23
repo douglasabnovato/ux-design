@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { existsSync, readdirSync } from 'node:fs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -64,7 +64,7 @@ const projetosComCase = ['uma-franquia', 'edificacoes-3d', 'marceneiro-rpc', 're
 
 for (const slug of projetosComCase) {
   test(`a página do projeto ${slug} não tem violações do axe`, async ({ page }) => {
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     await page.waitForLoadState('load');
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(resumo(violations)).toEqual([]);
@@ -72,14 +72,13 @@ for (const slug of projetosComCase) {
 }
 
 // #56: todos os projetos, no celular e no computador, sem violação das regras WCAG A e AA do axe.
-const todos = readdirSync('projects').filter((slug) => existsSync(`projects/${slug}/index.html`));
 const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-for (const slug of todos) {
+for (const slug of PROJETOS) {
   test(`o projeto ${slug} não tem violações WCAG A e AA a 375 e a 1280 px`, async ({ page }) => {
     for (const largura of [375, 1280]) {
       await page.setViewportSize({ width: largura, height: 812 });
-      await page.goto(`/projects/${slug}/`);
+      await abrirProjeto(page, slug);
       await page.waitForLoadState('load');
       // O ScrollReveal esconde o que está fora da tela, e o axe não mede o que está escondido.
       await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
@@ -90,7 +89,7 @@ for (const slug of todos) {
 }
 
 test('na livraria, o teclado abre o livro pelo título e o foco volta a ele', async ({ page }) => {
-  await page.goto('/projects/livraria/');
+  await abrirProjeto(page, 'livraria');
   const titulo = page.locator('.card-mais-vendido .livro-abrir').first();
   await titulo.focus();
   await page.keyboard.press('Enter');
@@ -101,7 +100,7 @@ test('na livraria, o teclado abre o livro pelo título e o foco volta a ele', as
 });
 
 test('no puro-estilo, o teclado abre o look em destaque', async ({ page }) => {
-  await page.goto('/projects/puro-estilo/');
+  await abrirProjeto(page, 'puro-estilo');
   await page.locator('.abrir-look').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#myModal')).toBeVisible();
@@ -110,7 +109,7 @@ test('no puro-estilo, o teclado abre o look em destaque', async ({ page }) => {
 test('a sacola fechada fica fora do Tab, e aberta recebe o foco', async ({ page }) => {
   for (const reducedMotion of ['reduce', 'no-preference']) {
     await page.emulateMedia({ reducedMotion });
-    await page.goto('/projects/headphones/');
+    await abrirProjeto(page, 'headphones');
     const fechar = page.locator('.lt-gaveta .lt-modal__fechar');
     await expect(fechar).toBeHidden();
     await page.locator('.lt-sacola-botao').click();
@@ -149,7 +148,7 @@ const ABERTOS = [
 for (const [slug, controle, resultado] of ABERTOS) {
   test(`o projeto ${slug}, depois de tocar em ${controle}, segue sem violações WCAG A e AA`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -159,7 +158,7 @@ for (const [slug, controle, resultado] of ABERTOS) {
 
 test('no restaurant, o botão de voltar ao topo não fica embaixo da sacola', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/projects/restaurant/');
+  await abrirProjeto(page, 'restaurant');
   await page.evaluate(() => window.scrollTo(0, 1500));
   const topo = page.getByRole('link', { name: 'Voltar ao topo' });
   await expect(topo).toBeInViewport({ ratio: 1 });
@@ -171,7 +170,7 @@ test('no restaurant, o botão de voltar ao topo não fica embaixo da sacola', as
 for (const slug of ['doctor-care', 'doggy', 'livraria', 'login-form', 'puro-estilo', 'rocket-coffee']) {
   test(`o projeto ${slug} tem alvos de toque com pelo menos 24 px`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
     const { violations } = await new AxeBuilder({ page }).withRules(['target-size']).analyze();
     expect(resumo(violations)).toEqual([]);
@@ -187,7 +186,7 @@ const SEGUNDO_TOQUE = [
 for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
   test(`o projeto ${slug}, depois de 2 toques, segue sem violações WCAG A e AA`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     for (const controle of controles) await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -196,7 +195,7 @@ for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
 }
 
 test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
-  await page.goto('/projects/rocket-nfts/');
+  await abrirProjeto(page, 'rocket-nfts');
   const botao = page.locator('#btn-carteira');
   const antes = await botao.evaluate((b) => [b.innerHTML, b.getAttribute('aria-label')]);
   const durante = await botao.evaluate((b) => {
@@ -210,4 +209,8 @@ test('um botão posto em espera 2 vezes volta com o texto e o nome originais', a
     return [b.innerHTML, b.getAttribute('aria-label')];
   });
   expect(depois).toEqual(antes);
+});
+
+test('os projetos que a CI baixa estão todos aqui', () => {
+  expect(OBRIGATORIOS.filter((slug) => !PROJETOS.includes(slug))).toEqual([]);
 });
