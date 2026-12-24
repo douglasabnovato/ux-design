@@ -363,8 +363,8 @@ for (const slug of ['transportation', 'car-rental']) {
 }
 
 for (const [slug, seletor] of [['puro-estilo', '#sm-banner button'], ['apresentacao-store', '#presentation .cta']]) {
-  test(`no ${slug}, o botão ${seletor} segue legível com o mouse em cima`, async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 812 });
+  for (const width of [375, 1280]) test(`no ${slug}, o botão ${seletor} segue legível com o mouse em cima, a ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
     await abrirProjeto(page, slug);
     const botao = page.locator(seletor).first();
     await botao.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -389,13 +389,44 @@ test('no doctor-care, as bolinhas de cor não cobrem o texto da entrada', async 
   }
 });
 
+test('no dc-jardinagem, "Antes" e "Depois" aparecem inteiros, cada um na sua metade', async ({ page }) => {
+  for (const width of [320, 375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'dc-jardinagem');
+    const caixa = (alvo) => alvo.evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return { left, right };
+    });
+    const quadro = await caixa(page.locator('#slider-control').locator('..'));
+    const foto = await caixa(page.locator('#slider-reveal'));
+    const antes = await caixa(page.getByText('Antes', { exact: true }));
+    const depois = await caixa(page.getByText('Depois', { exact: true }));
+    expect(antes.left, `"Antes" começa na sua foto, a ${width} px`).toBeGreaterThanOrEqual(foto.left);
+    expect(antes.right, `"Antes" termina na sua foto, a ${width} px`).toBeLessThanOrEqual(foto.right);
+    expect(depois.left, `"Depois" fica fora da foto do antes, a ${width} px`).toBeGreaterThanOrEqual(foto.right);
+    expect(depois.right, `"Depois" termina no quadro, a ${width} px`).toBeLessThanOrEqual(quadro.right);
+    const larguras = await page.locator('.comparador img').evaluateAll((fotos) => fotos.map((f) => Math.round(f.getBoundingClientRect().width)));
+    expect(larguras[1], `as 2 fotos têm a mesma largura, a ${width} px`).toBe(larguras[0]);
+  }
+});
+
+test('no dc-jardinagem, "Antes" e "Depois" passam no contraste sobre as fotos', async ({ page }) => {
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'dc-jardinagem');
+    for (const nome of ['Antes', 'Depois']) {
+      await exigirContraste(page, page.getByText(nome, { exact: true }), 4.5, `"${nome}", a ${width} px`);
+    }
+  }
+});
+
 test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) => {
   for (const width of [375, 1080, 1200, 1280, 1360, 1440]) {
     await page.setViewportSize({ width, height: 812 });
     await abrirProjeto(page, 'doggy');
     const fora = await page.locator('#friends .friends-content').evaluate((cartao) => {
       const { left, right } = cartao.getBoundingClientRect();
-      return [...cartao.children].filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
+      return [...cartao.querySelectorAll(':not(.swiper *)')].filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
         .map((el) => el.className || el.tagName);
     });
     expect(fora, `fora do cartão a ${width} px`).toEqual([]);
@@ -408,6 +439,9 @@ test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page 
     logo.viewBox.baseVal.width - Math.max(...[...logo.querySelectorAll('text')].map((t) => t.getBBox().x + t.getBBox().width))));
   expect(sobra).toHaveLength(2);
   for (const espaco of sobra) expect(espaco).toBeGreaterThanOrEqual(0);
+  // Nem encolhido pelo CSS: cada logo aparece no tamanho do desenho
+  const escalas = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) => logo.getBoundingClientRect().width / logo.viewBox.baseVal.width));
+  for (const escala of escalas) expect(escala).toBeGreaterThanOrEqual(1);
 });
 
 test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
