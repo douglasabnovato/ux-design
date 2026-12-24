@@ -38,7 +38,7 @@ function renderMenu(itens) {
                 <img src="${item.imagem}" class="product-img" alt="${item.nome}" loading="lazy">
             </div>
             <div class="product-info">
-                <h4>${item.nome}</h4>
+                <h4 aria-level="3">${item.nome}</h4>
                 <p>${item.descricao}</p>
                 <div class="price-tag">R$ ${item.preco.toFixed(2).replace(".", ",")}</div>
             </div>

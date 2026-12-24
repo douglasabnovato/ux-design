@@ -43,8 +43,7 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/our-coffee.jpg" />
   </head>
   <body>
-    <h1 class="lt-sr-only">Café da Jéssica</h1>
-    <div class="w3-top">
+    <div class="w3-top" role="navigation" aria-label="Menu">
       <div class="w3-row w3-padding w3-black">
         <div class="w3-col s3">
           <a href="#" class="w3-button w3-block w3-black">HOME</a>
@@ -61,6 +60,7 @@
       </div>
     </div>
     <header class="bgimg w3-display-container w3-grayscale-min" id="home">
+      <h1 class="lt-sr-only">Café da Jéssica</h1>
       <div
         class="w3-display-bottomleft w3-center w3-padding-large w3-hide-small"
       >
@@ -73,10 +73,10 @@
         <span class="w3-text-white">Rua Maravilhosa, 101</span>
       </div>
     </header>
-    <div class="w3-sand w3-grayscale w3-large">
+    <div class="w3-sand w3-grayscale w3-large" role="main">
       <div class="w3-container" id="about">
         <div class="w3-content" style="max-width: 700px">
-          <h5 class="w3-center w3-padding-64">
+          <h5 aria-level="2" class="w3-center w3-padding-64">
             <span class="w3-tag w3-wide">A HISTÓRIA DO Café Da Jéssica</span>
           </h5>
           <p>
@@ -105,7 +105,7 @@
       </div>
       <div class="w3-container" id="menu">
         <div class="w3-content" style="max-width: 700px">
-          <h5 class="w3-center w3-padding-48">
+          <h5 aria-level="2" class="w3-center w3-padding-48">
             <span class="w3-tag w3-wide">O CARDÁPIO</span>
           </h5>
           <div class="w3-row w3-center w3-card w3-padding">
@@ -121,45 +121,45 @@
             </a>
           </div>
           <div id="Eat" class="w3-container menu w3-padding-48 w3-card">
-            <h5>Cesta de pão</h5>
+            <h5 aria-level="3">Cesta de pão</h5>
             <p class="w3-text-grey">
               Variedade de pães e muffins de frutas frescas · R$ 5,50
             </p>
             <br />
-            <h5>Mel Amêndoa Granola com Frutas</h5>
+            <h5 aria-level="3">Mel Amêndoa Granola com Frutas</h5>
             <p class="w3-text-grey">
               Cereal natural de mel de aveia torrado, passas, amêndoas e tâmaras · R$ 7,00
             </p>
             <br />
-            <h5>Waffle Belga</h5>
+            <h5 aria-level="3">Waffle Belga</h5>
             <p class="w3-text-grey">
               Massa sabor baunilha com farinha maltada · R$ 7,50
             </p>
             <br />
-            <h5>Ovos mexidos</h5>
+            <h5 aria-level="3">Ovos mexidos</h5>
             <p class="w3-text-grey">
               Ovos mexidos, pimentão assado e alho, com cebolinha · R$ 7,50
             </p>
             <br />
-            <h5>Panquecas de Mirtilo</h5>
+            <h5 aria-level="3">Panquecas de Mirtilo</h5>
             <p class="w3-text-grey">
               Com calda, manteiga e muitas frutas vermelhas · R$ 8,50
             </p>
           </div>
           <div id="Drinks" class="w3-container menu w3-padding-48 w3-card">
-            <h5>Café coado</h5>
+            <h5 aria-level="3">Café coado</h5>
             <p class="w3-text-grey">Grãos da casa, moídos na hora · R$ 2,50</p>
             <br />
-            <h5>Mocha</h5>
+            <h5 aria-level="3">Mocha</h5>
             <p class="w3-text-grey">Café expresso com chocolate e leite vaporizado · R$ 4,50</p>
             <br />
-            <h5>Corretto</h5>
+            <h5 aria-level="3">Corretto</h5>
             <p class="w3-text-grey">Expresso italiano com um toque de licor · R$ 5,00</p>
             <br />
-            <h5>Chá gelado</h5>
+            <h5 aria-level="3">Chá gelado</h5>
             <p class="w3-text-grey">Chá preto com limão e hortelã · R$ 3,00</p>
             <br />
-            <h5>Refrigerantes</h5>
+            <h5 aria-level="3">Refrigerantes</h5>
             <p class="w3-text-grey">Lata de 350 ml, sabores variados · R$ 2,50</p>
           </div>
           <img alt="Coffeehouse"
@@ -170,7 +170,7 @@
       </div>
       <div class="w3-container" id="where" style="padding-bottom: 32px">
         <div class="w3-content" style="max-width: 700px">
-          <h5 class="w3-center w3-padding-48">
+          <h5 aria-level="2" class="w3-center w3-padding-48">
             <span class="w3-tag w3-wide">ONDE NOS ENCONTRAR</span>
           </h5>
           <p>Encontre-nos em Rua Maravilhosa, 101.</p>
@@ -272,10 +272,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
+<div role="navigation" aria-label="Volta ao catálogo"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

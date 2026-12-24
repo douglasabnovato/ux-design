@@ -46,7 +46,7 @@
             <div class="technical-grid">
                 <div class="meta-sidebar">
                     <span class="code">BR_BRAGA_NOVATO</span>
-                    <h3>BRASIL // OBRAS E EXECUÇÃO</h3>
+                    <h3 aria-level="2">BRASIL // OBRAS E EXECUÇÃO</h3>
                 </div>
                 <div class="gallery-board">
                     <div class="board-item"><img src="assets/br/br-construcao-3.jpg" alt="Obra Brasil"></div>
@@ -70,7 +70,7 @@
             <div class="technical-grid">
                 <div class="meta-sidebar">
                     <span class="code">US_INTERNATIONAL</span>
-                    <h3>ESTADOS UNIDOS // PROJETOS</h3>
+                    <h3 aria-level="2">ESTADOS UNIDOS // PROJETOS</h3>
                 </div>
                 <div class="gallery-board">
                     <div class="board-item"><img src="assets/uea/construcao-2.jpg" alt="Projeto EUA"></div>
@@ -99,7 +99,7 @@
             <div class="technical-grid">
                 <div class="meta-sidebar">
                     <span class="code">STRUCTURAL_CORE</span>
-                    <h3>ENGENHARIA ESTRUTURAL & LAUDOS</h3>
+                    <h3 aria-level="2">ENGENHARIA ESTRUTURAL & LAUDOS</h3>
                 </div>
                 <div class="gallery-board">
                     <div class="board-item"><img src="assets/estrutural/estrutural.jpg" alt="Estrutural"></div>
@@ -116,11 +116,11 @@
             <div class="technical-grid">
                 <div class="meta-sidebar">
                     <span class="code">TECHNICAL_DOCS</span>
-                    <h3>DOSSIÊ TÉCNICO</h3>
+                    <h3 aria-level="2">DOSSIÊ TÉCNICO</h3>
                 </div>
                 <div class="doc-card">
                     <div class="doc-info">
-                        <h4>Documentação e Especificações do Projeto</h4>
+                        <h4 aria-level="3">Documentação e Especificações do Projeto</h4>
                         <p>Acesse o relatório técnico completo em PDF alocado no diretório de documentação oficial.</p>
                     </div>
                     <a href="assets/docs/documento-projeto.pdf" target="_blank" class="btn-technical-pdf">BAIXAR DOSSIÊ
@@ -134,7 +134,7 @@
             <div class="technical-grid">
                 <div class="meta-sidebar">
                     <span class="code">COMM_CHANNEL</span>
-                    <h3>INICIAR DIÁLOGO TÉCNICO</h3>
+                    <h3 aria-level="2">INICIAR DIÁLOGO TÉCNICO</h3>
                 </div>
                 <div class="form-container">
                     <!-- Substitua o action="https://formspree.io/f/seu-id" quando configurar -->
@@ -143,7 +143,7 @@
                         <!-- Etapa 1: Localização -->
                         <div class="form-step active" data-step="1">
                             <span class="step-indicator">PASSO 01/03 // ESCOPO GEOGRÁFICO</span>
-                            <h4>Onde será executado o projeto?</h4>
+                            <h4 aria-level="3">Onde será executado o projeto?</h4>
                             <div class="options-grid">
                                 <label class="radio-card">
                                     <input type="radio" name="localizacao" value="Brasil" required>
@@ -160,7 +160,7 @@
                         <!-- Etapa 2: Tipo de Demanda -->
                         <div class="form-step" data-step="2">
                             <span class="step-indicator">PASSO 02/03 // NATUREZA DA DEMANDA</span>
-                            <h4>Qual a especialidade técnica necessária?</h4>
+                            <h4 aria-level="3">Qual a especialidade técnica necessária?</h4>
                             <div class="options-grid">
                                 <label class="radio-card">
                                     <input type="radio" name="especialidade" value="Estrutural e Execução" required>
@@ -180,7 +180,7 @@
                         <!-- Etapa 3: Identificação e Envio -->
                         <div class="form-step" data-step="3">
                             <span class="step-indicator">PASSO 03/03 // CREDENCIAIS DE CONTATO</span>
-                            <h4>Informe seus dados para contato técnico</h4>
+                            <h4 aria-level="3">Informe seus dados para contato técnico</h4>
                             <div class="input-group">
                                 <input aria-label="Seu Nome / Empresa" type="text" name="nome" placeholder="Seu Nome / Empresa" required>
                             </div>
@@ -236,10 +236,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
+<div role="navigation" aria-label="Volta ao catálogo"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 

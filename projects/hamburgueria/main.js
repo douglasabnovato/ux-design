@@ -108,7 +108,7 @@ const renderProducts = (products) => {
             </div>
 
             <div class="product-info">
-                <h3 class="product-title">${product.name}</h3>
+                <h3 class="product-title" aria-level="2">${product.name}</h3>
                 <p class="product-desc">${truncateText(product.description, 65)}</p>
                 
                 <div class="product-footer">

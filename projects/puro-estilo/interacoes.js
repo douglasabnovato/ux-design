@@ -147,7 +147,7 @@ function ligarDetalhes() {
 
 /* Paginação real: divide cada vitrine em páginas pelos números existentes. */
 function ligarPaginacao() {
-  document.querySelectorAll("section#pagination").forEach((pag) => {
+  document.querySelectorAll("section#pagination").forEach((pag, vitrine) => {
     let secao = pag.previousElementSibling;
     while (secao && !secao.querySelector(".products, .pro-container")) secao = secao.previousElementSibling;
     if (!secao) return;
@@ -156,7 +156,7 @@ function ligarPaginacao() {
     const numeros = [...pag.querySelectorAll("a")].filter((a) => /^\d+$/.test(a.textContent.trim()));
     const porPagina = Math.ceil(itens.length / numeros.length);
     const seta = pag.querySelector("a:last-child");
-    pag.setAttribute("aria-label", "Páginas da vitrine");
+    pag.setAttribute("aria-label", `Páginas da vitrine ${vitrine + 1}`);
     let atual = 0;
     const ir = (p, rolar) => {
       atual = p;

@@ -78,9 +78,11 @@ for (const slug of projetosComCase) {
 
 // #56: todos os projetos, no celular e no computador, sem violação das regras WCAG A e AA do axe.
 const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+// Leitor de tela: tudo dentro de uma região, uma região principal só, e títulos sem pular nível.
+const REGIOES = ['region', 'landmark-one-main', 'landmark-no-duplicate-main', 'landmark-main-is-top-level', 'landmark-banner-is-top-level', 'landmark-contentinfo-is-top-level', 'landmark-unique', 'heading-order', 'empty-table-header'];
 
 for (const slug of PROJETOS) {
-  test(`o projeto ${slug} não tem violações WCAG A e AA a 375 e a 1280 px`, async ({ page }) => {
+  test(`o projeto ${slug} não tem violações WCAG A e AA nem regiões soltas a 375 e a 1280 px`, async ({ page }) => {
     for (const largura of [375, 1280]) {
       await page.setViewportSize({ width: largura, height: 812 });
       await abrirProjeto(page, slug);
@@ -89,7 +91,8 @@ for (const slug of PROJETOS) {
       await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
       await pararTransicoes(page);
       const { violations } = await new AxeBuilder({ page }).withTags(REGRAS).analyze();
-      expect({ largura, violacoes: resumo(violations) }).toEqual({ largura, violacoes: [] });
+      const regioes = await new AxeBuilder({ page }).withRules(REGIOES).analyze();
+      expect({ largura, violacoes: resumo([...violations, ...regioes.violations]) }).toEqual({ largura, violacoes: [] });
     }
   });
 }
