@@ -131,6 +131,7 @@ img {
 
 .login__label {
   position: absolute;
+  color: hsl(220, 15%, 40%);
   left: 1.25rem;
   font-weight: var(--font-semi-bold);
   transition: transform 0.4s, font-size 0.4s, color 0.4s;
@@ -276,7 +277,10 @@ img {
   border-color: var(--first-color);
 }
 
-.login__input:focus ~ .login__label,
+.login__input:focus ~ .login__label {
+  color: hsl(208, 92%, 36%); /* a letra encolhe: o azul da borda não dá leitura */
+}
+
 .login__input:focus ~ .login__icon {
   color: var(--first-color);
 }

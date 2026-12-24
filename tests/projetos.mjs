@@ -17,7 +17,18 @@ export async function abrirProjeto(page, slug) {
 // Pior contraste de um texto sobre degradê ou foto, onde o axe só responde "incompleto": esconde as letras,
 // fotografa o fundo e compara a cor do texto com cada ponto atrás dele. Devolve o menor valor, não a média.
 export async function piorContraste(page, texto) {
-  await texto.scrollIntoViewIfNeeded();
+  await pararTransicoes(page); // sem isto, a cor do texto é lida no meio da troca, e o resultado muda com a pressa
+  // No meio da tela, para um botão flutuante não entrar na foto; sem deslizar, para a posição já ser a final
+  await texto.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  // Espera o texto terminar de aparecer: meio apagado, um botão claro parece escuro, e o teste passaria sem merecer
+  await page.evaluate(() => document.getAnimations().forEach((a) => {
+    if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish();
+  }));
+  await expect.poll(() => texto.evaluate((el) => {
+    let opacidade = 1;
+    for (let pai = el; pai; pai = pai.parentElement) opacidade *= Number(getComputedStyle(pai).opacity);
+    return opacidade;
+  }), 'o texto aparece por inteiro').toBe(1);
   const { cor, caixa } = await texto.evaluate((el) => {
     const faixa = document.createRange();
     faixa.selectNodeContents(el);

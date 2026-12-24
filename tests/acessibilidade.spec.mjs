@@ -227,6 +227,48 @@ for (const largura of [320, 375, 1280]) {
   });
 }
 
+// Rótulos de login e botões de chamada sobre degradê: o axe só responde "incompleto" neles.
+const SOBRE_DEGRADE = {
+  'login-with': ['.login__access .login__label'],
+  'personal-trainer': ['button.cta:visible', 'a.cta:visible', '.floating-whatsapp a'],
+  'uma-franquia': ['.hero-button .btn-main', '.hero-button .btn-sub'],
+  'form-escola-de-programacao': ['button[type="submit"]'],
+  construction: ['main a.button'],
+  'car-rental': ['.newsletter h2'],
+  transportation: ['.newsletter h2'],
+};
+
+for (const [slug, seletores] of Object.entries(SOBRE_DEGRADE)) {
+  test(`em ${slug}, os textos de chamada passam no pior ponto do fundo`, async ({ page }) => {
+    // O ScrollReveal esconde cada bloco até a rolagem chegar nele. Aqui importa a cor final: ele entra sem animar.
+    await page.route(/scrollreveal/i, (rota) => rota.fulfill({ contentType: 'text/javascript', body: 'window.ScrollReveal = () => ({ reveal() {} });' }));
+    for (const width of [320, 375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      const textos = await page.locator(seletores.join(', ')).all();
+      expect(textos.length, 'o seletor encontra os textos').toBeGreaterThan(0);
+      for (const texto of textos) {
+        const nome = (await texto.innerText()).trim();
+        expect(await piorContraste(page, texto), `"${nome}" a ${width} px`).toBeGreaterThanOrEqual(4.5);
+        const clicavel = texto.locator('xpath=ancestor-or-self::*[self::a or self::button][1]');
+        if (!(await clicavel.count())) continue;
+        await clicavel.hover();
+        expect(await piorContraste(page, texto), `"${nome}" com o mouse em cima, a ${width} px`).toBeGreaterThanOrEqual(4.5);
+        await page.mouse.move(0, 0);
+      }
+    }
+  });
+}
+
+test('no login-with, o rótulo continua legível com o campo em foco', async ({ page }) => {
+  await abrirProjeto(page, 'login-with');
+  for (const id of ['email', 'password']) {
+    await page.locator(`#${id}`).focus();
+    await pararTransicoes(page);
+    expect(await piorContraste(page, page.locator(`label[for="${id}"]`))).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
   await abrirProjeto(page, 'rocket-nfts');
   const botao = page.locator('#btn-carteira');
