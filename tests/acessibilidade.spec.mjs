@@ -194,6 +194,18 @@ for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
   });
 }
 
+test('no marido-de-aluguel, o botão do WhatsApp passa no contraste com o mouse em cima', async ({ page }) => {
+  await abrirProjeto(page, 'marido-de-aluguel');
+  const botao = page.locator('a[href^="https://wa.me"].w-full').first();
+  const antes = await botao.evaluate((b) => getComputedStyle(b).backgroundColor);
+  await botao.hover();
+  // Espera a troca de cor terminar: sem isso o axe poderia medir a cor de antes
+  await expect(botao).not.toHaveCSS('background-color', antes);
+  await botao.evaluate((b) => Promise.all(b.getAnimations().map((a) => a.finished)));
+  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+  expect(resumo(violations)).toEqual([]);
+});
+
 test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
   await abrirProjeto(page, 'rocket-nfts');
   const botao = page.locator('#btn-carteira');
