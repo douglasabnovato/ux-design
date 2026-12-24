@@ -426,7 +426,8 @@ test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) 
     await abrirProjeto(page, 'doggy');
     const fora = await page.locator('#friends .friends-content').evaluate((cartao) => {
       const { left, right } = cartao.getBoundingClientRect();
-      return [...cartao.querySelectorAll(':not(.swiper *)')].filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
+      return [...cartao.querySelectorAll(':not(.swiper *)')].filter((el) => el.getClientRects().length) // o que está escondido não conta
+        .filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
         .map((el) => el.className || el.tagName);
     });
     expect(fora, `fora do cartão a ${width} px`).toEqual([]);
@@ -441,7 +442,7 @@ test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page 
   for (const espaco of sobra) expect(espaco).toBeGreaterThanOrEqual(0);
   // Nem encolhido pelo CSS: cada logo aparece no tamanho do desenho
   const escalas = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) => logo.getBoundingClientRect().width / logo.viewBox.baseVal.width));
-  for (const escala of escalas) expect(escala).toBeGreaterThanOrEqual(1);
+  for (const escala of escalas) expect(escala).toBeGreaterThanOrEqual(0.99); // folga para o arredondamento do navegador
 });
 
 test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
