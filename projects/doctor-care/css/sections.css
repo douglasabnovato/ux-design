@@ -68,7 +68,7 @@ section header h1 {
 
 #home .stat p {
   margin: 0;
-  color: var(--primary-color);
+  color: color-mix(in srgb, var(--primary-color) 80%, black);
   font-size: 1.6rem;
   line-height: 150%;
 }

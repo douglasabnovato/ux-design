@@ -302,6 +302,19 @@ for (const [slug, seletor, minimo] of [
   ['meus-treinos', '.hero p', 4.5],
   ['meus-treinos', '.grupo span', 3],
   ['meus-treinos', '.grupo small', 4.5],
+  ['clube-crf', ':is(#heroButton, .section-celebracao__cta, .section-parceria__cta)', 4.5],
+  ['clube-crf', ':is(.section-emocao__bullet, .section-celebracao__card, .section-novidades__card) h3', 4.5],
+  ['clube-crf', '.section-beneficios__icon', 4.5],
+  ['clube-spfc', '.company .section-text', 4.5],
+  ['clube-spfc', ':is(.gallery, .form-section, .lp-footer__cta-copy) .section-kicker', 4.5],
+  ['puro-estilo', '#sm-banner :is(h2, h4, span, button)', 4.5],
+  ['puro-estilo', '#banner3 :is(h2, h3)', 3],
+  ['puro-estilo', ':is(.main-text h5, #banner-off h4, .fav-contador, .col-3 > p, section[aria-label^="Páginas"] a[style*="background"])', 4.5],
+  ['doctor-care', ':is(#home header h4, #home .stat p)', 4.5],
+  ['livraria', '.hero h1', 3],
+  ['livraria', ':is(.hero p, .rank-badge)', 4.5],
+  ['espetinho-de-minas', '.badge-status', 4.5],
+  ['rocket-shoes', '#sacola-qtd', 4.5],
 ]) {
   test(`no ${slug}, o texto ${seletor} passa no pior ponto do fundo`, async ({ page }) => {
     for (const width of [375, 1280]) {
