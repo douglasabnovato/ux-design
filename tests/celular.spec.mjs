@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { abrirProjeto } from './projetos.mjs';
+import { abrirProjeto, pararTransicoes } from './projetos.mjs';
 
 // #56: as páginas dos 5 projetos com case no celular, sem rolagem horizontal e sem violações do axe (WCAG A e AA).
 test.use({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
@@ -26,6 +26,7 @@ for (const slug of projetosComCase) {
     });
     expect(conteudo, `elementos além da borda: ${fora.join(', ')}`).toBe(tela);
 
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();

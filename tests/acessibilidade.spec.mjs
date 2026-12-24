@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes, piorContraste } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -13,6 +13,7 @@ function resumo(violacoes) {
 test('o catálogo não tem violações do axe', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.project-card').first()).toBeVisible();
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -21,6 +22,7 @@ test('o catálogo filtrado por setor não tem violações do axe', async ({ page
   await page.goto('/');
   await page.locator('#filtros .filtro').nth(1).click();
   await expect(page.locator('#filtros .filtro').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -29,6 +31,7 @@ test('o case aberto não tem violações do axe', async ({ page }) => {
   await page.goto('/');
   await page.locator('.project-card__case').first().click();
   await expect(page.locator('#modalCase')).toBeVisible();
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).include('#modalCase').analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -54,6 +57,7 @@ test.describe('com movimento normal', () => {
     await page.clock.install();
     await page.goto('/');
     await expect(page.locator('#heroPausa')).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).include('#heroCarousel').analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -66,6 +70,7 @@ for (const slug of projetosComCase) {
   test(`a página do projeto ${slug} não tem violações do axe`, async ({ page }) => {
     await abrirProjeto(page, slug);
     await page.waitForLoadState('load');
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -73,17 +78,21 @@ for (const slug of projetosComCase) {
 
 // #56: todos os projetos, no celular e no computador, sem violação das regras WCAG A e AA do axe.
 const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+// Leitor de tela: tudo dentro de uma região, uma região principal só, e títulos sem pular nível.
+const REGIOES = ['region', 'landmark-one-main', 'landmark-no-duplicate-main', 'landmark-main-is-top-level', 'landmark-banner-is-top-level', 'landmark-contentinfo-is-top-level', 'landmark-unique', 'heading-order', 'empty-table-header'];
 
 for (const slug of PROJETOS) {
-  test(`o projeto ${slug} não tem violações WCAG A e AA a 375 e a 1280 px`, async ({ page }) => {
+  test(`o projeto ${slug} não tem violações WCAG A e AA nem regiões soltas a 375 e a 1280 px`, async ({ page }) => {
     for (const largura of [375, 1280]) {
       await page.setViewportSize({ width: largura, height: 812 });
       await abrirProjeto(page, slug);
       await page.waitForLoadState('load');
       // O ScrollReveal esconde o que está fora da tela, e o axe não mede o que está escondido.
       await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
+      await pararTransicoes(page);
       const { violations } = await new AxeBuilder({ page }).withTags(REGRAS).analyze();
-      expect({ largura, violacoes: resumo(violations) }).toEqual({ largura, violacoes: [] });
+      const regioes = await new AxeBuilder({ page }).withRules(REGIOES).analyze();
+      expect({ largura, violacoes: resumo([...violations, ...regioes.violations]) }).toEqual({ largura, violacoes: [] });
     }
   });
 }
@@ -151,6 +160,7 @@ for (const [slug, controle, resultado] of ABERTOS) {
     await abrirProjeto(page, slug);
     await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -172,6 +182,7 @@ for (const slug of ['doctor-care', 'doggy', 'livraria', 'login-form', 'puro-esti
     await page.setViewportSize({ width: 375, height: 812 });
     await abrirProjeto(page, slug);
     await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withRules(['target-size']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -189,10 +200,74 @@ for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
     await abrirProjeto(page, slug);
     for (const controle of controles) await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
 }
+
+test('no marido-de-aluguel, o botão do WhatsApp passa no contraste com o mouse em cima', async ({ page }) => {
+  await abrirProjeto(page, 'marido-de-aluguel');
+  const botao = page.locator('a[href^="https://wa.me"].w-full').first();
+  const antes = await botao.evaluate((b) => getComputedStyle(b).backgroundColor);
+  await botao.hover();
+  await expect(botao).not.toHaveCSS('background-color', antes);
+  await pararTransicoes(page);
+  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+  expect(resumo(violations)).toEqual([]);
+});
+
+for (const largura of [320, 375, 1280]) {
+  test(`no marido-de-aluguel, o texto do Instagram passa no pior ponto do degradê, a ${largura} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 812 });
+    await abrirProjeto(page, 'marido-de-aluguel');
+    const botao = page.locator('a[href*="instagram.com"]').first();
+    await expect(botao, 'o Tailwind precisa carregar').toHaveCSS('background-image', /linear-gradient/);
+    for (const texto of await botao.locator('div > span').all()) expect(await piorContraste(page, texto)).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+// Rótulos de login e botões de chamada sobre degradê: o axe só responde "incompleto" neles.
+const SOBRE_DEGRADE = {
+  'login-with': ['.login__access .login__label'],
+  'personal-trainer': ['button.cta:visible', 'a.cta:visible', '.floating-whatsapp a'],
+  'uma-franquia': ['.hero-button .btn-main', '.hero-button .btn-sub'],
+  'form-escola-de-programacao': ['button[type="submit"]'],
+  construction: ['main a.button'],
+  'car-rental': ['.newsletter h2'],
+  transportation: ['.newsletter h2'],
+};
+
+for (const [slug, seletores] of Object.entries(SOBRE_DEGRADE)) {
+  test(`em ${slug}, os textos de chamada passam no pior ponto do fundo`, async ({ page }) => {
+    // O ScrollReveal esconde cada bloco até a rolagem chegar nele. Aqui importa a cor final: ele entra sem animar.
+    await page.route(/scrollreveal/i, (rota) => rota.fulfill({ contentType: 'text/javascript', body: 'window.ScrollReveal = () => ({ reveal() {} });' }));
+    for (const width of [320, 375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      const textos = await page.locator(seletores.join(', ')).all();
+      expect(textos.length, 'o seletor encontra os textos').toBeGreaterThan(0);
+      for (const texto of textos) {
+        const nome = (await texto.innerText()).trim();
+        expect(await piorContraste(page, texto), `"${nome}" a ${width} px`).toBeGreaterThanOrEqual(4.5);
+        const clicavel = texto.locator('xpath=ancestor-or-self::*[self::a or self::button][1]');
+        if (!(await clicavel.count())) continue;
+        await clicavel.hover();
+        expect(await piorContraste(page, texto), `"${nome}" com o mouse em cima, a ${width} px`).toBeGreaterThanOrEqual(4.5);
+        await page.mouse.move(0, 0);
+      }
+    }
+  });
+}
+
+test('no login-with, o rótulo continua legível com o campo em foco', async ({ page }) => {
+  await abrirProjeto(page, 'login-with');
+  for (const id of ['email', 'password']) {
+    await page.locator(`#${id}`).focus();
+    await pararTransicoes(page);
+    expect(await piorContraste(page, page.locator(`label[for="${id}"]`))).toBeGreaterThanOrEqual(4.5);
+  }
+});
 
 test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
   await abrirProjeto(page, 'rocket-nfts');

@@ -59,6 +59,7 @@
   <!-- FIM: SEÇÃO HEADER - HTML -->
 
   <!-- INICIO: SEÇÃO HERO - HTML -->
+    <main>
   <section class="hero">
     <div class="container hero-inner">
       <div>
@@ -723,6 +724,7 @@
   </section>
   <!-- FIM: SEÇÃO CONTATO - HTML -->
 
+    </main>
   <!-- INICIO: SEÇÃO RODAPÉ E CTA FLUTUANTE - HTML -->
   <footer>
     <div class="container">
@@ -730,7 +732,7 @@
     </div>
   </footer>
 
-  <div class="floating-whatsapp">
+  <div class="floating-whatsapp" role="region" aria-label="WhatsApp">
     <a href="#" onclick="openWhatsApp('Olá! Quero falar com o personal trainer.')">
       💬 WhatsApp
     </a>
@@ -796,10 +798,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 

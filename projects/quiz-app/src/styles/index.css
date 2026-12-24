@@ -530,7 +530,7 @@ footer button.show {
 /* No celular, sobra uma faixa embaixo para o botão de voltar, e o rodapé da pergunta fica sempre à vista. */
 @media (max-width: 640px) {
   .quiz_box { top: calc(50% - 30px); max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); }
-  .quiz_box footer { position: sticky; bottom: 0; background: #fff; }
+  .quiz_box footer { position: sticky; bottom: 0; background: #fff; box-shadow: 0 -6px 8px -6px rgba(0, 0, 0, .18); }
 }
 /* O "* { color: #333 }" do topo deixava o aviso de certo ou errado escuro sobre fundo escuro. */
 .lt-aviso * { color: inherit; }

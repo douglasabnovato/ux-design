@@ -88,7 +88,7 @@
     </header>
 
     <!--==================== CART ====================-->
-    <div class="cart" id="cart">
+    <div class="cart" id="cart" role="region" aria-label="Sacola">
       <button type="button" class="cart__close" id="cart-close" aria-label="Fechar sacola"><i class="bx bx-x"></i></button>
 
       <h2 class="cart__title-center">Minha sacola</h2>
@@ -565,12 +565,12 @@
       </div>
 
       <span class="footer__copy">&#169; Horae Relógios · marca fictícia · layout base: Bedimcode</span>
-    </footer>
-
-    <!--=============== SCROLL UP ===============-->
     <a aria-label="Voltar ao topo" href="#" class="scrollup" id="scroll-up">
       <i class="bx bx-up-arrow-alt scrollup__icon"></i>
     </a>
+    </footer>
+
+    <!--=============== SCROLL UP ===============-->
 
     <!--=============== SWIPER JS ===============-->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -595,10 +595,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>
