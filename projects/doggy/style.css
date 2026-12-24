@@ -696,6 +696,28 @@ li:hover {
     stroke: black;
   }
 }
+/* De 1080 a 1360 px, o cartão vermelho encolhe: o texto e as setas cabem dentro dele */
+@media (min-width: 1080px) and (max-width: 1360px) {
+  #friends .container {
+    padding: 2rem 3.2rem;
+  }
+
+  #friends .friends-content {
+    padding: 8rem 4.8rem;
+    grid-template-columns: minmax(0, 1fr) 60rem;
+  }
+
+  #friends h2 {
+    width: auto;
+    font-size: 4rem;
+    line-height: 4rem;
+  }
+
+  #friends p {
+    min-width: 0;
+  }
+}
+
 @media (min-width: 1361px) {
   nav {
     left: auto;

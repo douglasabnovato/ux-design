@@ -348,6 +348,27 @@ for (const slug of ['transportation', 'car-rental']) {
   });
 }
 
+test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) => {
+  for (const width of [375, 1080, 1200, 1280, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'doggy');
+    const fora = await page.locator('#friends .friends-content').evaluate((cartao) => {
+      const { left, right } = cartao.getBoundingClientRect();
+      return [...cartao.children].filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
+        .map((el) => el.className || el.tagName);
+    });
+    expect(fora, `fora do cartão a ${width} px`).toEqual([]);
+  }
+});
+
+test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page }) => {
+  await abrirProjeto(page, 'encarte');
+  const sobra = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) =>
+    logo.viewBox.baseVal.width - Math.max(...[...logo.querySelectorAll('text')].map((t) => t.getBBox().x + t.getBBox().width))));
+  expect(sobra).toHaveLength(2);
+  for (const espaco of sobra) expect(espaco).toBeGreaterThanOrEqual(0);
+});
+
 test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 812 });
   await abrirProjeto(page, 'cracha-virtual');
