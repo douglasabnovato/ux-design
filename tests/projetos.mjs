@@ -33,7 +33,8 @@ export async function piorContraste(page, texto) {
     const faixa = document.createRange();
     faixa.selectNodeContents(el);
     const { x, y, width, height } = faixa.getBoundingClientRect();
-    return { cor: getComputedStyle(el).color, caixa: { x, y, width, height } };
+    // O preenchimento, quando o CSS define um, é a cor que se vê; sem ele, vale o próprio color
+    return { cor: getComputedStyle(el).webkitTextFillColor, caixa: { x, y, width, height } };
   });
   const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; transition: none !important; }' });
   const foto = (await page.screenshot({ clip: caixa })).toString('base64');
@@ -67,3 +68,9 @@ export async function pararTransicoes(page) {
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
   await page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).forEach((a) => a.finish()));
 }
+
+// Letra grande na WCAG: 24 px, ou 18,66 px em negrito. Só nela o contraste mínimo é 3, e não 4,5
+export const letraGrande = (texto) => texto.evaluate((el) => {
+  const { fontSize, fontWeight } = getComputedStyle(el);
+  return parseFloat(fontSize) >= 24 || (parseFloat(fontSize) >= 18.66 && Number(fontWeight) >= 700);
+});

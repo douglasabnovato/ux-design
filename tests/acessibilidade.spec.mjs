@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes, piorContraste } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, letraGrande, pararTransicoes, piorContraste } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -322,8 +322,28 @@ for (const [slug, seletor, minimo] of [
       await abrirProjeto(page, slug);
       await expect(page.locator(seletor).first()).toBeVisible();
       for (const texto of await page.locator(seletor).all()) {
+        if (minimo < 4.5) expect(await letraGrande(texto), `"${await texto.innerText()}" é letra grande a ${width} px`).toBe(true);
         expect(await piorContraste(page, texto), `"${await texto.innerText()}" a ${width} px`).toBeGreaterThanOrEqual(minimo);
       }
+    }
+  });
+}
+
+for (const slug of ['transportation', 'car-rental']) {
+  test(`no ${slug}, os botões do topo ficam lado a lado, sem cobrir o menu`, async ({ page }) => {
+    for (const width of [769, 800, 900, 1000, 1024, 1081, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      const caixas = [];
+      for (const link of await page.locator('header :is(.navbar a, .header-btn a)').all()) {
+        if (await link.isVisible()) caixas.push({ nome: await link.innerText(), ...(await link.boundingBox()) });
+      }
+      expect(caixas.length, `a ${width} px`).toBeGreaterThan(1);
+      const juntos = caixas.flatMap((a, i) => caixas.slice(i + 1)
+        .filter((b) => a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1)
+        .map((b) => `${a.nome} e ${b.nome}`));
+      expect(juntos, `sobrepostos a ${width} px`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `rolagem lateral a ${width} px`).toBeLessThanOrEqual(0);
     }
   });
 }
