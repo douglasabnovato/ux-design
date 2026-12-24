@@ -32,6 +32,17 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
+/* Em tela estreita, as cores ficam numa linha no topo e rolam com a página, sem cobrir o texto */
+@media (max-width: 1279px) {
+  #color-picker {
+    position: absolute;
+    top: calc(var(--nav-height) + 0.4rem);
+    left: 50%;
+    translate: -50%;
+    flex-direction: row;
+  }
+}
+
 /* Garante que o seletor apareça sobre o menu mobile */
 body.menu-expanded #color-picker {
   visibility: visible;

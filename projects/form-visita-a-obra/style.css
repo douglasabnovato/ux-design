@@ -236,7 +236,7 @@ textarea:focus {
   padding: 18px 22px;
   border: none;
   border-radius: 18px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--primary), #0369a1);
   color: #fff;
   font-size: 1rem;
   font-weight: 700;

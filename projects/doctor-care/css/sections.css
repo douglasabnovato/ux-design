@@ -13,7 +13,7 @@ section header h1 {
 /*=== #HOME ========================================*/
 #home {
   padding-block: 0;
-  padding-top: calc(4.1rem + var(--nav-height));
+  padding-top: calc(5.6rem + var(--nav-height));
 }
 
 #home::before {

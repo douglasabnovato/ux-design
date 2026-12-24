@@ -93,12 +93,12 @@ p {
 */
 
 #presentation { 
-  background-image: url(./assets/multI-go-ap-goiania.png);
+  /* O véu escuro mantém o nome e o botão legíveis nas partes claras da foto */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.52)), url(./assets/multI-go-ap-goiania.png);
   background-size: cover;
   background-position: center center; 
   position: relative;
   z-index: 1;
-  opacity: 0.75;
 } 
 
 #presentation h1 {
@@ -128,7 +128,7 @@ p {
   display: inline-block;
   padding: 10px 30px;
   color: gold;
-  background-color: transparent;
+  background-color: rgba(0, 0, 0, 0.4);
   border: 2px solid gold;
   font-size: 2rem;
   text-transform: uppercase;
@@ -139,7 +139,7 @@ p {
 }
 
 #presentation .cta:hover {
-  color: white;
+  color: #1a1a1a;
   font-weight: 500;
   background-color: gold;
 }

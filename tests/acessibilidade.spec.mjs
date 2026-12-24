@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes, piorContraste } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, exigirContraste, pararTransicoes, piorContraste } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -290,8 +290,8 @@ test('os projetos que a CI baixa estão todos aqui', () => {
   expect(OBRIGATORIOS.filter((slug) => !PROJETOS.includes(slug))).toEqual([]);
 });
 
-// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande)]
-for (const [slug, seletor, minimo] of [
+// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande), larguras]
+for (const [slug, seletor, minimo, larguras = [375, 1280]] of [
   ['apresentacao-coffee', '.limonada-bean-info :is(h1, h2, li, p, .pedir-item)', 4.5],
   ['apresentacao-coffee', '[data-degustacao]', 4.5],
   ['our-coffee', '.w3-display-middle > .w3-text-white', 3],
@@ -315,18 +315,100 @@ for (const [slug, seletor, minimo] of [
   ['livraria', ':is(.hero p, .rank-badge)', 4.5],
   ['espetinho-de-minas', '.badge-status', 4.5],
   ['rocket-shoes', '#sacola-qtd', 4.5],
+  ['apresentacao-store', '#presentation h1', 3],
+  ['apresentacao-store', '#presentation .cta', 4.5],
+  ['form-carreira-tech', ':is(.btn-next, .step-item.active)', 4.5],
+  ['form-visita-a-obra', '.cta-button', 4.5],
+  ['login-form', '.form-right .subtitulo', 4.5, [800, 1280]], // no celular, a foto não aparece
+  ['school', '.hero__texto > p', 4.5],
 ]) {
   test(`no ${slug}, o texto ${seletor} passa no pior ponto do fundo`, async ({ page }) => {
-    for (const width of [375, 1280]) {
+    for (const width of larguras) {
       await page.setViewportSize({ width, height: 812 });
       await abrirProjeto(page, slug);
       await expect(page.locator(seletor).first()).toBeVisible();
       for (const texto of await page.locator(seletor).all()) {
-        expect(await piorContraste(page, texto), `"${await texto.innerText()}" a ${width} px`).toBeGreaterThanOrEqual(minimo);
+        await exigirContraste(page, texto, minimo, `"${await texto.innerText()}" a ${width} px`);
       }
     }
   });
 }
+
+for (const slug of ['transportation', 'car-rental']) {
+  test(`no ${slug}, os botões do topo ficam lado a lado, sem cobrir o menu`, async ({ page }) => {
+    for (const width of [769, 800, 900, 1000, 1024, 1081, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      const caixas = [];
+      for (const link of await page.locator('header :is(.navbar a, .header-btn a)').all()) {
+        if (await link.isVisible()) caixas.push({ nome: await link.innerText(), ...(await link.boundingBox()) });
+      }
+      expect(caixas.length, `a ${width} px`).toBeGreaterThan(1);
+      const quebrados = await page.locator('header .navbar a:visible').evaluateAll((links) => links.filter((a) => {
+        const texto = [...a.childNodes].find((no) => no.nodeType === Node.TEXT_NODE && no.textContent.trim());
+        const faixa = document.createRange();
+        faixa.selectNode(texto);
+        return new Set([...faixa.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1;
+      }).map((a) => a.textContent.trim()));
+      expect(quebrados, `em duas linhas a ${width} px`).toEqual([]);
+      // O topo é fixo: o que passa da borda some, sem criar rolagem
+      expect(caixas.filter((c) => c.x < 0 || c.x + c.width > width).map((c) => c.nome), `fora da tela a ${width} px`).toEqual([]);
+      const juntos = caixas.flatMap((a, i) => caixas.slice(i + 1)
+        .filter((b) => a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1)
+        .map((b) => `${a.nome} e ${b.nome}`));
+      expect(juntos, `sobrepostos a ${width} px`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `rolagem lateral a ${width} px`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+for (const [slug, seletor] of [['puro-estilo', '#sm-banner button'], ['apresentacao-store', '#presentation .cta']]) {
+  test(`no ${slug}, o botão ${seletor} segue legível com o mouse em cima`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 812 });
+    await abrirProjeto(page, slug);
+    const botao = page.locator(seletor).first();
+    await botao.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await botao.hover();
+    await exigirContraste(page, botao, 4.5, 'com o mouse em cima');
+  });
+}
+
+test('no doctor-care, as bolinhas de cor não cobrem o texto da entrada', async ({ page }) => {
+  for (const width of [320, 375, 600, 768, 1024, 1200, 1279, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'doctor-care');
+    const cobertos = await page.evaluate(() => {
+      const bolinhas = [...document.querySelectorAll('.color-dot')].map((el) => el.getBoundingClientRect());
+      return [...document.querySelectorAll('nav a, #home :is(h4, h1, p)')].filter((el) => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(el);
+        return [...faixa.getClientRects()].some((t) => bolinhas.some((b) => b.left < t.right && t.left < b.right && b.top < t.bottom && t.top < b.bottom));
+      }).map((el) => el.textContent.trim().replace(/\s+/g, ' '));
+    });
+    expect(cobertos, `cobertos a ${width} px`).toEqual([]);
+  }
+});
+
+test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) => {
+  for (const width of [375, 1080, 1200, 1280, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'doggy');
+    const fora = await page.locator('#friends .friends-content').evaluate((cartao) => {
+      const { left, right } = cartao.getBoundingClientRect();
+      return [...cartao.children].filter((el) => el.getBoundingClientRect().right > right || el.getBoundingClientRect().left < left)
+        .map((el) => el.className || el.tagName);
+    });
+    expect(fora, `fora do cartão a ${width} px`).toEqual([]);
+  }
+});
+
+test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page }) => {
+  await abrirProjeto(page, 'encarte');
+  const sobra = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) =>
+    logo.viewBox.baseVal.width - Math.max(...[...logo.querySelectorAll('text')].map((t) => t.getBBox().x + t.getBBox().width))));
+  expect(sobra).toHaveLength(2);
+  for (const espaco of sobra) expect(espaco).toBeGreaterThanOrEqual(0);
+});
 
 test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 812 });
@@ -336,7 +418,7 @@ test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', a
     await page.locator(`[data-theme="theme-${tema}"]`).click();
     await expect(page.locator('#badge-preview')).toHaveClass(new RegExp(`theme-${tema}`));
     for (const [id, minimo] of [['userName', 3], ['userProfession', 4.5], ['userLogin', 4.5], ['current-bu', 4.5]]) {
-      expect(await piorContraste(page, page.locator(`#${id}`)), `${id} no tema ${tema}`).toBeGreaterThanOrEqual(minimo);
+      await exigirContraste(page, page.locator(`#${id}`), minimo, `${id} no tema ${tema}`);
     }
   }
 });
@@ -360,7 +442,7 @@ for (const slug of ['transportation', 'car-rental']) {
       await page.setViewportSize({ width, height: 812 });
       await abrirProjeto(page, slug);
       for (const [seletor, minimo] of [['h1', 3], ['h1 span', 3], ['p', 4.5]]) {
-        expect(await piorContraste(page, page.locator(`.home .text ${seletor}`)), `${seletor} a ${width} px`).toBeGreaterThanOrEqual(minimo);
+        await exigirContraste(page, page.locator(`.home .text ${seletor}`), minimo, `${seletor} a ${width} px`);
       }
     }
   });

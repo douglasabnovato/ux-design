@@ -91,7 +91,12 @@ header {
   display: none;
 }
 
+.header-btn {
+  white-space: nowrap;
+}
+
 .header-btn a {
+  display: inline-block;
   padding: 10px 20px;
   color: var(--text-color);
   font-weight: 500;
@@ -105,6 +110,18 @@ header {
 
 .header-btn .sign-in:hover {
   background: var(--main-color);
+}
+
+/* Entre o celular e a tela larga, a margem menor deixa o menu e os dois botões numa linha só */
+@media (max-width: 1080px) {
+  header {
+    padding: 15px 24px;
+  }
+
+  .navbar a {
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
 }
 
 /* Home */
@@ -449,8 +466,13 @@ header {
 
 @media screen and (max-width: 991px) {
   header {
-    padding: 18px 40px;
+    padding: 18px 24px;
   }
+
+  .navbar a {
+    font-size: 0.9rem;
+  }
+
   section {
     padding: 80px 40px;
   }
