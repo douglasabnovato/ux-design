@@ -29,7 +29,7 @@ button, a, label { cursor: pointer; }
 .busca input { min-width: 0; border: 0; outline: 0; font: inherit; font-size: 1.1rem; width: 100%; background: transparent; }
 .busca:focus-within { outline: 3px solid var(--button); }
 .topo__sacola { position: relative; background: none; border: 0; margin-left: 32px; padding: 4px; }
-.topo__qtd { position: absolute; top: -4px; right: -8px; background: var(--button); color: #fff; font-size: 12px; font-weight: 700; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; text-align: center; }
+.topo__qtd { position: absolute; top: -4px; right: -8px; background: #d60000; color: #fff; font-size: 12px; font-weight: 700; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; text-align: center; }
 
 /* Produto */
 .produto { display: grid; grid-template-columns: 37.5% 62.5%; align-items: center; }

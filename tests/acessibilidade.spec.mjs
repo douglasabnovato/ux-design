@@ -289,3 +289,79 @@ test('um botão posto em espera 2 vezes volta com o texto e o nome originais', a
 test('os projetos que a CI baixa estão todos aqui', () => {
   expect(OBRIGATORIOS.filter((slug) => !PROJETOS.includes(slug))).toEqual([]);
 });
+
+// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande)]
+for (const [slug, seletor, minimo] of [
+  ['apresentacao-coffee', '.limonada-bean-info :is(h1, h2, li, p, .pedir-item)', 4.5],
+  ['apresentacao-coffee', '[data-degustacao]', 4.5],
+  ['our-coffee', '.w3-display-middle > .w3-text-white', 3],
+  ['our-coffee', '.w3-display-bottomright > .w3-text-white', 4.5],
+  ['catalogo-cafeteria', '.high-content > span', 4.5],
+  ['catalogo-cafeteria', '.hero-content h1', 3],
+  ['catalogo-cafeteria', '.btn-hero', 4.5],
+  ['meus-treinos', '.hero p', 4.5],
+  ['meus-treinos', '.grupo span', 3],
+  ['meus-treinos', '.grupo small', 4.5],
+  ['clube-crf', ':is(#heroButton, .section-celebracao__cta, .section-parceria__cta)', 4.5],
+  ['clube-crf', ':is(.section-emocao__bullet, .section-celebracao__card, .section-novidades__card) h3', 4.5],
+  ['clube-crf', '.section-beneficios__icon', 4.5],
+  ['clube-spfc', '.company .section-text', 4.5],
+  ['clube-spfc', ':is(.gallery, .form-section, .lp-footer__cta-copy) .section-kicker', 4.5],
+  ['puro-estilo', '#sm-banner :is(h2, h4, span, button)', 4.5],
+  ['puro-estilo', '#banner3 :is(h2, h3)', 3],
+  ['puro-estilo', ':is(.main-text h5, #banner-off h4, .fav-contador, .col-3 > p, section[aria-label^="Páginas"] a[style*="background"])', 4.5],
+  ['doctor-care', ':is(#home header h4, #home .stat p)', 4.5],
+  ['livraria', '.hero h1', 3],
+  ['livraria', ':is(.hero p, .rank-badge)', 4.5],
+  ['espetinho-de-minas', '.badge-status', 4.5],
+  ['rocket-shoes', '#sacola-qtd', 4.5],
+]) {
+  test(`no ${slug}, o texto ${seletor} passa no pior ponto do fundo`, async ({ page }) => {
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      await expect(page.locator(seletor).first()).toBeVisible();
+      for (const texto of await page.locator(seletor).all()) {
+        expect(await piorContraste(page, texto), `"${await texto.innerText()}" a ${width} px`).toBeGreaterThanOrEqual(minimo);
+      }
+    }
+  });
+}
+
+test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 812 });
+  await abrirProjeto(page, 'cracha-virtual');
+  await expect(page.locator('#current-bu')).toBeVisible();
+  for (const tema of ['green', 'blue', 'purple', 'orange']) {
+    await page.locator(`[data-theme="theme-${tema}"]`).click();
+    await expect(page.locator('#badge-preview')).toHaveClass(new RegExp(`theme-${tema}`));
+    for (const [id, minimo] of [['userName', 3], ['userProfession', 4.5], ['userLogin', 4.5], ['current-bu', 4.5]]) {
+      expect(await piorContraste(page, page.locator(`#${id}`)), `${id} no tema ${tema}`).toBeGreaterThanOrEqual(minimo);
+    }
+  }
+});
+
+test('no apresentacao-coffee, as palavras do rodapé não passam por cima do botão', async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'apresentacao-coffee');
+    const botao = await page.locator('[data-degustacao]').boundingBox();
+    for (const palavra of await page.locator('.coffee-footer .word').all()) {
+      const { y, height } = await palavra.boundingBox();
+      expect(y + height, `"${await palavra.textContent()}" a ${width} px`).toBeLessThanOrEqual(botao.y);
+    }
+  }
+});
+
+for (const slug of ['transportation', 'car-rental']) {
+  test(`no ${slug}, o texto da entrada passa no pior ponto, mesmo onde a foto fica atrás`, async ({ page }) => {
+    await page.route(/scrollreveal/i, (rota) => rota.fulfill({ contentType: 'text/javascript', body: 'window.ScrollReveal = () => ({ reveal() {} });' }));
+    for (const width of [375, 800, 1024, 1280, 1600]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      for (const [seletor, minimo] of [['h1', 3], ['h1 span', 3], ['p', 4.5]]) {
+        expect(await piorContraste(page, page.locator(`.home .text ${seletor}`)), `${seletor} a ${width} px`).toBeGreaterThanOrEqual(minimo);
+      }
+    }
+  });
+}

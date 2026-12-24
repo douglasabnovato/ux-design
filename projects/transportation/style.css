@@ -121,13 +121,24 @@ header {
   grid-template-columns: repeat(2, 1fr);
 }
 
+/* A foto fica atrás do texto em tela larga: o painel claro, como o do formulário, separa os dois */
+@media screen and (min-width: 769px) {
+  .text {
+    justify-self: start;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-left: -1.25rem;
+  }
+}
+
 .text h1 {
   font-size: 3.5rem;
   letter-spacing: 2px;
 }
 
 .text span {
-  color: var(--main-color);
+  color: #d63a1c; /* a cor principal, num tom que passa de 3:1 */
 }
 
 .text p {
@@ -381,14 +392,14 @@ header {
 
 /* Newsletter */
 .newsletter {
-  background: linear-gradient(to top right, #c2330f, #a85b00);
+  background: linear-gradient(to top right, #fe5b3d, #ffac38);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .newsletter h2 {
-  color: #fff;
+  color: #1a1a1a;
   font-size: 1.8rem;
 }
 

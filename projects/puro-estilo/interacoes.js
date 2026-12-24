@@ -164,7 +164,7 @@ function ligarPaginacao() {
       numeros.forEach((a, i) => {
         if (i === p) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
-        a.style.background = i === p ? "#e91e63" : "";
+        a.style.background = i === p ? "#d81b60" : "";
         a.style.color = i === p ? "#fff" : "";
       });
       if (rolar) grade.scrollIntoView({ behavior: "smooth", block: "start" });
