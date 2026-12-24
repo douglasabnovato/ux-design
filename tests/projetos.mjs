@@ -13,3 +13,9 @@ export async function abrirProjeto(page, slug) {
   const resposta = await page.goto(`/projects/${slug}/`);
   expect(resposta.status(), `/projects/${slug}/ abre`).toBe(200);
 }
+
+// Leva cada transição de CSS ao fim e desliga as próximas: no meio da troca de cor, o axe mediria um tom que ninguém lê.
+export async function pararTransicoes(page) {
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+  await page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).forEach((a) => a.finish()));
+}

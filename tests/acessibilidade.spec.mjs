@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -13,6 +13,7 @@ function resumo(violacoes) {
 test('o catálogo não tem violações do axe', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.project-card').first()).toBeVisible();
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -21,6 +22,7 @@ test('o catálogo filtrado por setor não tem violações do axe', async ({ page
   await page.goto('/');
   await page.locator('#filtros .filtro').nth(1).click();
   await expect(page.locator('#filtros .filtro').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -29,6 +31,7 @@ test('o case aberto não tem violações do axe', async ({ page }) => {
   await page.goto('/');
   await page.locator('.project-card__case').first().click();
   await expect(page.locator('#modalCase')).toBeVisible();
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).include('#modalCase').analyze();
   expect(resumo(violations)).toEqual([]);
 });
@@ -54,6 +57,7 @@ test.describe('com movimento normal', () => {
     await page.clock.install();
     await page.goto('/');
     await expect(page.locator('#heroPausa')).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).include('#heroCarousel').analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -66,6 +70,7 @@ for (const slug of projetosComCase) {
   test(`a página do projeto ${slug} não tem violações do axe`, async ({ page }) => {
     await abrirProjeto(page, slug);
     await page.waitForLoadState('load');
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -82,6 +87,7 @@ for (const slug of PROJETOS) {
       await page.waitForLoadState('load');
       // O ScrollReveal esconde o que está fora da tela, e o axe não mede o que está escondido.
       await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
+      await pararTransicoes(page);
       const { violations } = await new AxeBuilder({ page }).withTags(REGRAS).analyze();
       expect({ largura, violacoes: resumo(violations) }).toEqual({ largura, violacoes: [] });
     }
@@ -151,6 +157,7 @@ for (const [slug, controle, resultado] of ABERTOS) {
     await abrirProjeto(page, slug);
     await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -172,6 +179,7 @@ for (const slug of ['doctor-care', 'doggy', 'livraria', 'login-form', 'puro-esti
     await page.setViewportSize({ width: 375, height: 812 });
     await abrirProjeto(page, slug);
     await page.addStyleTag({ content: '[data-sr-id] { opacity: 1 !important; visibility: visible !important; }' });
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withRules(['target-size']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -189,6 +197,7 @@ for (const [slug, controles, resultado] of SEGUNDO_TOQUE) {
     await abrirProjeto(page, slug);
     for (const controle of controles) await page.locator(controle).first().click();
     await expect(page.locator(resultado).first()).toBeVisible();
+    await pararTransicoes(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(resumo(violations)).toEqual([]);
   });
@@ -199,9 +208,8 @@ test('no marido-de-aluguel, o botão do WhatsApp passa no contraste com o mouse 
   const botao = page.locator('a[href^="https://wa.me"].w-full').first();
   const antes = await botao.evaluate((b) => getComputedStyle(b).backgroundColor);
   await botao.hover();
-  // Espera a troca de cor terminar: sem isso o axe poderia medir a cor de antes
   await expect(botao).not.toHaveCSS('background-color', antes);
-  await botao.evaluate((b) => Promise.all(b.getAnimations().map((a) => a.finished)));
+  await pararTransicoes(page);
   const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
   expect(resumo(violations)).toEqual([]);
 });
