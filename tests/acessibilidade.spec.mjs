@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, pararTransicoes, piorContraste } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -216,6 +216,16 @@ test('no marido-de-aluguel, o botão do WhatsApp passa no contraste com o mouse 
   const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
   expect(resumo(violations)).toEqual([]);
 });
+
+for (const largura of [320, 375, 1280]) {
+  test(`no marido-de-aluguel, o texto do Instagram passa no pior ponto do degradê, a ${largura} px`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 812 });
+    await abrirProjeto(page, 'marido-de-aluguel');
+    const botao = page.locator('a[href*="instagram.com"]').first();
+    await expect(botao, 'o Tailwind precisa carregar').toHaveCSS('background-image', /linear-gradient/);
+    for (const texto of await botao.locator('div > span').all()) expect(await piorContraste(page, texto)).toBeGreaterThanOrEqual(4.5);
+  });
+}
 
 test('um botão posto em espera 2 vezes volta com o texto e o nome originais', async ({ page }) => {
   await abrirProjeto(page, 'rocket-nfts');

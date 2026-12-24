@@ -14,6 +14,43 @@ export async function abrirProjeto(page, slug) {
   expect(resposta.status(), `/projects/${slug}/ abre`).toBe(200);
 }
 
+// Pior contraste de um texto sobre degradê ou foto, onde o axe só responde "incompleto": esconde as letras,
+// fotografa o fundo e compara a cor do texto com cada ponto atrás dele. Devolve o menor valor, não a média.
+export async function piorContraste(page, texto) {
+  await texto.scrollIntoViewIfNeeded();
+  const { cor, caixa } = await texto.evaluate((el) => {
+    const faixa = document.createRange();
+    faixa.selectNodeContents(el);
+    const { x, y, width, height } = faixa.getBoundingClientRect();
+    return { cor: getComputedStyle(el).color, caixa: { x, y, width, height } };
+  });
+  const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; transition: none !important; }' });
+  const foto = (await page.screenshot({ clip: caixa })).toString('base64');
+  await esconder.evaluate((el) => el.remove());
+  return page.evaluate(async ([png, corTexto]) => {
+    const imagem = new Image();
+    imagem.src = `data:image/png;base64,${png}`;
+    await imagem.decode();
+    const tela = document.createElement('canvas');
+    tela.width = imagem.width;
+    tela.height = imagem.height;
+    const ctx = tela.getContext('2d', { willReadFrequently: true });
+    const luz = (r, g, b) => [r, g, b].map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+      .reduce((soma, v, i) => soma + v * [0.2126, 0.7152, 0.0722][i], 0);
+    ctx.fillStyle = corTexto;
+    ctx.fillRect(0, 0, 1, 1);
+    const letra = luz(...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3));
+    ctx.drawImage(imagem, 0, 0);
+    const pontos = ctx.getImageData(0, 0, tela.width, tela.height).data;
+    let pior = Infinity;
+    for (let i = 0; i < pontos.length; i += 4) {
+      const fundo = luz(pontos[i], pontos[i + 1], pontos[i + 2]);
+      pior = Math.min(pior, (Math.max(letra, fundo) + 0.05) / (Math.min(letra, fundo) + 0.05));
+    }
+    return pior;
+  }, [foto, cor]);
+}
+
 // Leva cada transição de CSS ao fim e desliga as próximas: no meio da troca de cor, o axe mediria um tom que ninguém lê.
 export async function pararTransicoes(page) {
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
