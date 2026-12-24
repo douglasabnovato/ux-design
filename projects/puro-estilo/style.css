@@ -930,11 +930,13 @@ small {
 
 #banner3 h2 {
   color: #fff;
+  font-size: 1.5rem;
   font-weight: 900;
 }
 
 #banner3 h3 {
   color: #ffd0cc;
+  font-size: 1.17rem;
   font-weight: 800;
 }
 

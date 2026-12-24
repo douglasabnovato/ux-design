@@ -290,8 +290,8 @@ test('os projetos que a CI baixa estão todos aqui', () => {
   expect(OBRIGATORIOS.filter((slug) => !PROJETOS.includes(slug))).toEqual([]);
 });
 
-// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande)]
-for (const [slug, seletor, minimo] of [
+// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande), larguras]
+for (const [slug, seletor, minimo, larguras = [375, 1280]] of [
   ['apresentacao-coffee', '.limonada-bean-info :is(h1, h2, li, p, .pedir-item)', 4.5],
   ['apresentacao-coffee', '[data-degustacao]', 4.5],
   ['our-coffee', '.w3-display-middle > .w3-text-white', 3],
@@ -315,9 +315,15 @@ for (const [slug, seletor, minimo] of [
   ['livraria', ':is(.hero p, .rank-badge)', 4.5],
   ['espetinho-de-minas', '.badge-status', 4.5],
   ['rocket-shoes', '#sacola-qtd', 4.5],
+  ['apresentacao-store', '#presentation h1', 3],
+  ['apresentacao-store', '#presentation .cta', 4.5],
+  ['form-carreira-tech', ':is(.btn-next, .step-item.active)', 4.5],
+  ['form-visita-a-obra', '.cta-button', 4.5],
+  ['login-form', '.form-right .subtitulo', 4.5, [800, 1280]], // no celular, a foto não aparece
+  ['school', '.hero__texto > p', 4.5],
 ]) {
   test(`no ${slug}, o texto ${seletor} passa no pior ponto do fundo`, async ({ page }) => {
-    for (const width of [375, 1280]) {
+    for (const width of larguras) {
       await page.setViewportSize({ width, height: 812 });
       await abrirProjeto(page, slug);
       await expect(page.locator(seletor).first()).toBeVisible();
@@ -347,6 +353,22 @@ for (const slug of ['transportation', 'car-rental']) {
     }
   });
 }
+
+test('no doctor-care, as bolinhas de cor não cobrem o texto da entrada', async ({ page }) => {
+  for (const width of [320, 375, 600, 768, 1024, 1200, 1279, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'doctor-care');
+    const cobertos = await page.evaluate(() => {
+      const bolinhas = [...document.querySelectorAll('.color-dot')].map((el) => el.getBoundingClientRect());
+      return [...document.querySelectorAll('nav a, #home :is(h4, h1, p)')].filter((el) => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(el);
+        return [...faixa.getClientRects()].some((t) => bolinhas.some((b) => b.left < t.right && t.left < b.right && b.top < t.bottom && t.top < b.bottom));
+      }).map((el) => el.textContent.trim().replace(/\s+/g, ' '));
+    });
+    expect(cobertos, `cobertos a ${width} px`).toEqual([]);
+  }
+});
 
 test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) => {
   for (const width of [375, 1080, 1200, 1280, 1360, 1440]) {
