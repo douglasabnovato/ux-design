@@ -75,7 +75,7 @@ function ligar() {
   form.addEventListener("submit", cotar);
   document.querySelectorAll("[data-alugar]").forEach((botao) => {
     const box = botao.closest("[data-carro]");
-    botao.setAttribute("aria-label", `Alugar ${box.dataset.carro}`);
+    botao.setAttribute("aria-label", `Alugar agora: ${box.dataset.carro}`);
     botao.addEventListener("click", (e) => {
       e.preventDefault();
       reservar({ nome: box.dataset.carro, diaria: Number(box.dataset.diaria) });

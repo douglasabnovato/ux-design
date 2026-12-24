@@ -13,7 +13,7 @@ function desenharCarteira() {
   const b = document.getElementById("btn-carteira");
   b.classList.toggle("conectada", !!estado.carteira);
   document.getElementById("carteira-texto").textContent = estado.carteira ? `${estado.carteira} · ${estado.saldo.toFixed(2)} RKT` : "Conectar carteira";
-  b.setAttribute("aria-label", estado.carteira ? `Carteira conectada ${estado.carteira}, saldo ${estado.saldo.toFixed(2)} RKT. Clique para desconectar.` : "Conectar carteira");
+  b.setAttribute("aria-label", estado.carteira ? `${estado.carteira} · ${estado.saldo.toFixed(2)} RKT, carteira conectada. Clique para desconectar.` : "Conectar carteira");
 }
 
 /* Conecta (com espera simulada) ou pergunta se deve desconectar. */

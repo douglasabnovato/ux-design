@@ -4,7 +4,7 @@
  * em etapas com confirmação pelo WhatsApp e aviso para os botões do app,
  * que ainda está em lançamento. Restaurante e endereço são fictícios.
  */
-document.documentElement.style.setProperty("--lt-cor", "#069c54");
+document.documentElement.style.setProperty("--lt-cor", "#058648");
 
 const sacola = LT.criarSacola({ nomeLoja: "Sabor da Semana" });
 

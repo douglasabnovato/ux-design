@@ -137,4 +137,14 @@ mark { background: none; color: var(--color-logo); text-decoration: underline; }
   .news { border-right: 0; padding: 32px 0; border-bottom: 1px solid #333; }
   .mapa { padding: 32px 0; }
 }
+
+/* 320 px: os 3 números cabem lado a lado (#56). */
+@media (max-width: 374px) {
+  .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .numeros strong { font-size: 1.4rem; }
+}
+
 /* fim de style.css */
+
+/* Contraste com aviso, menu ou janela aberta. */
+.artista:hover, .artista[aria-pressed="true"] { background: #d23a30; }

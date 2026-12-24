@@ -77,7 +77,8 @@ async function carregar(usuario) {
 
 /* Troca a cor de fundo e anuncia a nova cor. */
 function generatebkg() {
-  const c = () => Math.floor(Math.random() * 256);
+  /* Até 110 em cada canal, o texto branco tem pelo menos 4,5:1. */
+  const c = () => Math.floor(Math.random() * 111);
   const cor = `rgb(${c()}, ${c()}, ${c()})`;
   document.querySelector(".box").style.background = cor;
   LT.aviso(`Nova cor de fundo: ${cor}`, "info", 2200);

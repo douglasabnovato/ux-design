@@ -54,11 +54,22 @@
   function carregando(botao, ativo, texto = "Enviando…") {
     if (!botao) return;
     if (ativo) {
-      botao.dataset.ltTexto = botao.innerHTML;
+      /* Chamado de novo durante a espera, só troca o texto: o original já está guardado. */
+      const primeira = botao.getAttribute("aria-busy") !== "true";
+      if (primeira) botao.dataset.ltTexto = botao.innerHTML;
       botao.innerHTML = `<span class="lt-giro" aria-hidden="true"></span>${texto}`;
       botao.disabled = true;
       botao.setAttribute("aria-busy", "true");
+      /* O nome lido acompanha o texto que aparece; o anterior volta no fim. */
+      if (botao.hasAttribute("aria-label")) {
+        if (primeira) botao.dataset.ltNome = botao.getAttribute("aria-label");
+        botao.setAttribute("aria-label", texto);
+      }
     } else {
+      if (botao.dataset.ltNome) {
+        botao.setAttribute("aria-label", botao.dataset.ltNome);
+        delete botao.dataset.ltNome;
+      }
       if (botao.dataset.ltTexto) botao.innerHTML = botao.dataset.ltTexto;
       botao.disabled = false;
       botao.removeAttribute("aria-busy");
@@ -287,6 +298,8 @@
   /* Coloca um estado vazio amigável dentro de um contêiner de lista. */
   function vazio(container, { titulo = "Nada por aqui ainda", texto = "", acao, rotuloAcao = "Limpar filtros" } = {}) {
     container.innerHTML = "";
+    /* Dentro de ul ou ol, só cabe li: o aviso entra num item. */
+    const naLista = /^[UO]L$/.test(container.tagName);
     const box = document.createElement("div");
     box.className = "lt-vazio";
     box.setAttribute("role", "status");
@@ -301,7 +314,11 @@
       b.addEventListener("click", acao);
       box.appendChild(b);
     }
-    container.appendChild(box);
+    if (naLista) {
+      const item = document.createElement("li");
+      item.appendChild(box);
+      container.appendChild(item);
+    } else container.appendChild(box);
     return box;
   }
 
@@ -339,14 +356,14 @@
   }
 
   /* Sacola de compras simulada: botão flutuante, gaveta lateral, quantidades e pedido. */
-  function criarSacola({ nomeLoja = "Loja", botaoExistente = null, contador = null, aoMudar } = {}) {
+  function criarSacola({ nomeLoja = "Loja", botaoExistente = null, rotulo = "Abrir sacola", contador = null, aoMudar } = {}) {
     const itens = new Map();
     let botao = botaoExistente;
     if (!botao) {
       botao = document.createElement("button");
       botao.type = "button";
       botao.className = "lt-sacola-botao";
-      botao.innerHTML = `<span aria-hidden="true">🛍</span><span class="lt-sacola-botao__texto">Sacola</span><span class="lt-sacola-botao__qtd">0</span>`;
+      botao.innerHTML = `<span aria-hidden="true">🛍</span><span class="lt-sacola-botao__texto">Sacola</span> <span class="lt-sacola-botao__qtd">0</span>`;
       document.body.appendChild(botao);
     }
     botao.setAttribute("aria-haspopup", "dialog");
@@ -398,7 +415,7 @@
       const qtdBotao = botao.querySelector(".lt-sacola-botao__qtd");
       if (qtdBotao) qtdBotao.textContent = q;
       if (contador) contador.textContent = q;
-      botao.setAttribute("aria-label", `Abrir sacola, ${q} ${q === 1 ? "item" : "itens"}`);
+      botao.setAttribute("aria-label", `${rotulo}, ${q} ${q === 1 ? "item" : "itens"}`);
       if (aoMudar) aoMudar(q, total());
     }
 

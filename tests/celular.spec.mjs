@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { abrirProjeto } from './projetos.mjs';
 
 // #56: as páginas dos 5 projetos com case no celular, sem rolagem horizontal e sem violações do axe (WCAG A e AA).
 test.use({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
@@ -8,7 +9,7 @@ const projetosComCase = ['uma-franquia', 'edificacoes-3d', 'marceneiro-rpc', 're
 
 for (const slug of projetosComCase) {
   test(`em 375 px, a página do projeto ${slug} cabe na tela e não tem violações do axe`, async ({ page }) => {
-    await page.goto(`/projects/${slug}/`);
+    await abrirProjeto(page, slug);
     await page.waitForLoadState('load');
 
     const { conteudo, tela, fora } = await page.evaluate(() => {

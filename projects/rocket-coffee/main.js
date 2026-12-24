@@ -67,7 +67,7 @@ function renderProducts() {
                 </p>
                 <div class="card-footer">
                     <div class="price-container">
-                        <span style="font-size: 1.2rem; color: var(--primary-purple);">R$</span>
+                        <span style="font-size: 1.2rem; color: #8571ca;">R$</span>
                         <span class="price">${product.price.toFixed(2)}</span>
                     </div>
                     <button class="btn-details" type="button" aria-label="Ver detalhes de ${product.name}" onclick="abrirDetalhes('${product.id}')">Detalhes</button>

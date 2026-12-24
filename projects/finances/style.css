@@ -293,3 +293,17 @@ footer{
 .remover:hover { background: rgba(233, 41, 88, 0.1); }
 td.vazio { padding: 2rem 1rem; text-align: center; color: #969cb3; }
 /* Fim dos ajustes de interação. */
+
+/* Contraste: a mesma cor, no tom que dá 4,5:1 (3:1 em texto grande). */
+a { color: #357b1c; }
+.card.total { background: #357b1c; }
+#data-table { color: #6b7494; }
+td.vazio { color: #2a3150; }
+footer { opacity: 1; }
+
+/* Contraste com aviso, menu ou janela aberta. */
+a:hover { color: #2a6116; }
+.input-group .help { opacity: 1; color: #5f6670; }
+.button.cancel { opacity: 1; color: #c02020; border-color: #c02020; }
+button { background: #357b1c; }
+.remover { background: none; }

@@ -65,7 +65,7 @@ function ligar() {
   form.addEventListener("submit", buscar);
   cards.forEach((card) => {
     const botao = card.querySelector("[data-aceitar]");
-    botao.setAttribute("aria-label", `Quero o frete ${card.dataset.frete}`);
+    botao.setAttribute("aria-label", `Quero este frete: ${card.dataset.frete}`);
     botao.addEventListener("click", (e) => {
       e.preventDefault();
       aceitar(card);

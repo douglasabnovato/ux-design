@@ -63,11 +63,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const tops = state.biblioteca.filter(l => l.top_seller).slice(0, 6);
     if (dom.gridMaisVendidos) {
         dom.gridMaisVendidos.innerHTML = tops.map((livro, index) => `
-            <article class="card-mais-vendido" role="button" tabindex="0" aria-label="Ver detalhes de ${livro.titulo}" onclick="abrirModal(${livro.id})">
+            <article class="card-mais-vendido" onclick="abrirModal(${livro.id})">
                 <div class="rank-badge">${index + 1}</div>
-                <img src="${livro.capa_url}" alt="${livro.titulo}">
+                <img src="${livro.capa_url}" alt="">
                 <div class="book-info">
-                    <h3 class="livro-titulo-sm">${livro.titulo}</h3>
+                    <h3 class="livro-titulo-sm"><button type="button" class="livro-abrir" aria-haspopup="dialog">${livro.titulo}</button></h3>
                     <p class="valor-promo">R$ ${formatarPreco(livro.preco_promocional)}</p>
                 </div>
             </article>
@@ -91,14 +91,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     dom.gridCatalogo.innerHTML = lista.map((livro, index) => `
-        <article class="livro-card" style="animation-delay: ${index * 0.05}s; opacity: 1;" role="button" tabindex="0" aria-label="Ver detalhes de ${livro.titulo}" onclick="abrirModal(${livro.id})">
+        <article class="livro-card" style="animation-delay: ${index * 0.05}s; opacity: 1;" onclick="abrirModal(${livro.id})">
             ${livro.top_seller ? '<span class="badge-top">Top Seller</span>' : ""}
-            <img src="${livro.capa_url}" alt="${livro.titulo}" loading="lazy">
+            <img src="${livro.capa_url}" alt="" loading="lazy">
             <div class="preco-container">
                 <p class="valor-original">R$ ${livro.preco_original.toFixed(2)}</p>
                 <p class="valor-promo">R$ ${formatarPreco(livro.preco_promocional)}</p>
             </div>
-            <h3 class="livro-titulo">${livro.titulo}</h3>
+            <h3 class="livro-titulo"><button type="button" class="livro-abrir" aria-haspopup="dialog">${livro.titulo}</button></h3>
             <div class="amazon-rating">
                 ${"★".repeat(Math.floor(livro.estrelas))}${"☆".repeat(5 - Math.floor(livro.estrelas))}
                 <span>(${livro.avaliacoes.toLocaleString()})</span>
@@ -274,11 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && dom.modal.style.display === "flex") fecharModal();
-      const card = e.target.closest && e.target.closest(".livro-card, .card-mais-vendido");
-      if (card && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        card.click();
-      }
     });
 
     const botaoReserva = document.querySelector(".nav-actions .btn-primary-sm");
