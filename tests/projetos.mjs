@@ -35,7 +35,7 @@ export async function piorContraste(page, texto) {
     const { x, y, width, height } = faixa.getBoundingClientRect();
     return { cor: getComputedStyle(el).color, caixa: { x, y, width, height } };
   });
-  const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; transition: none !important; }' });
+  const esconder = await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; transition: none !important; }' });
   const foto = (await page.screenshot({ clip: caixa })).toString('base64');
   await esconder.evaluate((el) => el.remove());
   return page.evaluate(async ([png, corTexto]) => {

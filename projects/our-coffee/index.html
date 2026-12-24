@@ -21,7 +21,8 @@
     .bgimg {
       background-position: center;
       background-size: cover;
-      background-image: url("./assets/coffeehouse.jpg");
+      /* O véu escuro mantém o texto branco legível nas partes claras da foto */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.56)), url("./assets/coffeehouse.jpg");
       min-height: 75%;
     }
 

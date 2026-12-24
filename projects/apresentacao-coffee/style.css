@@ -50,7 +50,7 @@ p {
 }
 
 #presentation {
-    background-image: url(./assets/coffee-0.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url(./assets/coffee-0.jpg);
     background-size: cover;
     background-position: top center;
     position: relative;
@@ -225,7 +225,7 @@ p {
     align-items: flex-start;
     justify-content: center;
     flex-direction: column;
-    background-image: linear-gradient(60deg, #e9e519b6 0%, #094900 100%);
+    background-image: linear-gradient(60deg, #4f5c00 0%, #094900 100%);
     color: white;
 }
 

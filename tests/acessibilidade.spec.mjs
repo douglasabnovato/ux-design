@@ -289,3 +289,53 @@ test('um botão posto em espera 2 vezes volta com o texto e o nome originais', a
 test('os projetos que a CI baixa estão todos aqui', () => {
   expect(OBRIGATORIOS.filter((slug) => !PROJETOS.includes(slug))).toEqual([]);
 });
+
+// Textos sobre foto ou degradê: [projeto, seletor, mínimo (3 só para letra grande)]
+for (const [slug, seletor, minimo] of [
+  ['apresentacao-coffee', '.limonada-bean-info :is(h1, h2, li, p, .pedir-item)', 4.5],
+  ['apresentacao-coffee', '[data-degustacao]', 4.5],
+  ['our-coffee', '.w3-display-middle > .w3-text-white', 3],
+  ['our-coffee', '.w3-display-bottomright > .w3-text-white', 4.5],
+  ['catalogo-cafeteria', '.high-content > span', 4.5],
+  ['catalogo-cafeteria', '.hero-content h1', 3],
+  ['catalogo-cafeteria', '.btn-hero', 4.5],
+  ['meus-treinos', '.hero p', 4.5],
+  ['meus-treinos', '.grupo span', 3],
+  ['meus-treinos', '.grupo small', 4.5],
+]) {
+  test(`no ${slug}, o texto ${seletor} passa no pior ponto do fundo`, async ({ page }) => {
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      await expect(page.locator(seletor).first()).toBeVisible();
+      for (const texto of await page.locator(seletor).all()) {
+        expect(await piorContraste(page, texto), `"${await texto.innerText()}" a ${width} px`).toBeGreaterThanOrEqual(minimo);
+      }
+    }
+  });
+}
+
+test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 812 });
+  await abrirProjeto(page, 'cracha-virtual');
+  await expect(page.locator('#current-bu')).toBeVisible();
+  for (const tema of ['green', 'blue', 'purple', 'orange']) {
+    await page.locator(`[data-theme="theme-${tema}"]`).click();
+    await expect(page.locator('#badge-preview')).toHaveClass(new RegExp(`theme-${tema}`));
+    for (const [id, minimo] of [['userName', 3], ['userProfession', 4.5], ['userLogin', 4.5], ['current-bu', 4.5]]) {
+      expect(await piorContraste(page, page.locator(`#${id}`)), `${id} no tema ${tema}`).toBeGreaterThanOrEqual(minimo);
+    }
+  }
+});
+
+test('no apresentacao-coffee, as palavras do rodapé não passam por cima do botão', async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'apresentacao-coffee');
+    const botao = await page.locator('[data-degustacao]').boundingBox();
+    for (const palavra of await page.locator('.coffee-footer .word').all()) {
+      const { y, height } = await palavra.boundingBox();
+      expect(y + height, `"${await palavra.textContent()}" a ${width} px`).toBeLessThanOrEqual(botao.y);
+    }
+  }
+});

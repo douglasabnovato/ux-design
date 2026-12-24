@@ -382,14 +382,14 @@ header {
 
 /* Newsletter */
 .newsletter {
-  background: linear-gradient(to top right, #c2330f, #a85b00);
+  background: linear-gradient(to top right, #fe5b3d, #ffac38);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .newsletter h2 {
-  color: #fff;
+  color: #1a1a1a;
   font-size: 1.8rem;
 }
 

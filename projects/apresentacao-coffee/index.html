@@ -15,9 +15,14 @@
   <meta property="og:url" content="https://douglasabnovato.github.io/ux-design/projects/apresentacao-coffee/" />
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/coffee.jpg" />
   <style>
-    .cta-final { text-align: center; margin: 32px 0 8px; }
+    /* As palavras animadas ocupam a parte de cima; o botão fica embaixo delas */
+    .coffee-footer { --palavras: 1.5em; }
+    .coffee-footer .word { top: calc(var(--palavras) / 2); }
+    .cta-final { text-align: center; padding-top: var(--palavras); margin-bottom: 8px; }
+    @media (max-width: 640px) { .coffee-footer { --palavras: 3em; } }
     .cta-final .cta, .pedir-item { display: inline-block; padding: .8rem 2rem; color: gold; background: transparent; border: .2rem solid gold; font: inherit; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .1rem; cursor: pointer; }
-    .cta-final .cta:hover, .pedir-item:hover { color: #111; background: gold; }
+    .cta-final .cta, .pedir-item:hover { color: #111; background: gold; }
+    .cta-final .cta:hover { color: gold; background: #111; }
     .pedir-item { margin-top: 16px; font-size: 1rem; padding: .6rem 1.4rem; }
   </style>
 </head>
