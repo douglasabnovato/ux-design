@@ -705,6 +705,7 @@ li:hover {
   #friends .friends-content {
     padding: 8rem 4.8rem;
     grid-template-columns: minmax(0, 1fr) 60rem;
+    column-gap: 3.2rem;
   }
 
   #friends h2 {

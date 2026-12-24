@@ -69,6 +69,12 @@ export async function pararTransicoes(page) {
   await page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).forEach((a) => a.finish()));
 }
 
+// Exige o contraste mínimo no pior ponto; o mínimo 3 só vale se a letra for grande na tela
+export async function exigirContraste(page, texto, minimo, nome) {
+  if (minimo < 4.5) expect(await letraGrande(texto), `${nome}: é letra grande`).toBe(true);
+  expect(await piorContraste(page, texto), nome).toBeGreaterThanOrEqual(minimo);
+}
+
 // Letra grande na WCAG: 24 px, ou 18,66 px em negrito. Só nela o contraste mínimo é 3, e não 4,5
 export const letraGrande = (texto) => texto.evaluate((el) => {
   const { fontSize, fontWeight } = getComputedStyle(el);

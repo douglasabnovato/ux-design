@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { OBRIGATORIOS, PROJETOS, abrirProjeto, letraGrande, pararTransicoes, piorContraste } from './projetos.mjs';
+import { OBRIGATORIOS, PROJETOS, abrirProjeto, exigirContraste, pararTransicoes, piorContraste } from './projetos.mjs';
 
 // Critério 8: axe no fluxo principal, com os dados reais de projects.json e em largura de desktop.
 // O site não tem tema escuro próprio (não há prefers-color-scheme no CSS), por isso só o claro.
@@ -328,8 +328,7 @@ for (const [slug, seletor, minimo, larguras = [375, 1280]] of [
       await abrirProjeto(page, slug);
       await expect(page.locator(seletor).first()).toBeVisible();
       for (const texto of await page.locator(seletor).all()) {
-        if (minimo < 4.5) expect(await letraGrande(texto), `"${await texto.innerText()}" é letra grande a ${width} px`).toBe(true);
-        expect(await piorContraste(page, texto), `"${await texto.innerText()}" a ${width} px`).toBeGreaterThanOrEqual(minimo);
+        await exigirContraste(page, texto, minimo, `"${await texto.innerText()}" a ${width} px`);
       }
     }
   });
@@ -345,12 +344,32 @@ for (const slug of ['transportation', 'car-rental']) {
         if (await link.isVisible()) caixas.push({ nome: await link.innerText(), ...(await link.boundingBox()) });
       }
       expect(caixas.length, `a ${width} px`).toBeGreaterThan(1);
+      const quebrados = await page.locator('header .navbar a:visible').evaluateAll((links) => links.filter((a) => {
+        const texto = [...a.childNodes].find((no) => no.nodeType === Node.TEXT_NODE && no.textContent.trim());
+        const faixa = document.createRange();
+        faixa.selectNode(texto);
+        return new Set([...faixa.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1;
+      }).map((a) => a.textContent.trim()));
+      expect(quebrados, `em duas linhas a ${width} px`).toEqual([]);
+      // O topo é fixo: o que passa da borda some, sem criar rolagem
+      expect(caixas.filter((c) => c.x < 0 || c.x + c.width > width).map((c) => c.nome), `fora da tela a ${width} px`).toEqual([]);
       const juntos = caixas.flatMap((a, i) => caixas.slice(i + 1)
         .filter((b) => a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1)
         .map((b) => `${a.nome} e ${b.nome}`));
       expect(juntos, `sobrepostos a ${width} px`).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `rolagem lateral a ${width} px`).toBeLessThanOrEqual(0);
     }
+  });
+}
+
+for (const [slug, seletor] of [['puro-estilo', '#sm-banner button'], ['apresentacao-store', '#presentation .cta']]) {
+  test(`no ${slug}, o botão ${seletor} segue legível com o mouse em cima`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 812 });
+    await abrirProjeto(page, slug);
+    const botao = page.locator(seletor).first();
+    await botao.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await botao.hover();
+    await exigirContraste(page, botao, 4.5, 'com o mouse em cima');
   });
 }
 
@@ -399,7 +418,7 @@ test('no cracha-virtual, os textos passam no pior ponto do fundo nos 4 temas', a
     await page.locator(`[data-theme="theme-${tema}"]`).click();
     await expect(page.locator('#badge-preview')).toHaveClass(new RegExp(`theme-${tema}`));
     for (const [id, minimo] of [['userName', 3], ['userProfession', 4.5], ['userLogin', 4.5], ['current-bu', 4.5]]) {
-      expect(await piorContraste(page, page.locator(`#${id}`)), `${id} no tema ${tema}`).toBeGreaterThanOrEqual(minimo);
+      await exigirContraste(page, page.locator(`#${id}`), minimo, `${id} no tema ${tema}`);
     }
   }
 });
@@ -423,7 +442,7 @@ for (const slug of ['transportation', 'car-rental']) {
       await page.setViewportSize({ width, height: 812 });
       await abrirProjeto(page, slug);
       for (const [seletor, minimo] of [['h1', 3], ['h1 span', 3], ['p', 4.5]]) {
-        expect(await piorContraste(page, page.locator(`.home .text ${seletor}`)), `${seletor} a ${width} px`).toBeGreaterThanOrEqual(minimo);
+        await exigirContraste(page, page.locator(`.home .text ${seletor}`), minimo, `${seletor} a ${width} px`);
       }
     }
   });
