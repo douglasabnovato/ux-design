@@ -389,6 +389,25 @@ test('no doctor-care, as bolinhas de cor não cobrem o texto da entrada', async 
   }
 });
 
+test('no dc-jardinagem, "Antes" e "Depois" aparecem inteiros, cada um na sua metade', async ({ page }) => {
+  for (const width of [320, 375, 768, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await abrirProjeto(page, 'dc-jardinagem');
+    const caixa = (alvo) => alvo.evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect();
+      return { left, right };
+    });
+    const quadro = await caixa(page.locator('#slider-control').locator('..'));
+    const foto = await caixa(page.locator('#slider-reveal'));
+    const antes = await caixa(page.getByText('Antes', { exact: true }));
+    const depois = await caixa(page.getByText('Depois', { exact: true }));
+    expect(depois.left, `"Depois" começa na foto, a ${width} px`).toBeGreaterThanOrEqual(foto.left);
+    expect(depois.right, `"Depois" termina na foto, a ${width} px`).toBeLessThanOrEqual(foto.right);
+    expect(antes.left, `"Antes" fica fora da foto do depois, a ${width} px`).toBeGreaterThanOrEqual(foto.right);
+    expect(antes.right, `"Antes" termina no quadro, a ${width} px`).toBeLessThanOrEqual(quadro.right);
+  }
+});
+
 test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) => {
   for (const width of [375, 1080, 1200, 1280, 1360, 1440]) {
     await page.setViewportSize({ width, height: 812 });

@@ -46,6 +46,13 @@
       };
     </script>
     <style type="text/css">
+      /* Comparador: "Depois" à esquerda e "Antes" à direita, cada legenda sobre a sua foto */
+      .comparador { position: relative; overflow: hidden; }
+      .comparador-depois { position: absolute; inset: 0 auto 0 0; width: 50%; overflow: hidden; }
+      .legenda-antes, .legenda-depois { position: absolute; }
+      .legenda-antes { right: 1.5rem; }
+      .legenda-depois { left: 1.5rem; }
+
       .slider-before {
         width: 50%;
       }
@@ -231,7 +238,7 @@
           Arraste o círculo central para comparar
         </p>
         <div
-          class="relative w-full aspect-video mx-auto overflow-hidden rounded-[2.5rem] shadow-2xl border-[12px] border-white group"
+          class="comparador w-full aspect-video mx-auto rounded-[2.5rem] shadow-2xl border-[12px] border-white group"
         >
           <div class="absolute inset-0">
             <img
@@ -240,13 +247,13 @@
               class="w-full h-full object-cover"
             />
             <span
-              class="absolute top-6 left-6 bg-black/75 backdrop-blur-md text-white px-4 py-2 rounded-lg text-xs font-black uppercase"
+              class="legenda-antes top-6 bg-black/75 backdrop-blur-md text-white px-4 py-2 rounded-lg text-xs font-black uppercase"
               >Antes</span
             >
           </div>
           <div
             id="slider-reveal"
-            class="absolute inset-0 z-10 w-1/2 overflow-hidden border-r-4 border-white"
+            class="comparador-depois z-10 border-r-4 border-white"
           >
             <img
               src="assets/jardim-1-depois.jpg"
@@ -254,7 +261,7 @@
               class="w-[800px] md:w-[896px] h-full max-w-none object-cover"
             />
             <span
-              class="absolute top-6 right-6 bg-secondary backdrop-blur-md text-white px-4 py-2 rounded-lg text-xs font-black uppercase"
+              class="legenda-depois top-6 bg-secondary backdrop-blur-md text-white px-4 py-2 rounded-lg text-xs font-black uppercase"
               >Depois</span
             >
           </div>
