@@ -339,3 +339,16 @@ test('no apresentacao-coffee, as palavras do rodapé não passam por cima do bot
     }
   }
 });
+
+for (const slug of ['transportation', 'car-rental']) {
+  test(`no ${slug}, o texto da entrada passa no pior ponto, mesmo onde a foto fica atrás`, async ({ page }) => {
+    await page.route(/scrollreveal/i, (rota) => rota.fulfill({ contentType: 'text/javascript', body: 'window.ScrollReveal = () => ({ reveal() {} });' }));
+    for (const width of [375, 800, 1024, 1280, 1600]) {
+      await page.setViewportSize({ width, height: 812 });
+      await abrirProjeto(page, slug);
+      for (const [seletor, minimo] of [['h1', 3], ['h1 span', 3], ['p', 4.5]]) {
+        expect(await piorContraste(page, page.locator(`.home .text ${seletor}`)), `${seletor} a ${width} px`).toBeGreaterThanOrEqual(minimo);
+      }
+    }
+  });
+}

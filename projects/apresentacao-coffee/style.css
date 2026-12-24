@@ -225,7 +225,7 @@ p {
     align-items: flex-start;
     justify-content: center;
     flex-direction: column;
-    background-image: linear-gradient(60deg, #4f5c00 0%, #094900 100%);
+    background-image: linear-gradient(60deg, #3f6212 0%, #094900 100%);
     color: white;
 }
 
