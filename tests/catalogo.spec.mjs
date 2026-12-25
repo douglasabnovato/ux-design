@@ -150,3 +150,12 @@ test('com movimento reduzido, o carrossel não gira e o botão Pausar fica escon
   await page.clock.runFor(13000);
   await expect(page.locator('.hero-carousel__dot').nth(0)).toHaveAttribute('aria-current', 'true');
 });
+
+test('a capa pré-carregada é a do primeiro destaque', async ({ page, request }) => {
+  await page.goto('/');
+  const capa = await page.locator('link[rel="preload"][as="image"]').getAttribute('href');
+  const projetos = await (await request.get('/projects.json')).json();
+  const lista = Array.isArray(projetos) ? projetos : projetos.projects;
+  expect(capa).toBe(lista.find((p) => p.destaque).image);
+  await expect(page.locator('#heroTrack img').first()).toHaveAttribute('src', capa);
+});
