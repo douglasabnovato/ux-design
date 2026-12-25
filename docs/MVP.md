@@ -31,7 +31,7 @@ Falta só o critério 9, que depende do responsável, com issues `depende-do-res
 
 ## Histórico
 
-- 25/12/2026 (na branch, ainda fora da `main`): as 5 capas do carrossel em WebP (de 1.086 KB para 292 KB) e a primeira pré-carregada, com teste. Lighthouse local, celular, 3 medidas de cada: LCP de 4,9 s para 2,2 s e nota de 82 para 98. No ar, antes da mudança: LCP de 2,9 s e nota 89. README com os ciclos antigos em `HISTORICO.md`.
+- 25/12/2026 (na branch, ainda fora da `main`): as 5 capas do carrossel em WebP (de 1.086 KB para 292 KB) e a primeira pré-carregada, com teste. Lighthouse local, celular, 3 medidas de cada: LCP de 4,9 s para 2,2 s e nota de 82 para 98. No ar, antes da mudança: LCP de 2,9 s e nota 89. Legenda do carrossel sobre faixa quase opaca, legível até sobre capa branca, com o título maior e os pontos fora do texto, com teste a 375 e 1366 px. README com os ciclos antigos em `HISTORICO.md`.
 - 19/11/2026: a sprint de 19/11 entrou na `main` (PR #55, `4bffb71`; CI run 44527849148 e Pages run 44527848625 verdes). O axe nos 5 cases (#48) e a saída dos `.skp` (#33) estão no site. Segue 9 de 10, com o critério 9 Parcial pelas decisões #31 e #46. Registrado em 24/11/2026 (#57).
 - 18/11/2026: segue 9 de 10. O axe passou a rodar também nas páginas dos 5 projetos com case (#48), com 25 testes Playwright no total. Os 29 `.skp` saíram do repositório (#33). Nada disso muda a contagem: o critério 9 segue Parcial pelas decisões #31 e #46.
 - 16/11/2026, 15h08: segue 9 de 10. O responsável ligou os alertas do Dependabot (antes a API respondia 403; engenharia#33, #45): 0 abertos e audit de produção com 0 vulnerabilidades. O critério 9 segue Parcial pelas decisões #31 e #46.

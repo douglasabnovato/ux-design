@@ -159,3 +159,31 @@ test('a capa pré-carregada é a do primeiro destaque', async ({ page, request }
   expect(capa).toBe(lista.find((p) => p.destaque).image);
   await expect(page.locator('#heroTrack img').first()).toHaveAttribute('src', capa);
 });
+
+for (const width of [375, 1366]) {
+  test(`a legenda do carrossel é legível até sobre uma capa branca, a ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('.hero-carousel__titulo').first()).toBeVisible();
+    const razoes = await page.locator('.hero-carousel__caption').first().evaluate((legenda) => {
+      const cor = (t) => t.match(/[\d.]+/g).map(Number);
+      const luz = (rgb) => rgb.slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const sobre = ([r, g, b, a = 1], fundo) => [r, g, b].map((v, i) => v * a + fundo[i] * (1 - a));
+      const faixa = sobre(cor(getComputedStyle(legenda).backgroundColor), [255, 255, 255]);
+      return [...legenda.children].map((el) => {
+        const fundo = sobre(cor(getComputedStyle(el).backgroundColor), faixa);
+        const [a, b] = [luz(cor(getComputedStyle(el).color)), luz(fundo)].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05);
+      });
+    });
+    expect(razoes.length).toBe(3);
+    for (const razao of razoes) expect(razao).toBeGreaterThanOrEqual(4.5);
+    /* Os pontos do carrossel não passam por cima do texto */
+    const texto = await page.locator('.hero-carousel__caption p').nth(1).boundingBox();
+    const pontos = await page.locator('#heroDots').boundingBox();
+    expect(texto.y + texto.height <= pontos.y || texto.x + texto.width <= pontos.x).toBe(true);
+    /* O título é maior que a descrição */
+    const tamanhos = await page.locator('.hero-carousel__caption p').evaluateAll((els) => els.slice(0, 2).map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    expect(tamanhos[0]).toBeGreaterThan(tamanhos[1]);
+  });
+}

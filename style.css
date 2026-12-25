@@ -135,8 +135,13 @@ body.sem-rolagem {
   right: 0;
   bottom: 0;
   z-index: 2;
-  padding: 40px 48px;
-  max-width: 640px;
+  padding: 24px 48px 40px;
+  /* Faixa quase opaca: o texto se lê sobre qualquer capa, até uma toda branca */
+  background: rgba(10, 14, 39, 0.9);
+}
+
+.hero-carousel__caption p {
+  max-width: 544px;
 }
 
 .hero-carousel__badge {
@@ -153,7 +158,8 @@ body.sem-rolagem {
   text-transform: uppercase;
 }
 
-.hero-carousel__titulo {
+/* Mais específico que ".hero-carousel__caption p", que deixava o título pequeno e apagado */
+.hero-carousel__caption .hero-carousel__titulo {
   font-size: clamp(1.5rem, 3vw, 2.4rem);
   color: var(--text-light);
   margin-bottom: 10px;
@@ -830,7 +836,7 @@ body.sem-rolagem {
   body { padding: 28px 16px; }
   .header { margin-bottom: 32px; }
   .hero-carousel { aspect-ratio: 4 / 5; margin-bottom: 36px; }
-  .hero-carousel__caption { padding: 24px 20px; }
+  .hero-carousel__caption { padding: 20px 20px 44px; }
   .hero-carousel__nav { width: 36px; height: 36px; font-size: 1.1rem; }
   .projects-grid { grid-template-columns: 1fr; gap: 18px; }
   .project-card__content { padding: 18px 18px 16px; }
