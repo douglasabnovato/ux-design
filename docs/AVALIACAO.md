@@ -1,5 +1,7 @@
 # Avaliação — ux-design
 
+> **Registro histórico, de 31/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data: 31/10/2026 · Base: `94977ba`.
 
 ## Evidências
