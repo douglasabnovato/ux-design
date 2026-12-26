@@ -92,6 +92,8 @@ header {
 
 /* Adicionar ao final do arquivo ou na seção Header - CSS */
 @media (max-width: 768px) {
+  /* Em tela estreita o menu ocupa até 292 px: ele rola com a página, para não cobrir o texto */
+  header { position: static; }
   .nav {
     flex-direction: column;
     padding: 16px;

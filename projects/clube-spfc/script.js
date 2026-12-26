@@ -48,11 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (clickedOutside) closeMenu();
     });
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-        menuToggle.focus();
-      }
+    /* Esc fecha, o foco não vai para trás do menu e girar o celular fecha (lt-teclado.js). */
+    ltMenu({
+      botao: menuToggle,
+      painel: mainNavigation,
+      aberto: () => mainNavigation.classList.contains("is-open"),
+      fechar: closeMenu,
     });
   }
 

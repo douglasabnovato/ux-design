@@ -15,10 +15,16 @@
     const topo = document.querySelector("[data-lt-topo]");
     if (!topo) return;
     const raiz = document.documentElement;
-    const medir = () => raiz.style.setProperty("--lt-topo", `${topo.offsetHeight}px`);
+    /* Só conta a parte que fica presa: com top negativo, um pedaço rola para fora; sem prender, nada cobre a página. */
+    const medir = () => {
+      const { position, top } = getComputedStyle(topo);
+      const preso = position === "static" || position === "relative" ? 0 : topo.offsetHeight + Math.min(0, parseFloat(top) || 0);
+      raiz.style.setProperty("--lt-topo", `${preso}px`);
+    };
     medir();
     raiz.classList.add("lt-com-topo");
     new ResizeObserver(medir).observe(topo);
+    window.addEventListener("resize", medir);
 
     /* O campo de texto longo ignora a folga do CSS quando recebe o foco: aqui ele também sai de trás do cabeçalho. */
     document.addEventListener("focusin", ({ target }) => {

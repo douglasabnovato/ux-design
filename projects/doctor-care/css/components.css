@@ -44,7 +44,9 @@
 }
 
 /* Garante que o seletor apareça sobre o menu mobile */
+/* Preso na tela: com a página rolada, o foco nas cores levaria a página de volta ao topo */
 body.menu-expanded #color-picker {
+  position: fixed;
   visibility: visible;
   z-index: 101;
 }

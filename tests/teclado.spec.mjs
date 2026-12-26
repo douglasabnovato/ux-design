@@ -71,6 +71,8 @@ const MENUS = [
   { slug: 'watches', botao: '#nav-toggle', painel: '#nav-menu', cobre: true },
   { slug: 'restaurante', botao: '[aria-controls="mySidebar"]', painel: '#mySidebar', cobre: true },
   { slug: 'doctor-care', botao: '.open-menu', painel: '#navigation .menu', cobre: true },
+  { slug: 'clube-crf', botao: '#menuToggle', painel: '#main-navigation', cobre: true },
+  { slug: 'clube-spfc', botao: '#menuToggle', painel: '#main-navigation', cobre: true },
   { slug: 'clube-cam', botao: '#menuToggle', painel: '#main-navigation', cobre: false },
   { slug: 'us-food', botao: '#mobile_btn', painel: '#mobile_menu', cobre: false },
 ].filter(({ slug }) => PROJETOS.includes(slug));
@@ -111,5 +113,68 @@ test('se a tela alarga com o menu aberto, a página não fica presa', async ({ p
   await expect(page.locator('main')).toHaveAttribute('inert', '');
   await page.setViewportSize({ width: 900, height: 420 });
   await expect(page.locator('main')).not.toHaveAttribute('inert');
+});
+for (const slug of ['clube-crf', 'clube-spfc']) {
+  test(`${slug}: girar o celular com o menu aberto fecha o menu e avisa o leitor de tela`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await abrirProjeto(page, slug);
+    const abre = page.locator('#menuToggle');
+    await abre.click();
+    await expect(abre).toHaveAttribute('aria-expanded', 'true');
+    await page.setViewportSize({ width: 900, height: 420 });
+    await expect(abre).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('[inert]')).toHaveCount(0);
+  });
+}
+
+test('doctor-care: com o menu aberto no meio da página, o Tab passa pelas 6 cores sem rolar a página', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await abrirProjeto(page, 'doctor-care');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await page.locator('.open-menu').click();
+  await expect(page.locator('#navigation .menu a').first()).toBeFocused();
+  const cores = new Set();
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const cor = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el.matches('.color-dot')) return null;
+      const { x, y, width, height } = el.getBoundingClientRect();
+      return { qual: el.getAttribute('aria-label'), naTela: el.contains(document.elementFromPoint(x + width / 2, y + height / 2)) };
+    });
+    if (cor) { cores.add(cor.qual); expect(cor.naTela, `a cor ${cor.qual} aparece na tela`).toBe(true); }
+    expect(await page.evaluate(() => Math.round(scrollY)), `Tab ${i + 1}`).toBe(1500);
+  }
+  expect(cores.size).toBe(6);
+});
+
+for (const slug of COM_TOPO) {
+  test(`${slug} no celular: o cabeçalho preso ocupa no máximo 20% da tela`, async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 740 });
+      await abrirProjeto(page, slug);
+      await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+      await expect.poll(() => page.evaluate(() => Math.round(Math.max(0, document.querySelector('[data-lt-topo]').getBoundingClientRect().bottom))), `a ${width} px`).toBeLessThanOrEqual(148);
+    }
+  });
+}
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const slug of COM_TOPO) {
+    test(`${slug}: o # do endereço não para atrás do cabeçalho`, async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 740 });
+      await abrirProjeto(page, slug);
+      /* Com top negativo, um pedaço do cabeçalho rola para fora: só o resto cobre a página */
+      const preso = await page.locator('[data-lt-topo]').evaluate((el) => {
+        const { position, top } = getComputedStyle(el);
+        return /fixed|sticky/.test(position) ? el.offsetHeight + Math.min(0, parseFloat(top) || 0) : 0;
+      });
+      const alvo = page.locator('main [id], section[id]').first();
+      if (!preso || !await alvo.count()) return;
+      const folga = await alvo.evaluate((el) => parseFloat(getComputedStyle(el).scrollMarginTop));
+      expect(folga).toBeGreaterThanOrEqual(Math.floor(preso));
+    });
+  }
 });
 /* fim de teclado.spec.mjs */
