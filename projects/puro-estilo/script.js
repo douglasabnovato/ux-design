@@ -19,6 +19,13 @@ menu.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", String(aberto));
   menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
 });
+/* Esc fecha, o foco entra no menu e não alcança o que está atrás (lt-teclado.js). */
+ltMenu({
+  botao: menu,
+  painel: navmenu,
+  aberto: () => navmenu.classList.contains("open"),
+  fechar: () => menu.click(),
+});
 navmenu.addEventListener("click", (e) => {
   if (e.target.closest("a") && navmenu.classList.contains("open")) menu.click();
 });

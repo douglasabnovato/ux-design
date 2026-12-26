@@ -10,6 +10,13 @@
   outline-offset: 2px !important;
 }
 
+/* Com um cabeçalho preso no topo (data-lt-topo), o que recebe o foco ou o # do endereço
+   para abaixo dele. A altura vem do lt-teclado.js. O que está dentro do cabeçalho fica
+   de fora: com a folga, focar um item dele faria a página pular. */
+:where(.lt-com-topo) :where([id], a, button, input, select, textarea, summary, iframe, [tabindex]):not(:where([data-lt-topo], [data-lt-topo] *)) {
+  scroll-margin-top: calc(var(--lt-topo, 0px) + 12px);
+}
+
 .lt-sr-only {
   position: absolute !important;
   width: 1px;

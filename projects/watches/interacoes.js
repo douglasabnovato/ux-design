@@ -86,7 +86,7 @@ function ligar() {
     if (botao.classList.contains("products__button") && nome) botao.setAttribute("aria-label", `Adicionar ${nome.textContent.trim()} à sacola`);
     botao.addEventListener("click", () => adicionar(card));
   });
-  [["cart-shop", "Abrir sacola"], ["theme-button", "Alternar tema claro e escuro"], ["nav-toggle", "Abrir menu"]].forEach(([id, rotulo]) => {
+  [["cart-shop", "Abrir sacola"], ["theme-button", "Alternar tema claro e escuro"], ["nav-toggle", "Abrir menu"], ["nav-close", "Fechar menu"]].forEach(([id, rotulo]) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.setAttribute("role", "button");
@@ -98,6 +98,15 @@ function ligar() {
         el.click();
       }
     });
+  });
+  /* Esc fecha o menu, o foco entra nele e não alcança o que está atrás (lt-teclado.js). */
+  const menu = document.getElementById("nav-menu");
+  ltMenu({
+    botao: document.getElementById("nav-toggle"),
+    painel: menu,
+    aberto: () => menu.classList.contains("show-menu"),
+    fechar: () => menu.classList.remove("show-menu"),
+    cobreBotao: true,
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") document.getElementById("cart").classList.remove("show-cart");
