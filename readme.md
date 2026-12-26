@@ -14,7 +14,12 @@
 
 Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/ux-design/issues). Publicação: [docs/DEPLOY.md](docs/DEPLOY.md). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-![Catálogo UX Design](assets/ux-design.png)
+<p align="center">
+<img src="docs/imagens/catalogo-1366.jpg" width="640" alt="Catálogo no computador, a 1366 px: o título UX Design, o botão Fale comigo, o carrossel com o projeto Uma Franquia e a legenda ao lado, os filtros por setor com 61 projetos e o começo dos cartões">
+<img src="docs/imagens/catalogo-375.jpg" width="175" alt="Catálogo no celular, a 375 px: o título, o botão Fale comigo, o carrossel com a legenda embaixo da imagem e o começo da lista de projetos">
+</p>
+
+<p align="center"><em>Capturas de 26/12/2026, da versão deste README rodando no computador.</em></p>
 
 ---
 
