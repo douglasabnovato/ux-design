@@ -81,9 +81,10 @@ const REGRAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // Leitor de tela: tudo dentro de uma região, uma região principal só, e títulos sem pular nível.
 const REGIOES = ['region', 'landmark-one-main', 'landmark-no-duplicate-main', 'landmark-main-is-top-level', 'landmark-banner-is-top-level', 'landmark-contentinfo-is-top-level', 'landmark-unique', 'heading-order', 'empty-table-header'];
 
+// Um teste por largura: as duas juntas somavam 4 passadas do axe e, com a máquina cheia, estouravam os 30 s.
 for (const slug of PROJETOS) {
-  test(`o projeto ${slug} não tem violações WCAG A e AA nem regiões soltas a 375 e a 1280 px`, async ({ page }) => {
-    for (const largura of [375, 1280]) {
+  for (const largura of [375, 1280]) {
+    test(`o projeto ${slug} não tem violações WCAG A e AA nem regiões soltas a ${largura} px`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 812 });
       await abrirProjeto(page, slug);
       await page.waitForLoadState('load');
@@ -92,9 +93,9 @@ for (const slug of PROJETOS) {
       await pararTransicoes(page);
       const { violations } = await new AxeBuilder({ page }).withTags(REGRAS).analyze();
       const regioes = await new AxeBuilder({ page }).withRules(REGIOES).analyze();
-      expect({ largura, violacoes: resumo([...violations, ...regioes.violations]) }).toEqual({ largura, violacoes: [] });
-    }
-  });
+      expect(resumo([...violations, ...regioes.violations])).toEqual([]);
+    });
+  }
 }
 
 test('na livraria, o teclado abre o livro pelo título e o foco volta a ele', async ({ page }) => {
