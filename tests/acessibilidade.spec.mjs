@@ -445,6 +445,12 @@ test('no encarte, a medida não pega o texto no meio da animação de entrada', 
   expect(resumo(violations)).toEqual([]);
 });
 
+// Sem isto, um CSS que não chegou aparece como falha de contraste, e a causa se perde.
+test('um CSS do site que responde 404 é acusado pelo nome', async ({ page }) => {
+  await page.route('**/lt-base.css', (rota) => rota.fulfill({ status: 404, body: '' }));
+  await expect(abrirProjeto(page, 'encarte')).rejects.toThrow(/lt-base\.css/);
+});
+
 test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page }) => {
   await abrirProjeto(page, 'encarte');
   const sobra = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) =>

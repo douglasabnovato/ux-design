@@ -15,9 +15,12 @@ export async function abrirProjeto(page, slug) {
   const anotar = (pedido) => {
     if (['stylesheet', 'script'].includes(pedido.resourceType()) && new URL(pedido.url()).hostname === '127.0.0.1') perdidos.push(pedido.url());
   };
+  const responder = (resposta) => { if (resposta.status() >= 400) anotar(resposta.request()); }; // um 404 chega como resposta, e não como falha
   page.on('requestfailed', anotar);
+  page.on('response', responder);
   const resposta = await page.goto(`/projects/${slug}/`);
   page.off('requestfailed', anotar);
+  page.off('response', responder);
   expect(resposta.status(), `/projects/${slug}/ abre`).toBe(200);
   expect(perdidos, 'arquivos do site que não carregaram').toEqual([]);
 }
