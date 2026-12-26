@@ -194,7 +194,8 @@ header.scroll-active {
   min-height: 80vh;
   display: flex;
   align-items: center;
-  background-image: url("/assets/fusion.jpg");
+  /* A camada escura mantém o texto legível sobre a foto */
+  background-image: linear-gradient(rgba(10, 8, 16, 0.65), rgba(10, 8, 16, 0.65)), url("../assets/fusion.jpg");
   background-attachment: fixed; /* Efeito Parallax: a imagem fica fixa e o texto sobe */
   box-shadow: inset 0 0 100px rgba(113, 89, 193, 0.2);
   background-size: cover;
@@ -348,6 +349,25 @@ header.scroll-active {
   display: inline-block;
 }
 
+#home.hero .button {
+  display: inline-block;
+  margin-top: 2.4rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--text-pure);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#home.hero p {
+  font-size: 1.6rem;
+}
+#home.hero .button:hover {
+  background: var(--primary-purple);
+}
+
 /* O "Blur Effect" que você colocou no HTML */
 .blur-effect {
   position: absolute;
@@ -377,7 +397,10 @@ header.scroll-active {
   scroll-margin-top: 100px; /* Isso impede que o Header fixo cubra o título ao clicar no link */
 }
 
+/* É um <header> dentro da seção: sem o position, herdava a faixa fixa do topo e cobria a abertura. */
 .section-header {
+  position: static;
+  background: none;
   text-align: center;
   margin-bottom: 6rem;
 }
@@ -863,4 +886,13 @@ footer {
 section, header, main { overflow-x: clip; }
 .hero { position: relative; }
 .orbital-carousel .carousel-container { overflow-x: clip; }
+
+/* Celular: o título cabe na largura da tela (#56). */
+@media (max-width: 480px) {
+  #home.hero h1 { font-size: 5rem; }
+}
+
 /* Fim dos ajustes de responsividade. */
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
+.social-link { color: #fff; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }

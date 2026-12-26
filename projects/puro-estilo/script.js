@@ -19,6 +19,13 @@ menu.addEventListener("click", () => {
   menu.setAttribute("aria-expanded", String(aberto));
   menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
 });
+/* Esc fecha, o foco entra no menu e não alcança o que está atrás (lt-teclado.js). */
+ltMenu({
+  botao: menu,
+  painel: navmenu,
+  aberto: () => navmenu.classList.contains("open"),
+  fechar: () => menu.click(),
+});
 navmenu.addEventListener("click", (e) => {
   if (e.target.closest("a") && navmenu.classList.contains("open")) menu.click();
 });
@@ -56,14 +63,8 @@ function fecharJanela(el) {
 const modal = document.getElementById("myModal");
 const modalFav = document.getElementById("myModalSacola");
 const btn = document.getElementById("myBtn");
-btn.tabIndex = 0;
-btn.setAttribute("role", "button");
-btn.setAttribute("aria-label", "Ver detalhes do look em destaque");
 btn.addEventListener("click", (e) => {
   if (!e.target.closest(".heart-icon")) abrirJanela(modal);
-});
-btn.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") abrirJanela(modal);
 });
 document.querySelector("#myModal .close").addEventListener("click", () => fecharJanela(modal));
 document.getElementById("myBtnIcon").addEventListener("click", (e) => {

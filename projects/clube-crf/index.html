@@ -16,6 +16,7 @@
     <link rel="manifest" href="./public/site.webmanifest">
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="../../shared/lt-base.css" />
+    <script src="../../shared/lt-teclado.js"></script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Clube CRF · UX Design" />
   <meta property="og:description" content="Plataforma comunitária do clube com atualizações e programa de membros." />
@@ -24,7 +25,7 @@
 </head>
   <body>  
      <!-- Header -->
-<header class="lp-header" id="topo" role="banner">
+<header data-lt-topo class="lp-header" id="topo" role="banner">
   <div class="lp-header__inner">
     <a href="#topo" class="lp-header__brand" aria-label="Ir para o topo da página">
       <span class="lp-header__brand-frame">
@@ -766,7 +767,7 @@
                 <strong id="stepTitle">Informações do cliente</strong>
             </div>
 
-            <div class="signup-progress__bar" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+            <div class="signup-progress__bar" role="progressbar" aria-label="Progresso do cadastro" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
                 <span class="signup-progress__bar-fill" id="progressFill"></span>
             </div>
 
@@ -1057,10 +1058,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

@@ -20,7 +20,7 @@ body { font-family: "Barlow", system-ui, sans-serif; background: var(--fundo); c
 img { max-width: 100%; display: block; }
 ul, ol { list-style: none; }
 a { color: var(--verde); }
-section { scroll-margin-top: 80px; }
+section { scroll-margin-top: calc(var(--lt-topo, 68px) + 12px); }
 .container { width: min(1100px, 100% - 32px); margin-inline: auto; }
 .pular { position: absolute; left: -999px; top: 8px; background: var(--verde); color: #000; padding: 8px 12px; z-index: 50; }
 .pular:focus { left: 8px; }
@@ -37,7 +37,7 @@ section { scroll-margin-top: 80px; }
 .menu { display: flex; gap: 20px; flex-wrap: wrap; }
 .menu a { color: var(--texto); text-decoration: none; font-weight: 600; }
 .menu a:hover { color: var(--verde); }
-.hero { background: linear-gradient(90deg, rgba(17, 20, 24, .95), rgba(17, 20, 24, .45)), url("./images/treinos-1.jpg") center / cover; padding: 110px 0; }
+.hero { background: linear-gradient(90deg, rgba(17, 20, 24, .95), rgba(17, 20, 24, .7)), url("./images/treinos-1.jpg") center / cover; padding: 110px 0; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; max-width: 640px; font-weight: 800; }
 .hero p { color: #d3d8de; margin: 16px 0 28px; max-width: 520px; font-size: 1.1rem; }
 
@@ -82,8 +82,9 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; }
 .grupo { position: relative; width: 100%; border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: pointer; background: #000; color: #fff; text-align: left; font: inherit; }
 .grupo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; opacity: .7; transition: opacity .2s, transform .3s; }
 .grupo:hover img { opacity: .9; transform: scale(1.04); }
-.grupo span { position: absolute; left: 14px; bottom: 30px; font-weight: 800; font-size: 1.3rem; }
-.grupo small { position: absolute; left: 14px; bottom: 10px; color: var(--verde); font-weight: 600; }
+.grupo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .8) 65px, transparent 120px); }
+.grupo span { position: absolute; z-index: 1; left: 14px; bottom: 30px; font-weight: 800; font-size: 1.3rem; }
+.grupo small { position: absolute; z-index: 1; left: 14px; bottom: 10px; color: var(--verde); font-weight: 600; }
 .pessoas, .cartoes, .depos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 20px; }
 .pessoa, .cartao, .depo { background: var(--painel); border-radius: 14px; overflow: hidden; padding-bottom: 16px; }
 .pessoa img, .cartao img, .depo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 12px; }

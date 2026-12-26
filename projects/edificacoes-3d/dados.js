@@ -66,9 +66,9 @@ const PROJETOS = [
       "casa-1-humanizada-3.png",
       "casa-1-humanizada-4.png",
       "casa-1-humanizada-5.png",
-      "casa-1-humanizada-6.bmp",
+      "casa-1-humanizada-6.webp",
       "casa-1-humanizada-7.png",
-      "casa-1-humanizada-8-projeto.bmp"
+      "casa-1-humanizada-8-projeto.webp"
     ]
   },
   {
@@ -82,8 +82,8 @@ const PROJETOS = [
       "casa-2-casa-amiga-3.png",
       "casa-2-casa-amiga-4.png",
       "casa-2-casa-amiga-5.png",
-      "casa-2-casa-amiga-6.bmp",
-      "casa-2-casa-amiga-7.bmp"
+      "casa-2-casa-amiga-6.webp",
+      "casa-2-casa-amiga-7.webp"
     ]
   },
   {
@@ -254,8 +254,8 @@ const PROJETOS = [
     "categoria": "Interiores",
     "descricao": "Ambientes internos: sala de estar e área da piscina.",
     "imagens": [
-      "meu-1-sala.bmp",
-      "meu-2-piscina.bmp"
+      "meu-1-sala.webp",
+      "meu-2-piscina.webp"
     ]
   },
   {

@@ -92,6 +92,8 @@ header {
 
 /* Adicionar ao final do arquivo ou na seção Header - CSS */
 @media (max-width: 768px) {
+  /* Em tela estreita o menu ocupa até 292 px: ele rola com a página, para não cobrir o texto */
+  header { position: static; }
   .nav {
     flex-direction: column;
     padding: 16px;
@@ -765,7 +767,7 @@ footer {
 
 /* Botão de Chamada Principal (CTA) */
 .cta {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
   color: #fff;
   padding: 12px 24px;
   border-radius: 999px;
@@ -785,7 +787,7 @@ footer {
 .cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(34, 197, 94, 0.6);
-  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  background: linear-gradient(135deg, #166534 0%, #14532d 100%);
 }
 
 /* Botão Secundário / Ghost */
@@ -820,7 +822,7 @@ footer {
 }
 
 .floating-whatsapp a {
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  background: linear-gradient(135deg, #15803d 0%, #0f766e 100%);
   color: #fff;
   padding: 14px 20px;
   border-radius: 999px;

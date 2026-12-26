@@ -126,8 +126,8 @@ function showQuetions(index) {
     option[i].setAttribute("onclick", "optionSelected(this)");
     option[i].setAttribute("role", "button");
     option[i].setAttribute("tabindex", "0");
-    option[i].setAttribute("aria-label", `Opção ${"ABCD"[i]}: ${questions[index].options[i]}`);
   }
+  quiz_box.scrollTop = 0; // em tela baixa a caixa rola: a pergunta nova começa do topo
   if (option[0]) option[0].focus({ preventScroll: true });
 }
 

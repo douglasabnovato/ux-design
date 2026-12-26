@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="../../shared/lt-base.css" />
+    <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <style>.cotacao{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none}.cotacao li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(0,0,0,.12);border-radius:12px}.cotacao span{display:grid;gap:2px}.cotacao small{color:#555}.form-news{display:flex;justify-content:space-between;width:100%}.form-news input{min-width:0;flex:1;border:none;outline:none}.form-container select{border:none;outline:none;background:transparent;font:inherit}</style>
   <script src="../../shared/lt-feedback.js"></script>
@@ -22,7 +23,7 @@
 </head>
   <body>
     <!-- Header -->
-    <header>
+    <header data-lt-topo>
       <a href="#" class="logo"
         ><img src="./assets/jeep.png" alt="Roda Livre Locadora" srcset=""
       /></a>
@@ -41,6 +42,7 @@
     </header>
 
     <!-- Home -->
+    <main>
     <section class="home" id="home">
       <div class="text">
         <h1>
@@ -270,13 +272,14 @@
       </div>
     </section>
 
+    </main>
     <!-- Copyright -->
-    <div class="copyright">
+    <div class="copyright" role="contentinfo">
       <p>&#169; Roda Livre Locadora · empresa fictícia</p>
       <div class="social">
-        <a href="#"><i class="bx bxl-facebook"></i></a>
-        <a href="#"><i class="bx bxl-twitter"></i></a>
-        <a href="#"><i class="bx bxl-instagram"></i></a>
+        <a aria-label="Facebook" href="#"><i class="bx bxl-facebook"></i></a>
+        <a aria-label="Twitter" href="#"><i class="bx bxl-twitter"></i></a>
+        <a aria-label="Instagram" href="#"><i class="bx bxl-instagram"></i></a>
       </div>
     </div>
 
@@ -303,10 +306,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

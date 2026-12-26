@@ -54,6 +54,20 @@ function ligarAvaliacoes() {
   }, { once: true });
 }
 
+/* Esc fecha o menu do celular e devolve o foco ao botão (lt-teclado.js). */
+function ligarMenu() {
+  const botao = document.getElementById("mobile_btn");
+  const painel = document.getElementById("mobile_menu");
+  ltMenu({
+    botao,
+    painel,
+    aberto: () => painel.classList.contains("active"),
+    fechar: () => botao.click(),
+    cobre: false,
+  });
+}
+
 ligarCardapio();
 ligarAvaliacoes();
+ligarMenu();
 /* Fim do interacoes.js. */

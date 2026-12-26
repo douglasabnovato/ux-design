@@ -4,7 +4,7 @@
  * PDF só com a lista preenchida; sacola nas peças; tamanho obrigatório
  * nos detalhes; paginação real das vitrines; cupons, campanhas e newsletter.
  */
-document.documentElement.style.setProperty("--lt-cor", "#e91e63");
+document.documentElement.style.setProperty("--lt-cor", "#e3165c");
 
 const sacola = LT.criarSacola({ nomeLoja: "Puro Estilo" });
 const favoritos = new Map();
@@ -19,7 +19,7 @@ function desenharFavoritos() {
   const lista = document.getElementById("fav-lista");
   const qtd = [...favoritos.values()].reduce((s, f) => s + f.qtd, 0);
   document.querySelector(".fav-contador").textContent = qtd;
-  document.getElementById("myBtnIcon").setAttribute("aria-label", `Abrir lista de favoritos (${qtd} ${qtd === 1 ? "peça" : "peças"})`);
+  document.getElementById("myBtnIcon").setAttribute("aria-label", `Abrir lista de favoritos, ${qtd} ${qtd === 1 ? "peça" : "peças"}`);
   const subtotal = [...favoritos.values()].reduce((s, f) => s + f.preco * f.qtd, 0);
   const frete = subtotal === 0 || subtotal >= 299 ? 0 : 19.9;
   document.getElementById("fav-subtotal").textContent = LT.moeda(subtotal);
@@ -147,7 +147,7 @@ function ligarDetalhes() {
 
 /* Paginação real: divide cada vitrine em páginas pelos números existentes. */
 function ligarPaginacao() {
-  document.querySelectorAll("section#pagination").forEach((pag) => {
+  document.querySelectorAll("section#pagination").forEach((pag, vitrine) => {
     let secao = pag.previousElementSibling;
     while (secao && !secao.querySelector(".products, .pro-container")) secao = secao.previousElementSibling;
     if (!secao) return;
@@ -156,7 +156,7 @@ function ligarPaginacao() {
     const numeros = [...pag.querySelectorAll("a")].filter((a) => /^\d+$/.test(a.textContent.trim()));
     const porPagina = Math.ceil(itens.length / numeros.length);
     const seta = pag.querySelector("a:last-child");
-    pag.setAttribute("aria-label", "Páginas da vitrine");
+    pag.setAttribute("aria-label", `Páginas da vitrine ${vitrine + 1}`);
     let atual = 0;
     const ir = (p, rolar) => {
       atual = p;
@@ -164,7 +164,7 @@ function ligarPaginacao() {
       numeros.forEach((a, i) => {
         if (i === p) a.setAttribute("aria-current", "page");
         else a.removeAttribute("aria-current");
-        a.style.background = i === p ? "#e91e63" : "";
+        a.style.background = i === p ? "#d81b60" : "";
         a.style.color = i === p ? "#fff" : "";
       });
       if (rolar) grade.scrollIntoView({ behavior: "smooth", block: "start" });

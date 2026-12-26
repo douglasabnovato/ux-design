@@ -1,5 +1,7 @@
 # Plano estratégico — ux-design
 
+> **Registro histórico, de 31/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Criado em 31/10/2026. Diagnóstico em `AVALIACAO.md`; critérios em `MVP.md`.
 
 ## Objetivo

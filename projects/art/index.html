@@ -24,6 +24,9 @@
     .obra figcaption { text-align: left; padding: 6px 2px; color: #444; }
     .art__caixa { margin: auto; width: min(90%, 640px); text-align: left; }
     .lt-modal img { width: 100%; border-radius: 8px; }
+
+    /* Contraste: a mesma cor, no tom que dá 4,5:1 (3:1 em texto grande). */
+    .w3-light-grey .w3-text-pink { color: #d41556 !important; }
   </style>
   <meta name="description" content="Portal de exposição de obra de arte com identidade visual exclusiva, storytelling da peça e leitura confortável em qualquer tela." />
   <meta property="og:type" content="website" />
@@ -33,8 +36,8 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/art.jpg" />
   </head>
   <body>
-    <div class="w3-content" style="max-width: 1500px">
-      <header class="w3-container w3-xlarge w3-padding-24">
+    <div class="w3-content" role="main" style="max-width: 1500px">
+      <header role="none" class="w3-container w3-xlarge w3-padding-24">
         <a href="#" class="w3-left w3-button w3-white">RUA VIVA</a>
         <a href="#about" class="w3-right w3-button w3-white">Sobre e contato</a>
       </header>
@@ -153,10 +156,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

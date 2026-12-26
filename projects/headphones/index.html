@@ -15,6 +15,7 @@
 
         <title>Sonora Pulse 3 · Headphones</title>
       <link rel="stylesheet" href="../../shared/lt-base.css" />
+      <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Apresentação encantadora de um headphones." />
@@ -26,7 +27,7 @@
 </head>
     <body>
         <!--=============== HEADER ===============-->
-        <header class="header" id="header">
+        <header data-lt-topo class="header" id="header">
             <nav class="nav container">
                 <a href="#" class="nav__logo">
                     <img src="assets/img/logo.png" alt="Sonora Áudio">
@@ -295,13 +296,13 @@
                     </form>
     
                     <div class="footer__social">
-                        <a href="https://www.facebook.com/" target="_blank" class="footer__social-link">
+                        <a aria-label="Facebook" href="https://www.facebook.com/" target="_blank" class="footer__social-link">
                             <i class="ri-facebook-fill"></i>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" class="footer__social-link">
+                        <a aria-label="Instagram" href="https://www.instagram.com/" target="_blank" class="footer__social-link">
                             <i class="ri-instagram-line"></i>
                         </a>
-                        <a href="https://twitter.com/" target="_blank" class="footer__social-link">
+                        <a aria-label="Twitter" href="https://twitter.com/" target="_blank" class="footer__social-link">
                             <i class="ri-twitter-line"></i>
                         </a>
                     </div>
@@ -311,12 +312,12 @@
             <p class="footer__copy">
                 <a href="https://www.youtube.com/c/Bedimcode/" target="_blank" class="footer__copy-link">&#169; Sonora Áudio · marca fictícia · layout base: Bedimcode</a>
             </p>
+        <a aria-label="Voltar ao topo" href="#" class="scrollup" id="scroll-up">
+            <i class="ri-arrow-up-s-line scrollup__icon"></i>
+        </a>
         </footer>
 
         <!--=============== SCROLL UP ===============-->
-        <a href="#" class="scrollup" id="scroll-up">
-            <i class="ri-arrow-up-s-line scrollup__icon"></i>
-        </a>
         
         <!--=============== SCROLL REVEAL ===============-->
         <script src="https://unpkg.com/scrollreveal"></script>
@@ -341,10 +342,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

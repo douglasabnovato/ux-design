@@ -150,3 +150,102 @@ test('com movimento reduzido, o carrossel não gira e o botão Pausar fica escon
   await page.clock.runFor(13000);
   await expect(page.locator('.hero-carousel__dot').nth(0)).toHaveAttribute('aria-current', 'true');
 });
+
+test('a capa pré-carregada é a do primeiro destaque', async ({ page, request }) => {
+  await page.goto('/');
+  const capa = await page.locator('link[rel="preload"][as="image"]').getAttribute('href');
+  const projetos = await (await request.get('/projects.json')).json();
+  const lista = Array.isArray(projetos) ? projetos : projetos.projects;
+  expect(capa).toBe(lista.find((p) => p.destaque).image);
+  await expect(page.locator('#heroTrack img').first()).toHaveAttribute('src', capa);
+});
+
+for (const width of [375, 1366]) {
+  test(`a legenda do carrossel é legível até sobre uma capa branca, a ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await expect(page.locator('.hero-carousel__titulo').first()).toBeVisible();
+    const razoes = await page.locator('.hero-carousel__caption').first().evaluate((legenda) => {
+      const cor = (t) => t.match(/[\d.]+/g).map(Number);
+      const luz = (rgb) => rgb.slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
+      const sobre = ([r, g, b, a = 1], fundo) => [r, g, b].map((v, i) => v * a + fundo[i] * (1 - a));
+      const faixa = sobre(cor(getComputedStyle(legenda).backgroundColor), [255, 255, 255]);
+      return [...legenda.children].map((el) => {
+        const fundo = sobre(cor(getComputedStyle(el).backgroundColor), faixa);
+        const [a, b] = [luz(cor(getComputedStyle(el).color)), luz(fundo)].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05);
+      });
+    });
+    expect(razoes.length).toBe(3);
+    for (const razao of razoes) expect(razao).toBeGreaterThanOrEqual(4.5);
+    /* Os pontos do carrossel não passam por cima do texto */
+    const texto = await page.locator('.hero-carousel__caption p').nth(1).boundingBox();
+    const pontos = await page.locator('#heroDots').boundingBox();
+    expect(texto.y + texto.height <= pontos.y || texto.x + texto.width <= pontos.x).toBe(true);
+    /* O título é maior que a descrição */
+    const tamanhos = await page.locator('.hero-carousel__caption p').evaluateAll((els) => els.slice(0, 2).map((e) => parseFloat(getComputedStyle(e).fontSize)));
+    expect(tamanhos[0]).toBeGreaterThan(tamanhos[1]);
+  });
+}
+
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  test(`a ${width} x ${height}, a legenda fica fora da captura e "Projetos" aparece sem rolar`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.project-card')).toHaveCount(61);
+    const captura = await page.locator('.hero-carousel__image').first().boundingBox();
+    const legenda = await page.locator('.hero-carousel__caption').first().boundingBox();
+    expect(legenda.x >= captura.x + captura.width - 1 || legenda.y >= captura.y + captura.height - 1).toBe(true);
+    await expect(page.locator('.catalog-section__title')).toBeInViewport({ ratio: 1 });
+    /* As setas não cobrem o texto da legenda */
+    for (const seta of ['#heroPrev', '#heroNext']) {
+      const s = await page.locator(seta).boundingBox();
+      for (const texto of await page.locator('.hero-carousel__caption').first().locator('> *').all()) {
+        const t = await texto.boundingBox();
+        expect(s.x + s.width <= t.x || s.x >= t.x + t.width || s.y + s.height <= t.y || s.y >= t.y + t.height).toBe(true);
+      }
+    }
+  });
+}
+
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  test(`a ${width} x ${height}, o "Fale comigo" não cobre nada, no topo nem no meio da página`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.project-card')).toHaveCount(61);
+    const cobertos = () => page.evaluate(() => {
+      const b = document.querySelector('#contatoBotao').getBoundingClientRect();
+      return [...document.querySelectorAll('.hero-carousel, .catalog-section__head, .filtro, .project-card')]
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; })
+        .map((el) => el.className || el.tagName);
+    });
+    /* No cabeçalho, mede o texto: o título e a frase são blocos da largura toda */
+    const textos = await page.evaluate(() => {
+      const b = document.querySelector('#contatoBotao').getBoundingClientRect();
+      return [...document.querySelectorAll('.header h1, .header__eyebrow, .header > p')].filter((el) => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(el);
+        return [...faixa.getClientRects()].some((r) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top);
+      }).map((el) => el.tagName);
+    });
+    expect(textos).toEqual([]);
+    expect(await cobertos()).toEqual([]);
+    await page.locator('.project-card').nth(8).scrollIntoViewIfNeeded();
+    expect(await cobertos()).toEqual([]);
+    /* O painel aberto cabe na tela e recebe o clique */
+    await page.locator('#contatoBotao').click();
+    const item = page.locator('#contatoPainel a').last();
+    await expect(item).toBeInViewport({ ratio: 1 });
+    await item.click({ trial: true });
+  });
+}
+
+test('nenhum texto do catálogo nem do case fica abaixo de 12 px', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.project-card__case').first().click();
+  await expect(page.locator('#modalCase')).toBeVisible();
+  const pequenos = await page.evaluate(() => [...document.body.querySelectorAll('*')]
+    .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && el.getClientRects().length > 0)
+    .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => el.className || el.tagName));
+  expect(pequenos).toEqual([]);
+});

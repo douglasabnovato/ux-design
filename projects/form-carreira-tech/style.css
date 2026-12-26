@@ -146,7 +146,7 @@ body {
 }
 
 .step-item.active {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--primary), #0369a1);
   color: #fff;
   box-shadow: 0 8px 24px rgba(14, 165, 233, 0.18);
 }
@@ -281,7 +281,7 @@ select {
 
 .btn-primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  background: linear-gradient(135deg, var(--primary), #0369a1);
 }
 
 .btn-secondary {

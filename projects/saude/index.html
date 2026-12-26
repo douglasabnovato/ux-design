@@ -22,6 +22,7 @@
     <link rel="shortcut icon" href="./public/favicon.ico" />
     <link rel="manifest" href="./public/site.webmanifest" />
     <link rel="stylesheet" href="../../shared/lt-base.css" />
+    <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Site institucional para clínica de fisioterapia, com apresentação de especialidades, proposta comercial e agendamento via WhatsApp." />
@@ -32,8 +33,7 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/saude.jpg" />
 </head>
   <body>
-    <h1 class="lt-sr-only">Fisio Saúde: clínica de fisioterapia</h1>
-    <header id="header">
+    <header data-lt-topo id="header">
       <nav class="container">
         <a class="logo" href="#">Fisio<span>Saúde</span></a>
         <div class="menu">
@@ -51,6 +51,7 @@
       </nav>
     </header>
     <main>
+    <h1 class="lt-sr-only">Fisio Saúde: clínica de fisioterapia</h1>
       <section class="section" id="home">
         <div class="container grid">
           <div class="image">
@@ -480,16 +481,16 @@
           <p>Todos os direitos reservados.</p>
         </div>
         <div class="social grid">
-          <a href="https://www.instagram.com/fisioesaudejf/" target="_blank">
+          <a aria-label="Instagram" href="https://www.instagram.com/fisioesaudejf/" target="_blank">
             <i class="icon-instagram"></i>
           </a>
-          <a href="https://www.facebook.com/fisioesaudejf/" target="_blank">
+          <a aria-label="Facebook" href="https://www.facebook.com/fisioesaudejf/" target="_blank">
             <i class="icon-facebook"></i
           ></a>
         </div>
       </div>
     </footer>
-    <a href="#home" class="back-to-top"
+    <a aria-label="Voltar ao topo" href="#home" class="back-to-top"
       ><i class="icon-arrow-up" style="color: white"></i
     ></a>
     <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
@@ -513,10 +514,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

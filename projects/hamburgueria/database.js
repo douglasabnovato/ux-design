@@ -195,7 +195,7 @@ export const database = {
       description:
         "Shake de baunilha premium com granulados coloridos e chantilly artesanal.",
       price: 19.9,
-      image: "shake-baunilha.jpg",
+      image: "Shake-baunilha.jpg",
       discount: 0,
       isNew: false,
     },
@@ -218,7 +218,7 @@ export const database = {
       description:
         "Brownie de chocolate belga aquecido com sorvete de baunilha e calda quente.",
       price: 24.0,
-      image: "brownie-infinito.jpg",
+      image: "Brownie-Infinito.jpg",
       discount: 0,
       isNew: true,
     },

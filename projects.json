@@ -6,7 +6,7 @@
     "description": "Landing page de franquia com design moderno e conversão otimizada.",
     "category": "Serviços & Franquias",
     "tipo": "comercial",
-    "image": "./assets/uma-franquia.jpg",
+    "image": "./assets/uma-franquia.webp",
     "destaque": true,
     "emBreve": false,
     "cliente": "ABC da Construção",
@@ -571,7 +571,7 @@
     "description": "Aplicação web para exibição de maquetes, detalhes de engenharia civil e renderizações 3D de projetos arquitetônicos com design responsivo.",
     "category": "Construção & Arquitetura",
     "tipo": "comercial",
-    "image": "./assets/edificacoes-3d.jpg",
+    "image": "./assets/edificacoes-3d.webp",
     "destaque": true,
     "emBreve": false,
     "case": {
@@ -679,7 +679,7 @@
     "description": "Demonstração de projetos de móveis planejados com design responsivo, galerias de fotos do processo de montagem e foco em marcenaria sob medida.",
     "category": "Construção & Arquitetura",
     "tipo": "comercial",
-    "image": "./assets/marceneiro-rpc.jpeg",
+    "image": "./assets/marceneiro-rpc.webp",
     "destaque": true,
     "emBreve": false,
     "case": {
@@ -743,7 +743,7 @@
     "description": "Site institucional para restaurante com design personalizado, foco em gastronomia, cardápio visual e experiência responsiva.",
     "category": "Alimentação",
     "tipo": "comercial",
-    "image": "./assets/restaurante.jpg",
+    "image": "./assets/restaurante.webp",
     "destaque": true,
     "emBreve": false,
     "case": {
@@ -807,7 +807,7 @@
     "description": "Aplicação interativa de perguntas e respostas com contagem de pontuação, feedback em tempo real e barra de progresso gamificada.",
     "category": "Educação & Carreira",
     "tipo": "comercial",
-    "image": "./assets/quiz-app.jpg",
+    "image": "./assets/quiz-app.webp",
     "destaque": true,
     "emBreve": false,
     "case": {
@@ -861,7 +861,7 @@
     "description": "Cartão de visitas digital interativo e mini landing page para prestador de serviços, com botões de contato direto, formulário de orçamento guiado via WhatsApp e QR Code.",
     "category": "Serviços & Franquias",
     "tipo": "comercial",
-    "image": "./assets/marido-de-aluguel.png",
+    "image": "./assets/marido-de-aluguel.jpg",
     "destaque": false,
     "emBreve": false
   },

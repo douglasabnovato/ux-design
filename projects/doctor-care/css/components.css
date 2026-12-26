@@ -32,8 +32,21 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
+/* Em tela estreita, as cores ficam numa linha no topo e rolam com a página, sem cobrir o texto */
+@media (max-width: 1279px) {
+  #color-picker {
+    position: absolute;
+    top: calc(var(--nav-height) + 0.4rem);
+    left: 50%;
+    translate: -50%;
+    flex-direction: row;
+  }
+}
+
 /* Garante que o seletor apareça sobre o menu mobile */
+/* Preso na tela: com a página rolada, o foco nas cores levaria a página de volta ao topo */
 body.menu-expanded #color-picker {
+  position: fixed;
   visibility: visible;
   z-index: 101;
 }
@@ -127,4 +140,12 @@ body.menu-expanded #color-picker {
 
 #backToTopButton.footer-visible path {
   stroke: var(--primary-color); /* Setas ficam com a cor do tema */
+}
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8): o ponto não cresce, só a área em volta. */
+.swiper-pagination .swiper-pagination-bullet {
+  box-sizing: content-box;
+  margin: 0;
+  padding: 8px;
+  background-clip: content-box !important;
 }

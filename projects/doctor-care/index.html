@@ -41,6 +41,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../../shared/lt-base.css" />
+    <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Plataforma de cuidados médicos com agendamento e acompanhamento." />
@@ -51,9 +52,9 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/doctor-care.jpg" />
 </head>
   <body>
-    <nav id="navigation">
+    <nav data-lt-topo id="navigation">
       <div class="wrapper">
-        <a class="logo" href="#home">
+        <a aria-label="DoctorCare, início" class="logo" href="#home">
           <svg
             width="133"
             height="18"
@@ -117,7 +118,7 @@
 
           <ul class="social-links">
             <li>
-              <a target="_blank" href="https://github.com/douglasabnovato">
+              <a aria-label="GitHub" target="_blank" href="https://github.com/douglasabnovato">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   x="0px"
@@ -134,7 +135,7 @@
               </a>
             </li>
             <li>
-              <a
+              <a aria-label="LinkedIn"
                 target="_blank"
                 href="https://www.linkedin.com/in/douglasabnovato/"
               >
@@ -255,11 +256,12 @@
         style="background-color: #000"
       ></button>
     </div>
+    <main>
     <section id="home">
       <div class="wrapper">
         <div class="col-a">
           <header>
-            <h4>BOAS-VINDAS A DOCTORCARE 👋</h4>
+            <h4 role="none">BOAS-VINDAS A DOCTORCARE 👋</h4>
             <h1>Assistência médica simplificada para todos</h1>
           </header>
 
@@ -297,17 +299,17 @@
 
         <div class="stats">
           <div class="stat">
-            <h3>+3.500</h3>
+            <h3 role="none">+3.500</h3>
             <p>Pacientes atendidos</p>
           </div>
 
           <div class="stat">
-            <h3>+15</h3>
+            <h3 role="none">+15</h3>
             <p>Especialistas disponíveis</p>
           </div>
 
           <div class="stat">
-            <h3>+10</h3>
+            <h3 role="none">+10</h3>
             <p>Anos no mercado</p>
           </div>
         </div>
@@ -317,7 +319,7 @@
     <section id="services">
       <div class="wrapper">
         <header>
-          <h4>Serviços</h4>
+          <h4 role="none">Serviços</h4>
           <h2>Como podemos ajudá-lo a se sentir melhor?</h2>
         </header>
 
@@ -481,7 +483,7 @@
       <div class="wrapper">
         <div class="col-a">
           <header>
-            <h4>Sobre nós</h4>
+            <h4 role="none">Sobre nós</h4>
             <h2>Entenda quem somos e por que existimos</h2>
           </header>
 
@@ -510,7 +512,7 @@
     <section id="testimonials">
       <div class="wrapper">
         <header>
-          <h4>Depoimentos</h4>
+          <h4 role="none">Depoimentos</h4>
           <h2>O que dizem nossos pacientes</h2>
         </header>
 
@@ -717,10 +719,11 @@
       </div>
     </section>
 
+    </main>
     <footer>
       <div class="wrapper">
         <div class="col-a">
-          <a class="logo" href="#home">
+          <a aria-label="DoctorCare, início" class="logo" href="#home">
             <svg
               width="133"
               height="18"
@@ -783,7 +786,7 @@
         <div class="col-b">
           <ul class="social-links">
             <li>
-              <a target="_blank" href="https://github.com/douglasabnovato">
+              <a aria-label="GitHub" target="_blank" href="https://github.com/douglasabnovato">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   x="0px"
@@ -800,7 +803,7 @@
               </a>
             </li>
             <li>
-              <a
+              <a aria-label="LinkedIn"
                 target="_blank"
                 href="https://www.linkedin.com/in/douglasabnovato/"
               >
@@ -824,7 +827,7 @@
       </div>
     </footer>
 
-    <a id="backToTopButton" href="#home">
+    <a id="backToTopButton" href="#home" aria-label="Voltar ao topo">
       <svg
         width="40"
         height="40"
@@ -873,10 +876,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

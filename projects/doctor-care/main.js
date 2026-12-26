@@ -40,6 +40,16 @@ function closeMenu() {
 if (openMenuButton) openMenuButton.addEventListener("click", openMenu);
 if (closeMenuButton) closeMenuButton.addEventListener("click", closeMenu);
 
+/* Esc fecha, o foco entra no menu e não alcança o que está atrás (lt-teclado.js). */
+ltMenu({
+  botao: openMenuButton,
+  painel: document.querySelector("#navigation .menu"),
+  aberto: () => document.body.classList.contains("menu-expanded"),
+  fechar: closeMenu,
+  manter: [closeMenuButton, document.getElementById("color-picker")],
+  cobreBotao: true,
+});
+
 menuLinks.forEach((link) => {
   link.addEventListener("click", closeMenu);
 });

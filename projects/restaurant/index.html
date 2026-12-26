@@ -12,6 +12,7 @@
 
         <title>Sabor da Semana · Restaurante</title>
       <link rel="stylesheet" href="../../shared/lt-base.css" />
+      <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Site institucional para restaurante gourmet, com cardápio visual, ambientação da casa e reserva via WhatsApp." />
@@ -24,12 +25,12 @@
     <body>
 
         <!--========== SCROLL TOP ==========-->
-        <a href="#" class="scrolltop" id="scroll-top">
+        <a href="#" class="scrolltop" id="scroll-top" aria-label="Voltar ao topo">
             <i class='bx bx-chevron-up scrolltop__icon'></i>
         </a>
 
         <!--========== HEADER ==========-->
-        <header class="l-header" id="header">
+        <header data-lt-topo class="l-header" id="header">
             <nav class="nav bd-container">
                 <a href="#home" class="nav__logo">Sabor da Semana</a>
 
@@ -501,10 +502,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

@@ -3,6 +3,7 @@
  * Acompanha ../../shared/lt-feedback.js. Usa variáveis próprias (--lt-*) que
  * cada projeto pode sobrescrever para casar com a sua identidade:
  * --lt-cor (destaque), --lt-texto-sobre-cor, --lt-fundo, --lt-texto, --lt-borda.
+ * Os textos pequenos têm piso em px: há projetos com 1rem = 10 px, e o aviso saía com 9 px.
  */
 
 :root {
@@ -38,7 +39,7 @@
   border-radius: var(--lt-raio);
   background: #0f1720;
   color: #f3f6f9;
-  font: 500 0.92rem/1.45 var(--lt-fonte);
+  font: 500 max(14.72px, 0.92rem)/1.45 var(--lt-fonte);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
   border-left: 4px solid var(--lt-info);
   opacity: 0;
@@ -69,14 +70,14 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.14);
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: max(12.8px, 0.8rem);
 }
 
 .lt-erro-campo {
   display: block;
   margin-top: 6px;
-  color: var(--lt-erro);
-  font: 600 0.82rem/1.35 var(--lt-fonte);
+  color: var(--lt-erro-texto, var(--lt-erro));
+  font: 600 max(13.12px, 0.82rem)/1.35 var(--lt-fonte);
   text-align: left;
 }
 
@@ -119,7 +120,7 @@
   border-radius: 999px;
   background: var(--lt-fundo);
   color: var(--lt-texto);
-  font: 600 0.95rem/1 var(--lt-fonte);
+  font: 600 max(15.2px, 0.95rem)/1 var(--lt-fonte);
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
@@ -200,7 +201,7 @@
   border-radius: 10px;
   background: rgba(127, 127, 127, 0.12);
   color: inherit;
-  font: 400 0.84rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 400 max(13.44px, 0.84rem)/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
   white-space: pre-wrap;
   text-align: left;
 }
@@ -319,7 +320,7 @@
   gap: 6px;
   margin-bottom: 12px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: max(14.72px, 0.92rem);
 }
 
 .lt-campo input,
@@ -361,7 +362,7 @@
   padding-top: 8px;
   border-top: 4px solid var(--lt-borda);
   color: var(--lt-suave);
-  font-size: 0.8rem;
+  font-size: max(12.8px, 0.8rem);
   font-weight: 600;
 }
 
@@ -417,7 +418,7 @@
   border-radius: 999px;
   background: var(--lt-cor);
   color: var(--lt-texto-sobre-cor);
-  font: 700 0.95rem/1 var(--lt-fonte);
+  font: 700 max(15.2px, 0.95rem)/1 var(--lt-fonte);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
@@ -431,7 +432,7 @@
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.95);
   color: #111;
-  font-size: 0.8rem;
+  font-size: max(12.8px, 0.8rem);
 }
 
 .lt-pulso {
@@ -450,10 +451,14 @@
   z-index: 99995;
   background: rgba(8, 12, 20, 0);
   pointer-events: none;
-  transition: background 0.25s ease;
+  /* Fechada, sai também do Tab e do leitor de tela; some só depois da animação. */
+  visibility: hidden;
+  transition: background 0.25s ease, visibility 0s 0.25s;
 }
 
 .lt-gaveta--aberta {
+  visibility: visible;
+  transition: background 0.25s ease;
   background: rgba(8, 12, 20, 0.55);
   pointer-events: auto;
 }
@@ -478,6 +483,15 @@
   transform: none;
 }
 
+/* Com movimento reduzido, o lt-base.css dá 0,01 ms a toda transição: sem isto, o botão
+   de fechar ainda estaria invisível na hora de receber o foco. */
+@media (prefers-reduced-motion: reduce) {
+  .lt-gaveta,
+  .lt-gaveta * {
+    transition: none !important;
+  }
+}
+
 .lt-gaveta__topo {
   display: flex;
   align-items: center;
@@ -488,12 +502,19 @@
 
 .lt-gaveta__topo h2 {
   margin: 0;
+  color: var(--lt-texto);
   font-size: 1.2rem;
 }
 
 .lt-gaveta .lt-vazio,
 .lt-modal .lt-vazio {
   color: var(--lt-texto);
+}
+
+/* Num projeto escuro, o texto de erro clareia na página, mas não na janela e na sacola, que são brancas. */
+.lt-modal,
+.lt-gaveta {
+  --lt-erro-texto: var(--lt-erro);
 }
 
 .lt-gaveta__lista {
@@ -519,7 +540,7 @@
 
 .lt-gaveta__info span {
   color: var(--lt-suave);
-  font-size: 0.9rem;
+  font-size: max(14.4px, 0.9rem);
 }
 
 .lt-gaveta__qtd {
@@ -544,8 +565,8 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--lt-erro);
-  font-size: 0.85rem;
+  color: var(--lt-erro-texto, var(--lt-erro));
+  font-size: max(13.6px, 0.85rem);
   text-decoration: underline;
   cursor: pointer;
 }

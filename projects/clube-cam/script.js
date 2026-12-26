@@ -374,6 +374,15 @@ if (menuToggle && siteMenu) {
     }
   });
 
+  /* Esc fecha e devolve o foco ao botão (lt-teclado.js). */
+  ltMenu({
+    botao: menuToggle,
+    painel: siteMenu,
+    aberto: () => siteMenu.classList.contains("is-open"),
+    fechar: closeMenu,
+    cobre: false,
+  });
+
   siteMenu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       if (window.innerWidth <= 860) closeMenu();

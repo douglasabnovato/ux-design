@@ -82,8 +82,14 @@ function ligarDetalhes() {
   });
 }
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.getElementById("mySidebar").style.display === "block") w3_close();
+/* Esc fecha, o foco entra no menu e não alcança o que está atrás (lt-teclado.js). */
+const lateral = document.getElementById("mySidebar");
+ltMenu({
+  botao: document.querySelector('[aria-controls="mySidebar"]'),
+  painel: lateral,
+  aberto: () => lateral.style.display === "block",
+  fechar: w3_close,
+  cobreBotao: true,
 });
 
 ligarTags();

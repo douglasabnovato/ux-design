@@ -10,37 +10,16 @@
 
 ---
 
-## Estado e próximos passos (conferido em 24/11/2026)
+**No ar:** https://douglasabnovato.github.io/ux-design/
 
-Projeto de estudo (nível N1). Site publicado: [douglasabnovato.github.io/ux-design](https://douglasabnovato.github.io/ux-design/) (HTTP 200 em 24/11/2026; a `main` está no commit `4bffb71`, de 19/11/2026, com o CI e o Pages verdes). **Finalizado: sim**, com 9 de 10 critérios aplicáveis atendidos. O que falta (critério 9) depende do responsável: #31 e #46. Os alertas do Dependabot foram ligados em 16/11/2026 e mostram 0 abertos (15h08), com `npm audit --omit=dev` sem vulnerabilidades (#45). A `main` exige PR e o job `verificar` do CI verde.
+Critérios, testes e medições: [docs/MVP.md](docs/MVP.md). O que falta: [issues abertas](https://github.com/douglasabnovato/ux-design/issues). Publicação: [docs/DEPLOY.md](docs/DEPLOY.md). Ciclos anteriores: [docs/HISTORICO.md](docs/HISTORICO.md).
 
-**Na `main` desde 19/11/2026** (PR #55, a sprint de 19/11; CI run 44527849148 e Pages run 44527848625 verdes):
-- axe nas páginas dos 5 projetos com case, com 25 testes Playwright no total ([#48](https://github.com/douglasabnovato/ux-design/issues/48), PR #54).
-- Os 29 arquivos `.skp` saíram do repositório ([#33](https://github.com/douglasabnovato/ux-design/issues/33)).
+<p align="center">
+<img src="docs/imagens/catalogo-1366.jpg" width="640" alt="Catálogo no computador, a 1366 px: o título UX Design, o botão Fale comigo, o carrossel com o projeto Uma Franquia e a legenda ao lado, os filtros por setor com 61 projetos e o começo dos cartões">
+<img src="docs/imagens/catalogo-375.jpg" width="175" alt="Catálogo no celular, a 375 px: o título, o botão Fale comigo, o carrossel com a legenda embaixo da imagem e o começo da lista de projetos">
+</p>
 
-**Ciclo de 16/11/2026** (PR #49, também na `main` pelo PR #55)
-- axe sem violações no catálogo, no filtro e no case aberto, dentro dos testes Playwright (critério 8).
-- Foco visível pelo teclado conferido em teste.
-- Botão "Pausar" no carrossel de destaques (WCAG 2.2.2), com teste.
-- O "Fale comigo" esconde o WhatsApp enquanto o número não existir (#47), com teste.
-- README com os números atuais e `docs/DEPLOY.md` com o passo a passo do Pages.
-
-**Ciclos anteriores:** citação de cliente como ilustrativa (10/11/2026, PR #44); CSS local no lugar do w3schools.com e foco preso no modal (09/11/2026, PR #40). Todos na `main` desde o PR #42.
-
-**O que queremos fazer**
-- [#45](https://github.com/douglasabnovato/ux-design/issues/45) Alertas do Dependabot ligados em 16/11/2026, com 0 abertos; a issue fica com o responsável para fechar.
-- [#31](https://github.com/douglasabnovato/ux-design/issues/31) Confirmar os clientes citados no catálogo (responsável).
-- [#46](https://github.com/douglasabnovato/ux-design/issues/46) Decidir o uso das imagens do catálogo com dados de terceiros (responsável).
-- [#47](https://github.com/douglasabnovato/ux-design/issues/47) Decidir o número de WhatsApp do "Fale comigo" (responsável).
-- [#32](https://github.com/douglasabnovato/ux-design/issues/32) Validar com uma pessoa de fora (validação de produto, responsável).
-- [#39](https://github.com/douglasabnovato/ux-design/issues/39) Decidir se o histórico do Git deve ser enxugado (responsável).
-- [#34](https://github.com/douglasabnovato/ux-design/issues/34) Converter as imagens pesadas para webp.
-
-**Onde está a documentação**
-- Estado e critérios: [docs/MVP.md](docs/MVP.md).
-- Plano do ciclo: [docs/PLANO-DE-ACAO.md](docs/PLANO-DE-ACAO.md), seção "Ciclo de 16/11/2026".
-- Publicação no GitHub Pages: [docs/DEPLOY.md](docs/DEPLOY.md).
-- Teoria de UX usada nos cases: [docs/ux-teoria](docs/ux-teoria).
+<p align="center"><em>Capturas de 26/12/2026, da versão deste README rodando no computador.</em></p>
 
 ---
 
@@ -223,7 +202,7 @@ feature/AAAA-MM-DD  →  developer/sprint-<próxima quinta>  →  main (produç�
 | --- | --- |
 | ✅ | **`.skp` fora da ponta do repositório** ([#33](https://github.com/douglasabnovato/ux-design/issues/33)): os 29 arquivos do SketchUp (172 MB) saíram de `projects/edificacoes-3d` em 18/11/2026. O navegador não abre esse formato, e nenhuma página apontava para eles. Os arquivos do site caíram de 828 MB para 656 MB (`du`). Guarde os `.skp` fora do Git, numa pasta ou nuvem do responsável. O histórico segue com o peso antigo, e um arquivo antigo volta com `git show <commit>:<caminho>` (#39) |
 | 🔴 | **609,7 MB de histórico** em `.git/objects/pack`. Apagar arquivo **não** reduz isso: só sai com `git filter-repo` ou repositório novo ([#39](https://github.com/douglasabnovato/ux-design/issues/39)) |
-| 🟡 | 31 MB de `.bmp` e o `marido-de-aluguel.png` de 2 MB — converter para `.webp` com `magick mogrify`, que preserva os nomes |
+| 🟡 | Apagar os 14 `.bmp` (31 MB) e os 2 `marido-de-aluguel.png` (2 MB cada): nenhuma página usa mais. As páginas apontam para `.webp` e `.jpg` desde 22/12/2026 ([#34](https://github.com/douglasabnovato/ux-design/issues/34)) |
 | 🟡 | Escrever case para mais projetos e marcá-los como `destaque` |
 | 🟢 | Thumbnail para os 11 `form-*`, ou assumir o placeholder como definitivo |
 | 🟢 | `rocket-shoes` e `rocket-nfts` seguem "Em breve" |

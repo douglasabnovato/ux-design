@@ -16,6 +16,7 @@
 
     <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="../../shared/lt-base.css" />
+  <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Landing page para um Food Truck com cardápio digital e pedido online." />
@@ -27,7 +28,7 @@
 </head>
 <body>
 
-    <header class="main-header">
+    <header data-lt-topo class="main-header">
     <div class="container">
         <div class="header-left">
             <div class="logo-wrapper">
@@ -36,7 +37,7 @@
             </div>
         </div>
 
-        <nav class="nav-links-desktop">
+        <nav class="nav-links-desktop" aria-label="Menu do site">
             <div class="nav-menu">
                 <a href="#catalogo">Cardápio</a>
                 <a href="#sobre">Sobre</a>
@@ -114,7 +115,7 @@
             <div class="container">
                 <h2 class="section-title">Nossas Delícias</h2>
                 
-                <nav class="category-tabs">
+                <nav class="category-tabs" aria-label="Categorias">
                     <button class="tab-btn active" onclick="filterMenu('todos')">Todos</button>
                     <button class="tab-btn" onclick="filterMenu('classicos')">Clássicos</button>
                     <button class="tab-btn" onclick="filterMenu('premium')">Premium</button>
@@ -138,7 +139,7 @@
                     </div>
                     
                     <div class="footer-brand-info">
-                        <h3 class="logo">Espetinho <span>de Minas</span></h3>
+                        <h3 aria-level="2" class="logo">Espetinho <span>de Minas</span></h3>
                         <p class="footer-description">
                             O autêntico churrasco na brasa, levando o sabor da tradição mineira para cada canto de Juiz de Fora.
                         </p>
@@ -154,8 +155,8 @@
                 </div>
 
                     <div class="footer-col">
-                        <h4>✨ Nossas Estrelas</h4>
-                        <nav class="footer-nav">
+                        <h4 aria-level="3">✨ Nossas Estrelas</h4>
+                        <nav class="footer-nav" aria-label="Nossas estrelas">
                             <a href="#catalogo"><span>🥩</span> Carnes Bovina Premium</a>
                             <a href="#catalogo"><span>🍯</span> Molhos Artesanais</a>
                             <a href="#catalogo"><span>🔥</span> Combos da Brasa</a>
@@ -164,8 +165,8 @@
                     </div>
 
                     <div class="footer-col">
-                        <h4>🏢 A Empresa</h4>
-                        <nav class="footer-nav">
+                        <h4 aria-level="3">🏢 A Empresa</h4>
+                        <nav class="footer-nav" aria-label="A empresa">
                             <a href="#sobre"><span>📖</span> Nossa História</a>
                             <a href="#"><span>🚚</span> Onde encontrar o Truck</a>
                             <a href="#"><span>🔒</span> Privacidade</a>
@@ -173,7 +174,7 @@
                     </div>
 
                     <div class="footer-col">
-                        <h4>📱 Social</h4>
+                        <h4 aria-level="3">📱 Social</h4>
                         <div class="social-links">
                             <a href="#" class="social-btn"><span>📸</span> Instagram</a>
                             <a href="#" class="social-btn"><span>💬</span> WhatsApp</a>
@@ -202,7 +203,7 @@
     <span class="chat-icon">💬</span>
 </button>
 
-<div id="chat-container" class="chat-closed">
+<div id="chat-container" class="chat-closed" role="region" aria-label="Atendimento">
 
     <div class="chat-header">
         <div class="header-info">
@@ -226,7 +227,7 @@
 
     <div class="chat-input-area">
         <input aria-label="Dúvidas? Pergunte" type="text" id="user-query" placeholder="Dúvidas? Pergunte...">
-        <button id="send-query">
+        <button id="send-query" aria-label="Enviar mensagem">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
     </div>
@@ -251,10 +252,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

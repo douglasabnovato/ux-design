@@ -411,3 +411,12 @@ h1 {
     transform: scale(1.08);
     background-color: #20ba5a;
 }
+
+/* Telas estreitas: o formulário encolhe com a tela, e a página não estica (#56). */
+@media (max-width: 640px) {
+    .technical-grid { grid-template-columns: minmax(0, 1fr); }
+    .form-container { padding: 1.5rem; }
+}
+
+/* Contraste com aviso, menu ou janela aberta. */
+:root { --lt-erro-texto: #ff9a9a; }

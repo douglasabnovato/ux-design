@@ -22,11 +22,11 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/finances.jpg" />
 </head>
     <body>
-    <h1 class="lt-sr-only">dev.finances: controle de entradas e saídas</h1> 
         <header> 
             <img src="./assets/logo.svg" alt="Logo Dev Finance">
         </header> 
-        <main class="container"> 
+        <main class="container">
+    <h1 class="lt-sr-only">dev.finances: controle de entradas e saídas</h1> 
             <section id="balance">
                 <h2 class="sr-only">Balanço</h2>
                 <div class="card">
@@ -62,7 +62,7 @@
                             <th>Descrição</th>
                             <th>Valor</th>
                             <th>Datas</th> 
-                            <th></th> 
+                            <th style="position: relative"><span class="lt-sr-only">Ações</span></th> 
                         </tr>
                     </thead>
                     <tbody></tbody>
@@ -141,10 +141,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

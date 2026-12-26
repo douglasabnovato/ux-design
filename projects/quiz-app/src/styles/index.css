@@ -341,6 +341,7 @@ footer {
 
 footer .total_que span {
     display: flex;
+    font-size: 14px;
     user-select: none;
 }
 
@@ -509,5 +510,28 @@ footer button.show {
 /* Ajustes de responsividade (curadoria UX Design, lote 1): evita rolagem lateral no celular. */
 @media (max-width: 640px) {
   .info_box, .quiz_box, .result_box { width: calc(100% - 24px); max-width: 560px; }
+  .quiz_box header, .quiz_box footer { padding: 0 16px; }
+  .quiz_box header .title { font-size: 18px; }
+  .quiz_box header .timer { width: auto; gap: 8px; }
+  .quiz_box header .timer .time_left_txt { font-size: 14px; white-space: nowrap; }
+  .result_box .buttons button { font-size: 16px; white-space: nowrap; }
+  footer { gap: 8px; }
+  footer button { font-size: 14px; line-height: 1.2; padding: 0 10px; }
+  .result_box { padding: 20px 16px; }
+  .result_box .buttons { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .result_box .buttons button { margin: 0; padding: 0 14px; }
+  section { padding: 14px 16px; }
+  section .que_text { font-size: 20px; }
+  section .option_list { padding: 12px 0 0; }
+  section .option_list .option { padding: 4px 8px; margin-bottom: 8px; font-size: 16px; }
 }
+/* As caixas ficam no meio da tela: em tela baixa rolam por dentro, para o cronômetro e o "Próxima" não sumirem. */
+.info_box, .quiz_box, .result_box { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+/* No celular, sobra uma faixa embaixo para o botão de voltar, e o rodapé da pergunta fica sempre à vista. */
+@media (max-width: 640px) {
+  .quiz_box { top: calc(50% - 30px); max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); }
+  .quiz_box footer { position: sticky; bottom: 0; background: #fff; box-shadow: 0 -6px 8px -6px rgba(0, 0, 0, .18); }
+}
+/* O "* { color: #333 }" do topo deixava o aviso de certo ou errado escuro sobre fundo escuro. */
+.lt-aviso * { color: inherit; }
 /* Fim dos ajustes de responsividade. */

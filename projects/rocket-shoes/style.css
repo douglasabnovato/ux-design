@@ -29,7 +29,7 @@ button, a, label { cursor: pointer; }
 .busca input { min-width: 0; border: 0; outline: 0; font: inherit; font-size: 1.1rem; width: 100%; background: transparent; }
 .busca:focus-within { outline: 3px solid var(--button); }
 .topo__sacola { position: relative; background: none; border: 0; margin-left: 32px; padding: 4px; }
-.topo__qtd { position: absolute; top: -4px; right: -8px; background: var(--button); color: #fff; font-size: 12px; font-weight: 700; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; text-align: center; }
+.topo__qtd { position: absolute; top: -4px; right: -8px; background: #d60000; color: #fff; font-size: 12px; font-weight: 700; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; text-align: center; }
 
 /* Produto */
 .produto { display: grid; grid-template-columns: 37.5% 62.5%; align-items: center; }
@@ -96,4 +96,18 @@ button, a, label { cursor: pointer; }
   .rodape__redes { padding: 20px 5vw; }
   .rodape__explore { padding: 28px; }
 }
+
+/* 320 px: o menu cabe na tela (#56). */
+@media (max-width: 374px) {
+  .topo__menu a { font-size: .85rem; }
+}
+
 /* fim de style.css */
+
+/* Contraste com aviso, menu ou janela aberta. */
+.topo__menu a:hover, .topo__menu a[aria-current="true"] { color: #c80000; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media (max-width: 480px) {
+  .topo__menu { flex-wrap: wrap; gap: 4px 12px; }
+}

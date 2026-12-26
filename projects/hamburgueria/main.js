@@ -24,12 +24,13 @@ const init = () => {
   state.sacola = LT.criarSacola({
     nomeLoja: "Hamburguers Mágicos",
     botaoExistente: document.querySelector(".btn-finish"),
+    rotulo: "Ver Sacola",
     aoMudar: updateCartUI,
   });
   const icone = document.querySelector(".cart-status");
   icone.setAttribute("role", "button");
   icone.setAttribute("tabindex", "0");
-  icone.setAttribute("aria-label", "Abrir sacola");
+  icone.setAttribute("aria-label", "Abrir sacola, 0 itens");
   icone.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -107,7 +108,7 @@ const renderProducts = (products) => {
             </div>
 
             <div class="product-info">
-                <h3 class="product-title">${product.name}</h3>
+                <h3 class="product-title" aria-level="2">${product.name}</h3>
                 <p class="product-desc">${truncateText(product.description, 65)}</p>
                 
                 <div class="product-footer">
@@ -135,6 +136,7 @@ window.handleAddToCart = (id) => {
 
 const updateCartUI = (count = 0, total = 0) => {
   dom.cartCount.textContent = count;
+  document.querySelector(".cart-status").setAttribute("aria-label", `Abrir sacola, ${count} ${count === 1 ? "item" : "itens"}`);
   dom.footerTotal.textContent = `R$ ${total.toFixed(2).replace(".", ",")}`;
 
   // Mostra/Esconde o Sticky Footer com base no carrinho

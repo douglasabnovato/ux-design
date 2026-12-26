@@ -75,6 +75,8 @@ const scrollActive = () => {
       sectionsClass = document.querySelector(
         ".nav__menu a[href*=" + sectionId + "]"
       );
+    // Nem toda seção tem link no menu
+    if (!sectionsClass) return;
 
     if (scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight) {
       sectionsClass.classList.add("active-link");

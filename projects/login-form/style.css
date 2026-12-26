@@ -286,7 +286,7 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    background: linear-gradient(240deg, rgba(255, 255, 255, 0), rgba(0, 0, 0, 1)100%);
+    background: linear-gradient(240deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 1)100%);
 }
 
 .form-right div.content {
@@ -392,3 +392,6 @@ body {
   .form-left .form-box form { padding-left: 16px; padding-right: 16px; }
 }
 /* Fim dos ajustes de responsividade. */
+
+/* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
+.form-left .form-box form img.eye_password_inp { box-sizing: content-box; padding: 4px; margin-left: -34px; align-self: center; }

@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../../shared/lt-base.css" />
+    <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <style>:root{--lt-cor:#d4a373;--lt-texto-sobre-cor:#1a120b;--lt-suave:#b9a99a;--lt-texto:#f3e9dc}</style>
   <script src="../../shared/lt-feedback.js"></script>
@@ -25,8 +26,8 @@
   <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/catalogo-cafeteria.jpg" />
 </head>
   <body class="dark-theme">
-    <header class="main-header">
-      <div class="header-content">
+    <header data-lt-topo class="main-header">
+      <div class="header-content container">
         <div class="logo">
           <h1>Sabor<span>Artesanal</span></h1>
         </div>
@@ -43,7 +44,7 @@
         </div>
       </div>
 
-      <nav class="category-nav">
+      <nav class="category-nav container">
         <div class="category-container" id="category-list">
           <button class="cat-btn active" data-category="Todos">Todos</button>
           <button class="cat-btn" data-category="Cafés e Métodos">Cafés</button>
@@ -179,7 +180,7 @@
       </section>
     </main>
 
-    <section class="hero-banner">
+    <section class="hero-banner" aria-label="Sabor Artesanal">
       <div class="hero-overlay"></div>
       <div class="hero-content">
         <h1 aria-level="2">Sabor <span>Artesanal</span></h1>
@@ -235,10 +236,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 </html>

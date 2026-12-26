@@ -25,12 +25,13 @@
   <meta property="og:title" content="Personal Trainer | Resultados Reais" />
   <meta property="og:description" content="Planos personalizados, treinos presenciais e online." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://douglasabnovato.github.io/personal-trainer/" />
-  <meta property="og:image" content="https://douglasabnovato.github.io/personal-trainer/og-image.jpg" />
-  <link rel="icon" href="/favicon.ico" />
+  <meta property="og:url" content="https://douglasabnovato.github.io/ux-design/projects/personal-trainer/" />
+  <meta property="og:image" content="https://douglasabnovato.github.io/ux-design/assets/personal-trainer.jpg" />
+  <link rel="icon" href="./public/favicon.ico" />
 
   <link rel="stylesheet" href="./css/style.css" />
   <link rel="stylesheet" href="../../shared/lt-base.css" />
+  <script src="../../shared/lt-teclado.js"></script>
   <link rel="stylesheet" href="../../shared/lt-feedback.css" />
   <script src="../../shared/lt-feedback.js"></script>
   <meta name="description" content="Landing page de personal trainer com planos, galeria de treinos, depoimentos, teste A/B do título e contato por WhatsApp e formulário." />
@@ -38,7 +39,7 @@
 
 <body>
   <!-- INICIO: SEÇÃO HEADER - HTML -->
-  <header>
+  <header data-lt-topo>
     <div class="container nav">
       <a class="brand" href="#">
         <img src="./assets/icons/logo.png" alt="Logo Personal" />
@@ -59,6 +60,7 @@
   <!-- FIM: SEÇÃO HEADER - HTML -->
 
   <!-- INICIO: SEÇÃO HERO - HTML -->
+    <main>
   <section class="hero">
     <div class="container hero-inner">
       <div>
@@ -175,19 +177,19 @@
     <div class="stack-container" id="campaignStack">
 
       <!-- Card 1 -->
-      <div class="stack-card active" role="button" tabindex="0" aria-label="Trazer campanha 1 para a frente" onclick="bringToFront(this)">
+      <div class="stack-card active" role="button" tabindex="0" aria-label="Campanha 01: trazer para a frente" onclick="bringToFront(this)">
         <img src="./assets/imgs/anuncio-1.png" alt="Anúncio 1" />
         <div class="stack-badge">Campanha 01</div>
       </div>
 
       <!-- Card 2 -->
-      <div class="stack-card behind-1" role="button" tabindex="0" aria-label="Trazer campanha 2 para a frente" onclick="bringToFront(this)">
+      <div class="stack-card behind-1" role="button" tabindex="0" aria-label="Campanha 02: trazer para a frente" onclick="bringToFront(this)">
         <img src="./assets/imgs/anuncio-2.png" alt="Anúncio 2" />
         <div class="stack-badge">Campanha 02</div>
       </div>
 
       <!-- Card 3 -->
-      <div class="stack-card behind-2" role="button" tabindex="0" aria-label="Trazer campanha 3 para a frente" onclick="bringToFront(this)">
+      <div class="stack-card behind-2" role="button" tabindex="0" aria-label="Campanha 03: trazer para a frente" onclick="bringToFront(this)">
         <img src="./assets/imgs/anuncio-3.png" alt="Anúncio 3" />
         <div class="stack-badge">Campanha 03</div>
       </div>
@@ -723,6 +725,7 @@
   </section>
   <!-- FIM: SEÇÃO CONTATO - HTML -->
 
+    </main>
   <!-- INICIO: SEÇÃO RODAPÉ E CTA FLUTUANTE - HTML -->
   <footer>
     <div class="container">
@@ -730,7 +733,7 @@
     </div>
   </footer>
 
-  <div class="floating-whatsapp">
+  <div class="floating-whatsapp" role="region" aria-label="WhatsApp">
     <a href="#" onclick="openWhatsApp('Olá! Quero falar com o personal trainer.')">
       💬 WhatsApp
     </a>
@@ -745,7 +748,7 @@
         "name": "Seu Nome - Personal Trainer",
         "jobTitle": "Personal Trainer",
         "description": "Treinos personalizados presenciais e online",
-        "url": "https://douglasabnovato.github.io/personal-trainer/",
+        "url": "https://douglasabnovato.github.io/ux-design/projects/personal-trainer/",
         "email": "mailto:douglasabnovato@gmail.com",
         "telephone": "+5532988367667",
         "sameAs": ["https://instagram.com/", "https://www.linkedin.com/"],
@@ -796,10 +799,10 @@ background:rgba(0,212,212,.16);color:#00d4d4;font-size:14px}
 @media print{.lt-voltar,.lt-espaco{display:none}}
 </style>
 <div class="lt-espaco" aria-hidden="true"></div>
-<a class="lt-voltar" href="../../index.html" aria-label="Voltar ao catálogo UX Design">
+<div role="navigation" aria-label="Portfólio UX Design"><a class="lt-voltar" href="../../index.html" aria-label="Voltar ao portfólio UX Design">
   <span class="lt-voltar__i" aria-hidden="true">&#8592;</span>
   <span class="lt-voltar__t">Voltar ao portfólio</span>
-</a>
+</a></div>
 <!-- fim · volta ao catálogo -->
 </body>
 
