@@ -106,3 +106,8 @@ button, a, label { cursor: pointer; }
 
 /* Contraste com aviso, menu ou janela aberta. */
 .topo__menu a:hover, .topo__menu a[aria-current="true"] { color: #c80000; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media (max-width: 480px) {
+  .topo__menu { flex-wrap: wrap; gap: 4px 12px; }
+}

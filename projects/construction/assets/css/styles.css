@@ -1218,3 +1218,8 @@ img {
 section:not(.projects) .section__subtitle { color: #996b01; }
 .bg-header .active-link,
 .bg-header .nav__link:hover { color: #d14306; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media screen and (max-width: 540px) {
+  .footer__content { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 2.5rem 1.5rem; }
+}

@@ -148,3 +148,9 @@ mark { background: none; color: var(--color-logo); text-decoration: underline; }
 
 /* Contraste com aviso, menu ou janela aberta. */
 .artista:hover, .artista[aria-pressed="true"] { background: #d23a30; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media (max-width: 480px) {
+  .numeros { padding-inline: 16px; }
+  .numeros strong { font-size: clamp(1.1rem, 6vw, 1.4rem); }
+}

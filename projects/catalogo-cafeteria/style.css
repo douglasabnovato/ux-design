@@ -581,3 +581,12 @@ h3 {
 .cat-btn.active,
 .cat-btn:hover,
 .btn-primary { background: #ab6222; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media (max-width: 480px) {
+  .header-content { flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+  .search-wrapper { min-width: min(100%, 11rem); }
+  .search-bar input { min-width: 0; }
+  .hero-content { max-width: 100%; overflow-wrap: anywhere; }
+  .section-title { font-size: 1.7rem; letter-spacing: 1px; overflow-wrap: anywhere; }
+}

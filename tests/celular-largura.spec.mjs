@@ -57,3 +57,20 @@ for (const slug of PROJETOS) {
     await expect.poll(medir).toEqual({ largura: 320, cortados: [], sumidos: [] });
   });
 }
+
+// A letra da web pode demorar ou não chegar, e a reserva é mais larga: Verdana no Windows, DejaVu Sans no Linux da CI.
+// Ícones em <i> ficam de fora, porque são desenhos feitos com fonte.
+for (const width of [320, 375]) {
+  test.describe(`letra reserva larga em ${width} px`, () => {
+    test.use({ viewport: { width, height: 700 } });
+    for (const slug of PROJETOS) {
+      test(`com a letra larga em ${width} px, o projeto ${slug} não estica a página`, async ({ page }) => {
+        await page.route(/fonts\.(googleapis|gstatic)\.com/, (rota) => rota.abort());
+        await abrirProjeto(page, slug);
+        await page.waitForLoadState('load');
+        await page.addStyleTag({ content: '*:not(i) { font-family: Verdana, "DejaVu Sans" !important; }' });
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      });
+    }
+  });
+}

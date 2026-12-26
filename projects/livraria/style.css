@@ -449,3 +449,9 @@ body {
 
 /* Alvo de toque com pelo menos 24 px (WCAG 2.5.8). */
 .nav-arrow { min-width: 32px; min-height: 32px; }
+
+/* Letra reserva, mais larga que a do projeto (usada até a fonte da web chegar): nada passa da borda no celular. */
+@media (max-width: 480px) {
+  .nav-links { flex-wrap: wrap; gap: 4px 12px; }
+  .footer-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 2rem 1.5rem; }
+}
