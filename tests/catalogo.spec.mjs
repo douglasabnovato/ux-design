@@ -208,6 +208,38 @@ for (const [width, height] of [[1280, 800], [375, 812]]) {
   });
 }
 
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  test(`a ${width} x ${height}, o "Fale comigo" não cobre nada, no topo nem no meio da página`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.project-card')).toHaveCount(61);
+    const cobertos = () => page.evaluate(() => {
+      const b = document.querySelector('#contatoBotao').getBoundingClientRect();
+      return [...document.querySelectorAll('.hero-carousel, .catalog-section__head, .filtro, .project-card')]
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top; })
+        .map((el) => el.className || el.tagName);
+    });
+    /* No cabeçalho, mede o texto: o título e a frase são blocos da largura toda */
+    const textos = await page.evaluate(() => {
+      const b = document.querySelector('#contatoBotao').getBoundingClientRect();
+      return [...document.querySelectorAll('.header h1, .header__eyebrow, .header > p')].filter((el) => {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(el);
+        return [...faixa.getClientRects()].some((r) => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top);
+      }).map((el) => el.tagName);
+    });
+    expect(textos).toEqual([]);
+    expect(await cobertos()).toEqual([]);
+    await page.locator('.project-card').nth(8).scrollIntoViewIfNeeded();
+    expect(await cobertos()).toEqual([]);
+    /* O painel aberto cabe na tela e recebe o clique */
+    await page.locator('#contatoBotao').click();
+    const item = page.locator('#contatoPainel a').last();
+    await expect(item).toBeInViewport({ ratio: 1 });
+    await item.click({ trial: true });
+  });
+}
+
 test('nenhum texto do catálogo nem do case fica abaixo de 12 px', async ({ page }) => {
   await page.goto('/');
   await page.locator('.project-card__case').first().click();

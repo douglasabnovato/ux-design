@@ -1,7 +1,7 @@
 /* style.css — catálogo de projetos comerciais.
    Uma camada de tokens em :root e, abaixo dela, os blocos na ordem em que
    aparecem na página: cabeçalho, carrossel, filtros, cards, modal de case,
-   contato flutuante e rodapé. Nenhuma cor é escrita fora dos tokens. */
+   contato e rodapé. Nenhuma cor é escrita fora dos tokens. */
 
 * {
   margin: 0;
@@ -50,6 +50,8 @@ body.sem-rolagem {
 
 /* --- Cabeçalho --- */
 .header {
+  position: relative;
+  z-index: 5;
   text-align: center;
   margin-bottom: 24px;
   animation: slideDown 0.6s ease-out;
@@ -712,19 +714,19 @@ body.sem-rolagem {
   color: var(--text-dim);
 }
 
-/* --- Contato flutuante --- */
+/* --- Contato ---
+   Fica no cabeçalho: flutuando, o botão cobria os cartões e os setores */
 .contato {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
   z-index: 90;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
 }
 
 .contato__painel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -840,7 +842,8 @@ body.sem-rolagem {
   .project-card p { font-size: 0.92rem; }
   .project-card__case { margin: 0 18px 18px; }
   .modal__caixa { padding: 28px 20px 30px; max-height: 90vh; }
-  .contato { right: 16px; bottom: 16px; }
+  .contato { position: relative; display: inline-block; margin-top: 12px; }
+  .contato__painel { right: 50%; transform: translateX(50%); }
 }
 
 @media (max-width: 480px) {
@@ -848,7 +851,7 @@ body.sem-rolagem {
   .header h1 { letter-spacing: 1px; }
   .hero-carousel { border-radius: 16px; }
   .hero-carousel__dots { right: 16px; bottom: 14px; }
-  .contato__botao { padding: 13px 18px; font-size: 0.92rem; }
+  .contato__botao { padding: 11px 18px; font-size: 0.92rem; }
   .case-tabela { font-size: 0.85rem; }
   .case-tabela th, .case-tabela td { padding: 9px 7px; }
 }
