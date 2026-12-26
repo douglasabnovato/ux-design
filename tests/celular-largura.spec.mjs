@@ -74,3 +74,26 @@ for (const width of [320, 375]) {
     }
   });
 }
+
+// A busca, o nome da loja e as categorias da cafeteria seguem a mesma margem do conteúdo, em qualquer largura.
+for (const width of [320, 375, 768, 1280, 1600]) {
+  test(`catalogo-cafeteria a ${width} px: o cabeçalho respeita a margem do conteúdo`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await abrirProjeto(page, 'catalogo-cafeteria');
+    const { nome, busca, todos, conteudo } = await page.evaluate(() => {
+      const caixa = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return { esq: Math.round(r.left), dir: Math.round(r.right) }; };
+      const main = document.querySelector('main.container');
+      const e = getComputedStyle(main);
+      const r = main.getBoundingClientRect();
+      return {
+        nome: caixa('.logo'), busca: caixa('.search-bar'), todos: caixa('[data-category="Todos"]'),
+        conteudo: { esq: Math.round(r.left + parseFloat(e.paddingLeft)), dir: Math.round(r.right - parseFloat(e.paddingRight)) },
+      };
+    });
+    expect(conteudo.esq).toBeGreaterThanOrEqual(16);
+    expect(nome.esq).toBe(conteudo.esq);
+    expect(todos.esq).toBe(conteudo.esq);
+    expect(busca.esq).toBeGreaterThanOrEqual(conteudo.esq);
+    expect(busca.dir).toBe(conteudo.dir);
+  });
+}
