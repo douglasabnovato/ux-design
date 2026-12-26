@@ -137,7 +137,7 @@ body.sem-rolagem {
   z-index: 2;
   padding: 24px 48px 40px;
   /* Faixa quase opaca: o texto se lê sobre qualquer capa, até uma toda branca */
-  background: rgba(10, 14, 39, 0.9);
+  background: rgba(10, 14, 39, 0.94);
 }
 
 .hero-carousel__caption p {
