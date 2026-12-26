@@ -10,8 +10,16 @@ export const PROJETOS = readdirSync('projects', { withFileTypes: true }).filter(
 // Abre o projeto. Se a pasta não veio neste checkout, pula o teste com aviso; se veio e a página não abre, falha.
 export async function abrirProjeto(page, slug) {
   if (!OBRIGATORIOS.includes(slug)) test.skip(!existsSync(`projects/${slug}`), `a pasta projects/${slug} não veio neste checkout`);
+  // CSS ou script do próprio site que não chegou muda a tela: a falha tem de dizer isso, e não acusar contraste
+  const perdidos = [];
+  const anotar = (pedido) => {
+    if (['stylesheet', 'script'].includes(pedido.resourceType()) && new URL(pedido.url()).hostname === '127.0.0.1') perdidos.push(pedido.url());
+  };
+  page.on('requestfailed', anotar);
   const resposta = await page.goto(`/projects/${slug}/`);
+  page.off('requestfailed', anotar);
   expect(resposta.status(), `/projects/${slug}/ abre`).toBe(200);
+  expect(perdidos, 'arquivos do site que não carregaram').toEqual([]);
 }
 
 // Pior contraste de um texto sobre degradê ou foto, onde o axe só responde "incompleto": esconde as letras,
@@ -63,10 +71,13 @@ export async function piorContraste(page, texto) {
   }, [foto, cor]);
 }
 
-// Leva cada transição de CSS ao fim e desliga as próximas: no meio da troca de cor, o axe mediria um tom que ninguém lê.
+// Leva cada transição e cada animação de entrada ao fim e desliga as próximas transições: no meio da troca de cor
+// ou com o texto ainda meio transparente, o axe mediria um tom que ninguém lê. A animação sem fim (carrossel) segue.
 export async function pararTransicoes(page) {
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
-  await page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSTransition).forEach((a) => a.finish()));
+  await page.evaluate(() => document.getAnimations().forEach((a) => {
+    if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish();
+  }));
 }
 
 // Exige o contraste mínimo no pior ponto; o mínimo 3 só vale se a letra for grande na tela

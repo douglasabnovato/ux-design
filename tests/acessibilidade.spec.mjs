@@ -434,6 +434,17 @@ test('no doggy, o texto e as fotos cabem no cartão vermelho', async ({ page }) 
   }
 });
 
+// O encarte falhou uma vez porque o axe mediu o texto no meio da animação de entrada, que é a mais longa sem o lt-base.css.
+test('no encarte, a medida não pega o texto no meio da animação de entrada', async ({ page }) => {
+  await page.route('**/lt-base.css', (rota) => rota.fulfill({ contentType: 'text/css', body: '' }));
+  await abrirProjeto(page, 'encarte');
+  await pararTransicoes(page);
+  const opacidade = await page.locator('.card').evaluate((el) => getComputedStyle(el).opacity);
+  expect(opacidade).toBe('1');
+  const { violations } = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
+  expect(resumo(violations)).toEqual([]);
+});
+
 test('no encarte, o nome da loja aparece inteiro nos dois logos', async ({ page }) => {
   await abrirProjeto(page, 'encarte');
   const sobra = await page.locator('svg:has(text)').evaluateAll((logos) => logos.map((logo) =>
