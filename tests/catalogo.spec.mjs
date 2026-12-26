@@ -187,3 +187,33 @@ for (const width of [375, 1366]) {
     expect(tamanhos[0]).toBeGreaterThan(tamanhos[1]);
   });
 }
+
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  test(`a ${width} x ${height}, a legenda fica fora da captura e "Projetos" aparece sem rolar`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.project-card')).toHaveCount(61);
+    const captura = await page.locator('.hero-carousel__image').first().boundingBox();
+    const legenda = await page.locator('.hero-carousel__caption').first().boundingBox();
+    expect(legenda.x >= captura.x + captura.width - 1 || legenda.y >= captura.y + captura.height - 1).toBe(true);
+    await expect(page.locator('.catalog-section__title')).toBeInViewport({ ratio: 1 });
+    /* As setas não cobrem o texto da legenda */
+    for (const seta of ['#heroPrev', '#heroNext']) {
+      const s = await page.locator(seta).boundingBox();
+      for (const texto of await page.locator('.hero-carousel__caption').first().locator('> *').all()) {
+        const t = await texto.boundingBox();
+        expect(s.x + s.width <= t.x || s.x >= t.x + t.width || s.y + s.height <= t.y || s.y >= t.y + t.height).toBe(true);
+      }
+    }
+  });
+}
+
+test('nenhum texto do catálogo nem do case fica abaixo de 12 px', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.project-card__case').first().click();
+  await expect(page.locator('#modalCase')).toBeVisible();
+  const pequenos = await page.evaluate(() => [...document.body.querySelectorAll('*')]
+    .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && el.getClientRects().length > 0)
+    .filter((el) => parseFloat(getComputedStyle(el).fontSize) < 12).map((el) => el.className || el.tagName));
+  expect(pequenos).toEqual([]);
+});
